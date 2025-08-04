@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANIME BAAM | أنمي بام</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #fd5e53;
+            --primary-dark: #fc3a4c;
+            --primary-light: #ff8a7a;
+            --secondary: #00d2d3;
+            --secondary-dark: #00a8a9;
+            --accent: #9c27b0;
+            --dark: #0f0f1a;
+            --darker: #07070f;
+            --dark-transparent: rgba(7, 7, 15, 0.9);
+            --light: #f1f3f6;
+            --light-gray: #e0e0e0;
+            --overlay: rgba(15, 15, 26, 0.85);
+            --section-padding: 4vw;
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            --card-shadow-hover: 0 15px 35px rgba(253, 94, 83, 0.4);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        @font-face {
+            font-family: 'Neon';
+            src: url('https://fonts.cdnfonts.com/css/neon-absolute-sans');
+            font-weight: normal;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* شريط التنقل المحسن */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 4vw;
+            background: var(--dark-transparent);
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(253, 94, 83, 0.2);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+            transition: var(--transition);
+        }
+        
+        .navbar.scrolled {
+            padding: 0.7rem 4vw;
+            background: rgba(7, 7, 15, 0.98);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .logo-text {
+            font-family: 'Neon', sans-serif;
+            font-size: 2.2rem;
+            background: linear-gradient(45deg, var(--primary), var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(253, 94, 83, 0.4);
+            letter-spacing: 1px;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .logo-text::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to left, var(--primary), transparent);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s ease;
+        }
+        
+        .logo-container:hover .logo-text::after {
+            transform: scaleX(1);
+        }
+        
+        .logo-container:hover .logo-text {
+            text-shadow: 0 0 30px rgba(253, 94, 83, 0.7);
+        }
+        
+        .search-box {
+            flex: 0.5;
+            max-width: 600px;
+            position: relative;
+            margin: 0 2rem;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 0.8rem 1.5rem 0.8rem 3rem;
+            border-radius: 50px;
+            border: none;
+            background: rgba(241, 243, 246, 0.1);
+            color: var(--light);
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            backdrop-filter: blur(5px);
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            background: rgba(241, 243, 246, 0.15);
+            box-shadow: 0 0 0 2px var(--primary), var(--card-shadow);
+        }
+        
+        .search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .search-box button {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--light-gray);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .search-box button:hover {
+            color: var(--primary);
+            transform: translateY(-50%) scale(1.2);
+        }
+        
+        /* قسم الفعاليات المحسن */
+        .features-section {
+            margin-top: 7rem;
+            padding: 4rem 4vw;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .features-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('bb.jpg') center/cover no-repeat;
+            opacity: 0.03;
+            z-index: 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--light);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -0.5rem;
+            right: 0;
+            width: 50%;
+            height: 4px;
+            background: linear-gradient(to left, var(--primary), transparent);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .feature-card {
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 12px;
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, var(--overlay), transparent);
+            z-index: 1;
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover::before {
+            background: linear-gradient(to top, var(--overlay), rgba(253, 94, 83, 0.2));
+        }
+        
+        .feature-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--card-shadow-hover);
+        }
+        
+        .feature-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .feature-content {
+            position: absolute;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 2;
+            text-align: right;
+        }
+        
+        .feature-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover .feature-title {
+            color: var(--primary);
+            transform: translateX(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-left: 0.5rem;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover .feature-icon {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        /* قسم أعمال الأنمي المحسن */
+        .works-section {
+            padding: 4rem 4vw;
+            background: var(--darker);
+            position: relative;
+        }
+        
+        .works-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url('bb.jpg') center/cover no-repeat;
+            opacity: 0.03;
+            z-index: 0;
+        }
+        
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .anime-card {
+            position: relative;
+            height: 320px;
+            overflow: hidden;
+            border-radius: 12px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .anime-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, var(--overlay), transparent);
+            z-index: 1;
+            transition: var(--transition);
+        }
+        
+        .anime-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .anime-info {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(to top, var(--overlay), transparent);
+            color: white;
+            transform: translateY(100%);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(5px);
+            z-index: 2;
+        }
+        
+        .anime-card:hover .anime-info {
+            transform: translateY(0);
+        }
+        
+        .anime-card:hover img {
+            transform: scale(1.1);
+            filter: brightness(1.1);
+        }
+        
+        .anime-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: var(--card-shadow-hover);
+            z-index: 10;
+        }
+        
+        .anime-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.6rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .anime-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .anime-meta span {
+            background: rgba(253, 94, 83, 0.2);
+            padding: 0.3rem 0.6rem;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.8rem;
+            backdrop-filter: blur(5px);
+        }
+        
+        .anime-description {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .view-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-family: 'Tajawal', sans-serif;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(253, 94, 83, 0.3);
+        }
+        
+        .view-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(253, 94, 83, 0.4);
+        }
+        
+        .view-btn i {
+            transition: var(--transition);
+        }
+        
+        .view-btn:hover i {
+            transform: translateX(-5px);
+        }
+        
+        /* تأثيرات الظهور عند التمرير */
+        .hidden {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        
+        .show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* تأثيرات الجلاء عند التحويم */
+        @keyframes glow {
+            0% {
+                box-shadow: 0 0 5px var(--primary);
+            }
+            100% {
+                box-shadow: 0 0 20px var(--primary);
+            }
+        }
+        
+        /* التعديلات للشاشات الصغيرة */
+        @media (max-width: 1024px) {
+            .navbar {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            
+            .logo-text {
+                font-size: 1.8rem;
+                margin-bottom: 1rem;
+            }
+            
+            .search-box {
+                width: 100%;
+                max-width: 100%;
+                margin: 0.5rem 0;
+            }
+            
+            .features-section {
+                margin-top: 6rem;
+                padding: 2rem 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .feature-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            .feature-card {
+                height: 250px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .works-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .anime-card {
+                height: 250px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1rem;
+            }
+            
+            .anime-title {
+                font-size: 1rem;
+            }
+            
+            .anime-description {
+                font-size: 0.8rem;
+                -webkit-line-clamp: 2;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .works-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 0.8rem;
+            }
+            
+            .anime-card {
+                height: 200px;
+            }
+            
+            .anime-info {
+                padding: 0.8rem;
+            }
+            
+            .anime-title {
+                font-size: 0.9rem;
+            }
+            
+            .anime-meta span {
+                font-size: 0.7rem;
+                padding: 0.2rem 0.5rem;
+            }
+            
+            .view-btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.7rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل الثابت -->
+    <nav class="navbar">
+        <div class="logo-container" onclick="window.location.href='index.html'">
+            <h1 class="logo-text">ANIME BAAM</h1>
+        </div>
+        
+        <div class="search-box">
+            <input type="text" placeholder="ابحث عن أنمي، شخصيات، أو مجلدات...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+    </nav>
+    
+    <!-- قسم الفعاليات المحسن -->
+    <section class="features-section">
+        <div class="section-header">
+            <h2 class="section-title">ألعاب وتحديات الأنمي</h2>
+            <p class="section-subtitle">اختبر معرفتك بالأنمي واستمتع بتحديات ممتعة مع مجتمعنا</p>
+        </div>
+        
+        <div class="feature-grid">
+            <!-- اختبار الأنمي -->
+            <div class="feature-card hidden" onclick="window.location.href='anime-quiz.html'">
+                <img src="iq.jpg" alt="اختبار الأنمي">
+                <div class="feature-content">
+                    <h3 class="feature-title">اختبار الأنمي <i class="fas fa-question-circle feature-icon"></i></h3>
+                </div>
+            </div>
+            
+            <!-- فكر للأنمي -->
+            <div class="feature-card hidden" onclick="window.location.href='anime-quizz.html'">
+                <img src="iqq.jpg" alt=" تحدى بالأنمي">
+                <div class="feature-content">
+                    <h3 class="feature-title">تحدى بالأنمي <i class="fas fa-brain feature-icon"></i></h3>
+                </div>
+            </div>
+            
+            <!-- احزر شبيهك -->
+            <div class="feature-card hidden" onclick="window.location.href='anime-match.html'">
+                <img src="copy.jpg" alt="احزر شبيهك">
+                <div class="feature-content">
+                    <h3 class="feature-title">احزر شبيهك <i class="fas fa-user-check feature-icon"></i></h3>
+                </div>
+            </div>
+            
+            <!-- تقييم الأنمي -->
+            <div class="feature-card hidden" onclick="window.location.href='anime-ranking.html'">
+                <img src="ret.jpg" alt="تقييم الأنمي">
+                <div class="feature-content">
+                    <h3 class="feature-title">تقييم الأنمي <i class="fas fa-star feature-icon"></i></h3>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- قسم أعمال الأنمي المحسن -->
+    <section class="works-section">
+        <div class="section-header">
+            <h2 class="section-title">أشهر أعمال الأنمي</h2>
+            <p class="section-subtitle">استكشف مجموعة واسعة من أعمال الأنمي المميزة من مختلف الأنواع والفئات</p>
+        </div>
+        
+        <div class="works-grid">
+            <!-- 1. رجل المنشار -->
+            <div class="anime-card">
+                <img src="images/chainsaw-man-cover.jpg" alt="رجل المنشار">
+                <div class="anime-info">
+                    <h3 class="anime-title">رجل المنشار</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> تاتسوكي فوجيموتو</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2018</span>
+                        <span><i class="fas fa-tag"></i> أكشن، رعب</span>
+                    </div>
+                    <p class="anime-description">
+                        دنغي الفتى الفقير الذي يدمج مع شيطان المنشار ليصبح صياد شياطين. قصة مليئة بالإثارة والعنف والكوميديا السوداء.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='chainsaw-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. هجوم العمالقة -->
+            <div class="anime-card">
+                <img src="images/attack-on-titan.jpg" alt="هجوم العمالقة">
+                <div class="anime-info">
+                    <h3 class="anime-title">هجوم العمالقة</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> هاجيمي إيساياما</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2009</span>
+                        <span><i class="fas fa-tag"></i> أكشن، دراما</span>
+                    </div>
+                    <p class="anime-description">
+                        إيرين ييغر وشخصيات أخرى يعيشون في عالم تهدده العمالقة. القصة مليئة بالمفاجآت والأسرار والحبكة المعقدة.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='aot-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3. ون بيس -->
+            <div class="anime-card">
+                <img src="images/one-piece.jpg" alt="ون بيس">
+                <div class="anime-info">
+                    <h3 class="anime-title">ون بيس</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> إييتشيرو أودا</span>
+                        <span><i class="fas fa-calendar-alt"></i> 1997</span>
+                        <span><i class="fas fa-tag"></i> مغامرات، كوميديا</span>
+                    </div>
+                    <p class="anime-description">
+                        مغامرات لوفي وطاقمه بحثاً عن الكنز الأسطوري "ون بيس". أطول مانجا شونن مستمرة منذ 1997 مليئة بالمغامرات.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='op-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4. ناروتو -->
+            <div class="anime-card">
+                <img src="images/naruto.jpg" alt="ناروتو">
+                <div class="anime-info">
+                    <h3 class="anime-title">ناروتو</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> ماساشي كيشيموتو</span>
+                        <span><i class="fas fa-calendar-alt"></i> 1999</span>
+                        <span><i class="fas fa-tag"></i> أكشن، فنون قتالية</span>
+                    </div>
+                    <p class="anime-description">
+                        ناروتو أوزوماكي، النينجا الصغير الذي يحلم بأن يصبح هوكاجي قريته. قصة عن الصداقة والمثابرة وتحقيق الأحلام.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='naruto-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5. بليتش -->
+            <div class="anime-card">
+                <img src="images/bleach.jpg" alt="بليتش">
+                <div class="anime-info">
+                    <h3 class="anime-title">بليتش</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> تايت كوبو</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2001</span>
+                        <span><i class="fas fa-tag"></i> أكشن، خارق للطبيعة</span>
+                    </div>
+                    <p class="anime-description">
+                        إيتشيغو كوروساكي يكتسب قوات شينيغامي ويبدأ في حماية البشر من الأرواح الشريرة. قتال روحي بأسلوب ساموراي فريد.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='bleach-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 6. دراغون بول -->
+            <div class="anime-card">
+                <img src="images/dragon-ball.jpg" alt="دراغون بول">
+                <div class="anime-info">
+                    <h3 class="anime-title">دراغون بول</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> أكيرا تورياما</span>
+                        <span><i class="fas fa-calendar-alt"></i> 1984</span>
+                        <span><i class="fas fa-tag"></i> أكشن، فنون قتالية</span>
+                    </div>
+                    <p class="anime-description">
+                        مغامرات سون غوكو منذ طفولته حتى أصبح أقوى مقاتل في الكون. سلسلة أسطورية غيرت مفهوم أنيمي القتال.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='db-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 7. دياثيلون -->
+            <div class="anime-card">
+                <img src="images/inazuma.jpg" alt="Inazuma Eleven">
+                <div class="anime-info">
+                    <h3 class="anime-title">Inazuma Eleven</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> يوسوكي ماتسوي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2008</span>
+                        <span><i class="fas fa-tag"></i> رياضة، مدرسي</span>
+                    </div>
+                    <p class="anime-description">
+                        فريق كرة قدم المدرسة الثانوية وصراعهم للوصول للقمة. قصة رياضية مليئة بالتحديات والعواطف.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='inazuma-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 8. هونتر x هونتر -->
+            <div class="anime-card">
+                <img src="images/hunterxhunter.jpg" alt="هونتر x هونتر">
+                <div class="anime-info">
+                    <h3 class="anime-title">هنتر x هنتر</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> يوشيهيرو توغاشي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 1998</span>
+                        <span><i class="fas fa-tag"></i> مغامرات، أكشن</span>
+                    </div>
+                    <p class="anime-description">
+                        غون فريكس يصبح صياداً ليجد والده. عالم غني بالأنظمة القتالية المعقدة والشخصيات العميقة.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='hxh-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 9. ديمون سلاير -->
+            <div class="anime-card">
+                <img src="images/demon-slayer.jpg" alt="ديمون سلاير">
+                <div class="anime-info">
+                    <h3 class="anime-title">ديمون سلاير</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> كويوهارو غوتوجي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2016</span>
+                        <span><i class="fas fa-tag"></i> أكشن، خارق للطبيعة</span>
+                    </div>
+                    <p class="anime-description">
+                        تانجيرو كامادو في رحلته لإنقاذ أخته من لعنة الشيطان. قصة مؤثرة عن الروابط العائلية.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='ds-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 10. ماي هيرو أكاديميا -->
+            <div class="anime-card">
+                <img src="images/mha.jpg" alt="ماي هيرو أكاديميا">
+                <div class="anime-info">
+                    <h3 class="anime-title">ماي هيرو أكاديميا</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> كوهي هوريكوشي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2014</span>
+                        <span><i class="fas fa-tag"></i> أبطال خارقين، مدرسي</span>
+                    </div>
+                    <p class="anime-description">
+                        إيزوكو ميدوريا، الفتى الذي يولد بدون قدرة في عالم مليء بالأبطال الخارقين. قصة إلهامية عن عدم الاستسلام.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='mha-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+       <!-- 11. Fullmetal Alchemist: Brotherhood -->
+            <div class="anime-card">
+                <img src="fma.jpg" alt="Fullmetal Alchemist: Brotherhood">
+                <div class="anime-info">
+                    <h3 class="anime-title">Fullmetal Alchemist: Brotherhood</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> هيرومو أراكاوا</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2001</span>
+                        <span><i class="fas fa-tag"></i> فانتازيا، أكشن</span>
+                    </div>
+                    <p class="anime-description">
+                        إدوارد وألفونس إلريك يسعيان لاستعادة أجسادهما بعد فشل تجربة الخيمياء المحرمة. قصة عن الأخوة والثمن الباهظ.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Fullmetal-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 12. Death Note -->
+            <div class="anime-card">
+                <img src="death-note.jpg" alt="Death Note">
+                <div class="anime-info">
+                    <h3 class="anime-title">Death Note</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> تسوغومي أوبا</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2003</span>
+                        <span><i class="fas fa-tag"></i> غموض، إثارة نفسية</span>
+                    </div>
+                    <p class="anime-description">
+                        لايت ياغامي يجد دفتر الموت ويبدأ في محاربة الجريمة بطريقته الخاصة. معركة ذكاء بينه وبين المحقق L.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Death-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 13. Paranoia Agent -->
+            <div class="anime-card">
+                <img src="paranoia.jpg" alt="Paranoia Agent">
+                <div class="anime-info">
+                    <h3 class="anime-title">Paranoia Agent</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> ساتوشي كون</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2004</span>
+                        <span><i class="fas fa-tag"></i> نفسي، غموض</span>
+                    </div>
+                    <p class="anime-description">
+                        سلسلة جرائم غامضة تتعلق بصبي متزلج. قصة نفسية عميقة تبحث في الضغوط المجتمعية والهروب من الواقع.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Paranoia-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 14. Monster -->
+            <div class="anime-card">
+                <img src="monster.jpg" alt="Monster">
+                <div class="anime-info">
+                    <h3 class="anime-title">Monster</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> ناوكي أوراساوا</span>
+                        <span><i class="fas fa-calendar-alt"></i> 1994</span>
+                        <span><i class="fas fa-tag"></i> إثارة نفسية، غموض</span>
+                    </div>
+                    <p class="anime-description">
+                        الطبيب تينما يبحث عن المريض السابق الذي أصبح قاتلاً متسلسلاً. قصة مطاردة عبر أوروبا.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Monster-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 15. Erased -->
+            <div class="anime-card">
+                <img src="erased.jpg" alt="Erased">
+                <div class="anime-info">
+                    <h3 class="anime-title">Erased</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> كي سانبي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2012</span>
+                        <span><i class="fas fa-tag"></i> غموض، دراما</span>
+                    </div>
+                    <p class="anime-description">
+                        ساتورو يعود بالزمن إلى طفولته لمنع سلسلة جرائم قتل. قصة مؤثرة عن القدر والفرص الثانية.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Erased-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 16. Psycho-Pass -->
+            <div class="anime-card">
+                <img src="psycho-pass.jpg" alt="Psycho-Pass">
+                <div class="anime-info">
+                    <h3 class="anime-title">Psycho-Pass</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> غين أوروبوتشي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2012</span>
+                        <span><i class="fas fa-tag"></i> خيال علمي، جريمة</span>
+                    </div>
+                    <p class="anime-description">
+                        في مستقبل حيث تقاس نوايا الناس، مفتشو الشرطة يحققون في جرائم باستخدام نظام سايبوغ.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Psycho-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 17. Steins;Gate -->
+            <div class="anime-card">
+                <img src="steins.jpg" alt="Steins;Gate">
+                <div class="anime-info">
+                    <h3 class="anime-title">Steins;Gate</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> نيتريكو</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2009</span>
+                        <span><i class="fas fa-tag"></i> خيال علمي، دراما</span>
+                    </div>
+                    <p class="anime-description">
+                        أوكابي رينتارو يكتشف طريقة للسفر عبر الزمن، مما يؤدي إلى سلسلة من العواقب الكارثية.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Steins-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 18. Tokyo Ghoul -->
+            <div class="anime-card">
+                <img src="tokyo-ghoul.jpg" alt="Tokyo Ghoul">
+                <div class="anime-info">
+                    <h3 class="anime-title">Tokyo Ghoul</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> سوي إيشيدا</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2011</span>
+                        <span><i class="fas fa-tag"></i> رعب نفسي، أكشن</span>
+                    </div>
+                    <p class="anime-description">
+                        كن كانيكي يصبح نصف غول بعد حادث ويحاول الحفاظ على إنسانيته. قصة صراع بين عالمين.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Tokyo-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 19. Mirai Nikki -->
+            <div class="anime-card">
+                <img src="mirai-nikki.jpg" alt="Mirai Nikki">
+                <div class="anime-info">
+                    <h3 class="anime-title">Mirai Nikki</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> ساكا إسيمي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2006</span>
+                        <span><i class="fas fa-tag"></i> إثارة، نفسي</span>
+                    </div>
+                    <p class="anime-description">
+                        يوكي يشارك في لعبة قاتلة مع حاملي يوميات المستقبل، بمساعدة يومية غامضة تتنبأ بالمستقبل.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Mirai-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 20. The Promised Neverland -->
+            <div class="anime-card">
+                <img src="neverland.jpg" alt="The Promised Neverland">
+                <div class="anime-info">
+                    <h3 class="anime-title">The Promised Neverland</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> كايوشيرا</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2016</span>
+                        <span><i class="fas fa-tag"></i> إثارة، فانتازيا مظلمة</span>
+                    </div>
+                    <p class="anime-description">
+                        أطفال في دار أيتام يكتشفون حقيقة مروعة عن مصيرهم ويحاولون الهروب. قصة ذكاء وتخطيط.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Neverland-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 21. Kaiji -->
+            <div class="anime-card">
+                <img src="kaiji.jpg" alt="Kaiji">
+                <div class="anime-info">
+                    <h3 class="anime-title">Kaiji</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> نوبويوكي فوكوموتو</span>
+                        <span><i class="fas fa-calendar-alt"></i> 1996</span>
+                        <span><i class="fas fa-tag"></i> إثارة نفسية، دراما</span>
+                    </div>
+                    <p class="anime-description">
+                        كايجي يشارك في سلسلة من ألعاب القمار الخطيرة لسداد ديونه. قصة عن البقاء والخداع.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Kaiji-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 22. Made in Abyss -->
+            <div class="anime-card">
+                <img src="abyss.jpg" alt="Made in Abyss">
+                <div class="anime-info">
+                    <h3 class="anime-title">Made in Abyss</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> أكيهيتو تسوكوشي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2012</span>
+                        <span><i class="fas fa-tag"></i> مغامرات، فانتازيا مظلمة</span>
+                    </div>
+                    <p class="anime-description">
+                        ريكو وريج تنزلان إلى أعماق الهاوية الغامضة بحثاً عن أم ريكو. عالم غريب وخطر.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Made-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 23. No Game No Life -->
+            <div class="anime-card">
+                <img src="no-game.jpg" alt="No Game No Life">
+                <div class="anime-info">
+                    <h3 class="anime-title">No Game No Life</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> يوكاميرا</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2012</span>
+                        <span><i class="fas fa-tag"></i> فانتازيا، كوميديا</span>
+                    </div>
+                    <p class="anime-description">
+                        أخ وأخت محترفان في الألعاب ينقلان إلى عالم حيث كل النزاعات تحل بالألعاب.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Game-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 24. Re:Zero -->
+            <div class="anime-card">
+                <img src="rezero.jpg" alt="Re:Zero">
+                <div class="anime-info">
+                    <h3 class="anime-title">Re:Zero</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> تاباتشي ناغاتسوكي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2014</span>
+                        <span><i class="fas fa-tag"></i> فانتازيا، دراما</span>
+                    </div>
+                    <p class="anime-description">
+                        سوبارو ينقل إلى عالم فانتازيا مع قدرة العودة بالزمن عند الموت. قصة معاناة وتطور شخصي.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='rezero.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 25. Magi -->
+            <div class="anime-card">
+                <img src="magi.jpg" alt="Magi">
+                <div class="anime-info">
+                    <h3 class="anime-title">Magi</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> شينوبو أوتاكا</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2009</span>
+                        <span><i class="fas fa-tag"></i> فانتازيا، مغامرات</span>
+                    </div>
+                    <p class="anime-description">
+                        علاء الدين، علي بابا ومورغيانا في مغامراتهم عبر دنغونات سحرية وممالك مختلفة.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='magi-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 26. Fate/Zero -->
+            <div class="anime-card">
+                <img src="fate-zero.jpg" alt="Fate/Zero">
+                <div class="anime-info">
+                    <h3 class="anime-title">Fate/Zero</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> غين أوروبوتشي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2006</span>
+                        <span><i class="fas fa-tag"></i> أكشن، فانتازيا</span>
+                    </div>
+                    <p class="anime-description">
+                        حرب الكأس المقدسة الرابعة حيث يتقاتل 7 سحرة مع أبطال تاريخيين من أجل تحقيق أمنية.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='FateZero-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 27. That Time I Got Reincarnated as a Slime -->
+            <div class="anime-card">
+                <img src="slime.jpg" alt="That Time I Got Reincarnated as a Slime">
+                <div class="anime-info">
+                    <h3 class="anime-title">Reincarnated as a Slime</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> فوز</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2013</span>
+                        <span><i class="fas fa-tag"></i> فانتازيا، مغامرات</span>
+                    </div>
+                    <p class="anime-description">
+                        ساتورو يعاد تجسيده كوحل في عالم فانتازيا ويبدأ في بناء مملكة للوحوش. قصة تطور قوة غير متوقعة.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Reincarnated-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 28. Overlord -->
+            <div class="anime-card">
+                <img src="overlord.jpg" alt="Overlord">
+                <div class="anime-info">
+                    <h3 class="anime-title">Overlord</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> كوغانه ماروياما</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2012</span>
+                        <span><i class="fas fa-tag"></i> فانتازيا، أكشن</span>
+                    </div>
+                    <p class="anime-description">
+                        لاعب يجد نفسه عالقاً في لعبة كشخصية شريرة ويبدأ في استكشاف العالم الجديد بكل قوته.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Overlord-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 29. Tower of God -->
+            <div class="anime-card">
+                <img src="tower.jpg" alt="Tower of God">
+                <div class="anime-info">
+                    <h3 class="anime-title">Tower of God</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> سي يو لي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2010</span>
+                        <span><i class="fas fa-tag"></i> فانتازيا، أكشن</span>
+                    </div>
+                    <p class="anime-description">
+                        بام يدخل البرج الأسطوري بحثاً عن صديقته راشيل. عالم معقد مليء بالتحديات والاختبارات.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Tower-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 30. The Rising of the Shield Hero -->
+            <div class="anime-card">
+                <img src="shield.jpg" alt="The Rising of the Shield Hero">
+                <div class="anime-info">
+                    <h3 class="anime-title">Shield Hero</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> أني يوساغي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2013</span>
+                        <span><i class="fas fa-tag"></i> فانتازيا، أكشن</span>
+                    </div>
+                    <p class="anime-description">
+                        ناوفومي، بطل الدرع، يتعرض للخيانة ويبدأ رحلته للانتقام وإثبات قوته في عالم جديد.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Shield-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 31. Sword Art Online -->
+            <div class="anime-card">
+                <img src="sao.jpg" alt="Sword Art Online">
+                <div class="anime-info">
+                    <h3 class="anime-title">Sword Art Online</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> ريكي كاواهارا</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2009</span>
+                        <span><i class="fas fa-tag"></i> خيال علمي، رومانسي</span>
+                    </div>
+                    <p class="anime-description">
+                        كيراتو وعشيرته عالقون في لعبة واقع افتراضي حيث الموت في اللعبة يعني الموت في الواقع.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Sword-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 32. K-On! -->
+            <div class="anime-card">
+                <img src="k-on.jpg" alt="K-On!">
+                <div class="anime-info">
+                    <h3 class="anime-title">K-On!</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> كاكيفلي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2007</span>
+                        <span><i class="fas fa-tag"></i> موسيقى، كوميديا</span>
+                    </div>
+                    <p class="anime-description">
+                        نادي الموسيقى الخفيفة في المدرسة الثانوية وحياتهم اليومية المليئة بالموسيقى والصداقة.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='K-On-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 33. Nichijou -->
+            <div class="anime-card">
+                <img src="nichijou.jpg" alt="Nichijou">
+                <div class="anime-info">
+                    <h3 class="anime-title">Nichijou</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> كي إيغاراشي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2006</span>
+                        <span><i class="fas fa-tag"></i> كوميديا، شريحة من الحياة</span>
+                    </div>
+                    <p class="anime-description">
+                        حياة يومية غير عادية لطلاب المدرسة الثانوية. كوميديا سريعة ومضحكة بلا توقف.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Nichijou-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 34. Gintama -->
+            <div class="anime-card">
+                <img src="gintama.jpg" alt="Gintama">
+                <div class="anime-info">
+                    <h3 class="anime-title">Gintama</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> هيدياكي سوراتشي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2003</span>
+                        <span><i class="fas fa-tag"></i> كوميديا، أكشن</span>
+                    </div>
+                    <p class="anime-description">
+                        غينتوكي ساكاتا وعصابته يقومون بأعمال غريبة في اليابان التي احتلها الفضائيون. كوميديا لا تتوقف.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Gintama-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 35. Great Teacher Onizuka -->
+            <div class="anime-card">
+                <img src="gto.jpg" alt="Great Teacher Onizuka">
+                <div class="anime-info">
+                    <h3 class="anime-title">Great Teacher Onizuka</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> تورو فوجيساوا</span>
+                        <span><i class="fas fa-calendar-alt"></i> 1997</span>
+                        <span><i class="fas fa-tag"></i> كوميديا، دراما</span>
+                    </div>
+                    <p class="anime-description">
+                        أونيزوكا، العضو السابق في عصابة الدراجات النارية، يصبح مدرساً ويغير حياة طلابه بطرق غير تقليدية.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Great-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 36. Barakamon -->
+            <div class="anime-card">
+                <img src="barakamon.jpg" alt="Barakamon">
+                <div class="anime-info">
+                    <h3 class="anime-title">Barakamon</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> ساتسكي يوشينو</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2009</span>
+                        <span><i class="fas fa-tag"></i> كوميديا، شريحة من الحياة</span>
+                    </div>
+                    <p class="anime-description">
+                        سيشو، الخطاط المحترف، ينتقل إلى جزيرة نائية بعد فشله ويجد الإلهام في سكانها البسطاء.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Barakamon-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 37. Kaguya-sama: Love is War -->
+            <div class="anime-card">
+                <img src="kaguya.jpg" alt="Kaguya-sama: Love is War">
+                <div class="anime-info">
+                    <h3 class="anime-title">Kaguya-sama: Love is War</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> أكا أكاساكا</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2015</span>
+                        <span><i class="fas fa-tag"></i> كوميديا، رومانسي</span>
+                    </div>
+                    <p class="anime-description">
+                        كاغويا وشيروغاني، العبقريان الفخوران، يتنافسان في حرب ذكاء لجعل الآخر يعترف بمشاعره أولاً.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Kaguya-sama-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 38. Saiki Kusuo no Psi-nan -->
+            <div class="anime-card">
+                <img src="saiki.jpg" alt="Saiki Kusuo no Psi-nan">
+                <div class="anime-info">
+                    <h3 class="anime-title">Saiki Kusuo no Psi-nan</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> شويتشي أسو</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2012</span>
+                        <span><i class="fas fa-tag"></i> كوميديا، خارق للطبيعة</span>
+                    </div>
+                    <p class="anime-description">
+                        سايكي كوسوو، الفتى ذو القوى الخارقة، يحاول أن يعيش حياة طبيعية رغم كل المضايقات من حوله.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Saiki-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 39. Spy x Family -->
+            <div class="anime-card">
+                <img src="spy-family.jpg" alt="Spy x Family">
+                <div class="anime-info">
+                    <h3 class="anime-title">Spy x Family</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> تاتسويا إيندو</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2019</span>
+                        <span><i class="fas fa-tag"></i> كوميديا، إثارة</span>
+                    </div>
+                    <p class="anime-description">
+                        عائلة غير عادية تتكون من جاسوس، قاتلة محترفة، وطفلة قارئة أفكار. كوميديا قلبية مع جرعة من الإثارة.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Spy-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 40. My Dress-Up Darling -->
+            <div class="anime-card">
+                <img src="dress-up.jpg" alt="My Dress-Up Darling">
+                <div class="anime-info">
+                    <h3 class="anime-title">My Dress-Up Darling</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> شينيتشي فوكودا</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2018</span>
+                        <span><i class="fas fa-tag"></i> رومانسي، كوميديا</span>
+                    </div>
+                    <p class="anime-description">
+                        واكانا يصنع أزياء الكوسبلاي لمارين، الفتاة الجميلة التي تحب الألعاب والأنمي. قصة رومانسية لطيفة.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Dress-Up-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 41. Toradora! -->
+            <div class="anime-card">
+                <img src="toradora.jpg" alt="Toradora!">
+                <div class="anime-info">
+                    <h3 class="anime-title">Toradora!</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> يويوكو تاكيمييا</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2006</span>
+                        <span><i class="fas fa-tag"></i> رومانسي، كوميديا</span>
+                    </div>
+                    <p class="anime-description">
+                        تايجا الصغيرة الغاضبة ورايوجي الهادئ يتعاونان لمساعدة بعضهما في الحب. كوميديا رومانسية مؤثرة.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Toradora-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 42. Haikyuu!! -->
+            <div class="anime-card">
+                <img src="haikyuu.jpg" alt="Haikyuu!!">
+                <div class="anime-info">
+                    <h3 class="anime-title">Haikyuu!!</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> هاروتشي فوروداتي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2012</span>
+                        <span><i class="fas fa-tag"></i> رياضة، مدرسي</span>
+                    </div>
+                    <p class="anime-description">
+                        هيناتا وشويو، اللاعبان القصيران، يتنافسان ويطوران مهاراتهما في كرة الطائرة. قصة رياضية ملهمة.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Haikyuu-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 43. Blue Lock -->
+            <div class="anime-card">
+                <img src="blue-lock.jpg" alt="Blue Lock">
+                <div class="anime-info">
+                    <h3 class="anime-title">Blue Lock</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> مونيي كايسي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2018</span>
+                        <span><i class="fas fa-tag"></i> رياضة، أكشن</span>
+                    </div>
+                    <p class="anime-description">
+                        برنامج تدريب صارم يهدف لخلق أفضل مهاجم في العالم. قصة كرة قدم مكثفة وذات ضغط عالٍ.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Blue-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 44. Slam Dunk -->
+            <div class="anime-card">
+                <img src="slam-dunk.jpg" alt="Slam Dunk">
+                <div class="anime-info">
+                    <h3 class="anime-title">Slam Dunk</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> تاكيهيكو إينوي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 1990</span>
+                        <span><i class="fas fa-tag"></i> رياضة، كوميديا</span>
+                    </div>
+                    <p class="anime-description">
+                        ساكوراغي، المتنمر السابق، ينضم لفريق كرة السلة المدرسي ويطور مهاراته. كلاسيكية رياضية مميزة.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Slam-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 45. Yuri!!! on Ice -->
+            <div class="anime-card">
+                <img src="yuri.jpg" alt="Yuri!!! on Ice">
+                <div class="anime-info">
+                    <h3 class="anime-title">Yuri!!! on Ice</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> ميتسورو كوبو</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2016</span>
+                        <span><i class="fas fa-tag"></i> رياضة، دراما</span>
+                    </div>
+                    <p class="anime-description">
+                        يوري كاتسوكي يعود إلى التزلج بمساعدة بطل التزلج فيكتور نيكيفوروف. قصة رياضية عن الشغف والعلاقات.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Yuri-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 46. Hajime no Ippo -->
+            <div class="anime-card">
+                <img src="ippo.jpg" alt="Hajime no Ippo">
+                <div class="anime-info">
+                    <h3 class="anime-title">Hajime no Ippo</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> جوجي موريكاوا</span>
+                        <span><i class="fas fa-calendar-alt"></i> 1989</span>
+                        <span><i class="fas fa-tag"></i> رياضة، أكشن</span>
+                    </div>
+                    <p class="anime-description">
+                        إيبو، الفتى الخجول، يصبح ملاكماً محترفاً تحت إشراف المدرب كاموغاوا. قصة تحدي وتطور.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Hajime-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 47. Kuroko no Basket -->
+            <div class="anime-card">
+                <img src="kuroko.jpg" alt="Kuroko no Basket">
+                <div class="anime-info">
+                    <h3 class="anime-title">Kuroko no Basket</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> تاداتوشي فوجيماكي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2008</span>
+                        <span><i class="fas fa-tag"></i> رياضة، أكشن</span>
+                    </div>
+                    <p class="anime-description">
+                        فريق كرة السلة المدرسي مع كوروكو، اللاعب الشبح، يتحدى أبطال الجيل المعجزة.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Kuroko-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 48. Run with the Wind -->
+            <div class="anime-card">
+                <img src="run.jpg" alt="Run with the Wind">
+                <div class="anime-info">
+                    <h3 class="anime-title">Run with the Wind</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> شيون ميزونو</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2006</span>
+                        <span><i class="fas fa-tag"></i> رياضة، دراما</span>
+                    </div>
+                    <p class="anime-description">
+                        فريق متنوع من العدائين يتدربون لسباق الماراثون. قصة إنسانية عن التحدي والعمل الجماعي.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Run-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 49. Ao Ashi -->
+            <div class="anime-card">
+                <img src="ao-ashi.jpg" alt="Ao Ashi">
+                <div class="anime-info">
+                    <h3 class="anime-title">Ao Ashi</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> يوجي كوبوناشي</span>
+                        <span><i class="fas fa-calendar-alt"></i> 2015</span>
+                        <span><i class="fas fa-tag"></i> رياضة، دراما</span>
+                    </div>
+                    <p class="anime-description">
+                        أشيتو، موهبة كرة القدم المحلية، ينضم لأكاديمية كرة قدم محترفة ويبدأ رحلته نحو الاحتراف.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Ashi-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 50. Major -->
+            <div class="anime-card">
+                <img src="major.jpg" alt="Major">
+                <div class="anime-info">
+                    <h3 class="anime-title">Major</h3>
+                    <div class="anime-meta">
+                        <span><i class="fas fa-user-edit"></i> تاكويا ميتسودا</span>
+                        <span><i class="fas fa-calendar-alt"></i> 1994</span>
+                        <span><i class="fas fa-tag"></i> رياضة، دراما</span>
+                    </div>
+                    <p class="anime-description">
+                        غورو، ابن لاعب بيسبول محترف، يسعى لتحقيق حلمه بأن يصبح لاعباً كبيراً في الدوري الأمريكي.
+                    </p>
+                    <button class="view-btn" onclick="window.location.href='Major-selection.html'">
+                        عرض التفاصيل <i class="fas fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <script>
+        // تأثيرات شريط التنقل عند التمرير
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // تأثيرات الظهور عند التمرير
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.hidden').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // تأثيرات الجلاء عند التحويم
+        document.querySelectorAll('.feature-card, .anime-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const x = e.clientX - card.getBoundingClientRect().left;
+                const y = e.clientY - card.getBoundingClientRect().top;
+                
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+        
+        // تأثير البحث عند التركيز
+        const searchInput = document.querySelector('.search-box input');
+        searchInput.addEventListener('focus', () => {
+            document.querySelector('.search-box').classList.add('focused');
+        });
+        
+        searchInput.addEventListener('blur', () => {
+            document.querySelector('.search-box').classList.remove('focused');
+        });
+    </script>
+</body>
+</html>
