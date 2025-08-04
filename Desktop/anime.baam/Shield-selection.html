@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بطل الدرع | The Rising of the Shield Hero</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4caf50;
+            --secondary: #ffc107;
+            --dark: #388e3c;
+            --darker: #1b5e20;
+            --light: #c8e6c9;
+            --gray: #a5d6a7;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #2e7d32;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(76, 175, 80, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم المواسم */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #2e7d32;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #2e7d32;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #ffd54f;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+        }
+        
+        /* قسم الأسلحة */
+        .weapons-container {
+            margin-top: 30px;
+        }
+        
+        .weapon-card {
+            background: #2e7d32;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .weapon-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .weapon-users {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #66bb6a;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>بطل الدرع | The Rising of the Shield Hero</h1>
+            <p>أنمي بطل الدرع (Tate no Yuusha no Nariagari)، تعرف على القصة، الشخصيات، المواسم، الأسلحة وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('arcs')">المواسم</button>
+            <button class="tab-btn" onclick="openTab('weapons')">الأسلحة</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأنمي بطل الدرع</h2>
+                <p>تدور أحداث القصة حول ناوفومي إيواتاني، شاب جامعي يتم استدعاؤه إلى عالم خيالي مع ثلاثة آخرين ليكونوا أبطالاً يحمون المملكة من موجات الكوارث. بينما يحصل الأبطال الآخرون على أسلحة هجومية قوية، يحصل ناوفومي على درع دفاعي فقط.</p>
+                
+                <p>بعد خيانة من قبل رفيقته الأميرة مالتي، يجد ناوفومي نفسه منبوذًا ومكروهًا من الجميع. يبدأ رحلته للانتقام وإثبات قوته معتمدًا على نفسه فقط، حيث يكتشف تدريجيًا القدرات الحقيقية للدرع.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل الخيانة والانتقام، النمو الشخصي، التمييز والظلم الاجتماعي، وقوة الإرادة. كما يقدم تحليلًا لطبيعة الخير والشر في ظل الظروف القاسية.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي بطل الدرع من إنتاج استوديو كينما سيتن، مقتبس من سلسلة لايت نوفل تحمل نفس الاسم للكاتب أني يوساغي. بدأ عرض الأنمي في 2019 وحقق شعبية كبيرة بسبب قصته الفريدة وشخصية البطل المعقدة.</p>
+                
+                <h3>المواسم الرئيسية</h3>
+                <ul>
+                    <li>بطل الدرع (الموسم الأول) - 25 حلقة</li>
+                    <li>بطل الدرع II (الموسم الثاني) - 13 حلقة</li>
+                    <li>بطل الدرع III (الموسم الثالث) - 12 حلقة</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي بطل الدرع</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="ناوفومي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ناوفومي إيواتاني</h3>
+                        <span class="character-role">بطل الدرع</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">السلاح:</span> درع الأسطوري</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> تحسين الأسلحة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> واقعي، حذر، قوي الإرادة</div>
+                            <p>بطل القصة الرئيسي، بعد تعرضه للخيانة أصبح قاسي القلب لكنه عادل. يمتلك قدرة فريدة على تحسين وتطوير درعه بطرق غير متوقعة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="رافتاليا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">رافتاليا</h3>
+                        <span class="character-role">فتاة الراكون</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">العرق:</span> دماء راكون</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> قتال بالخنجر</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> مخلصة، شجاعة، عاطفية</div>
+                            <p>أول شخص تبع ناوفومي بعد خيانته، هي فتاة من عرق دماء الراكون تم شراؤها كعبدة. أصبحت مقاتلة قوية تحت تدريبه.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="فيلو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">فيلو</h3>
+                        <span class="character-role">ملكة الطيور</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">العرق:</span> فيلولاي</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> قتال بالريش</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> مرحة، قوية، غيورة</div>
+                            <p>فتاة من عرق الفيلولاي (نصف إنسان نصف طير) انضمت إلى فريق ناوفومي. تتمتع بقدرات طيران وريش حاد كالسكاكين.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="مالتي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">مالتي</h3>
+                        <span class="character-role">الأميرة الخائنة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">السلاح:</span> السيف الأسطوري</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> التخطيط الخادع</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> ماكرة، شريرة، طموحة</div>
+                            <p>الأميرة التي خدعت ناوفومي في البداية وأدت إلى كراهيته من قبل الشعب. تعتبر العدو الرئيسي في القصة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="رين" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">رين أماكي</h3>
+                        <span class="character-role">بطل السيف</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">السلاح:</span> سيف الأسطوري</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> سرعة هجوم</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> شجاع، ساذج، صادق</div>
+                            <p>أحد الأبطال الأربعة، يحمل سيفًا أسطوريًا. على عكس ناوفومي، يتمتع بشعبية كبيرة لكنه يفتقر إلى الخبرة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="إيتسوكي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">إيتسوكي كاواسومي</h3>
+                        <span class="character-role">بطل القوس</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">السلاح:</span> قوس الأسطوري</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> دقة متناهية</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> مغرور، أناني، ضعيف الإرادة</div>
+                            <p>بطل القوس الأسطوري، شخصية مغرورة وأنانية. يعتبر منافسًا لناوفومي ويحاول دائمًا إظهار تفوقه.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المواسم -->
+        <div id="arcs" class="tab-content">
+            <h2>مواسم الأنمي</h2>
+            <p>المراحل الرئيسية لتطور القصة في أنمي بطل الدرع</p>
+            
+            <div class="arcs-container">
+                <!-- موسم 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-shield-alt"></i> الموسم الأول</h3>
+                    <div class="arc-chapters">الحلقات 1-25 (2019)</div>
+                    <p>بداية القصة حيث يتم استدعاء ناوفومي إلى العالم الجديد ويتعرض للخيانة. يركز على رحلته في إثبات نفسه واكتشاف قدرات درعه، مع تربيته لرافتاليا وتكوينه لفريقه.</p>
+                </div>
+                
+                <!-- موسم 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-feather-alt"></i> الموسم الثاني</h3>
+                    <div class="arc-chapters">الحلقات 1-13 (2022)</div>
+                    <p>ناوفومي وفريقه يواجهون تهديدًا جديدًا من أبطال آخرين من عوالم مختلفة. يتم الكشف عن المزيد من أسرار موجات الكوارث والعالم الذي يعيشون فيه.</p>
+                </div>
+                
+                <!-- موسم 3 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-crown"></i> الموسم الثالث</h3>
+                    <div class="arc-chapters">الحلقات 1-12 (2023)</div>
+                    <p>ناوفومي يصبح أكثر قوة ونفوذًا، ويبدأ في مواجهة التحديات السياسية في المملكة إلى جانب التهديدات الخارجية. تتطور علاقاته مع الشخصيات الأخرى بشكل كبير.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الأسلحة -->
+        <div id="weapons" class="tab-content">
+            <h2>أنظمة الأسلحة في بطل الدرع</h2>
+            <p>تعرف على أنظمة الأسلحة والقدرات في عالم بطل الدرع</p>
+            
+            <div class="weapons-container">
+                <!-- سلاح 1 -->
+                <div class="weapon-card">
+                    <h3 class="weapon-title">نظام تحسين الدرع</h3>
+                    <div class="weapon-users">المستخدمون: ناوفومي</div>
+                    <p>القدرة الفريدة لناوفومي على تحسين درعه من خلال امتصاص مواد وأسلحة مختلفة. كل تحسين يمنحه قدرات جديدة ودفاعات خاصة.</p>
+                </div>
+                
+                <!-- سلاح 2 -->
+                <div class="weapon-card">
+                    <h3 class="weapon-title">الدرع الغاضب</h3>
+                    <div class="weapon-users">المستخدمون: ناوفومي</div>
+                    <p>شكل خاص من الدرع يتطلب شحنة عاطفية قوية لتفعيله. يمنح ناوفومي قوة هجومية مؤقتة لكنه يستنزف طاقته.</p>
+                </div>
+                
+                <!-- سلاح 3 -->
+                <div class="weapon-card">
+                    <h3 class="weapon-title">سلسلة تحسين السيف</h3>
+                    <div class="weapon-users">المستخدمون: رين</div>
+                    <p>قدرة بطل السيف على تحسين سلاحه من خلال استخدام مواد مختلفة، مما يمنحه هجمات وعناصر متعددة.</p>
+                </div>
+                
+                <!-- سلاح 4 -->
+                <div class="weapon-card">
+                    <h3 class="weapon-title">أشكال القوس المتعددة</h3>
+                    <div class="weapon-users">المستخدمون: إيتسوكي</div>
+                    <p>قدرة بطل القوس على تغيير شكل قوسه ليتناسب مع مواقف قتالية مختلفة، من الأقواس الطويلة إلى القصيرة السريعة.</p>
+                </div>
+                
+                <!-- سلاح 5 -->
+                <div class="weapon-card">
+                    <h3 class="weapon-title">الرمح المبارك</h3>
+                    <div class="weapon-users">المستخدمون: موتوياسو</div>
+                    <p>قدرة بطل الرمح على استدعاء أسلحة مختلفة من الرماح، مع تركيز خاص على الرماح المقدسة ذات التأثير على الأرواح الشريرة.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي بطل الدرع على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرسمية لمشاهدة الأنمي بجودة عالية وترجمة احترافية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GY5P48XEY/the-rising-of-the-shield-hero" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=the+rising+of+the+shield+hero+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">Aniwatch</div>
+                        <p>منصة غير رسمية توفر الأنمي بجودة عربية</p>
+                    </div>
+                    <a href="https://aniwatch.to/the-rising-of-the-shield-hero-534?ref=search" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>بطل الدرع (الموسم الأول) - 25 حلقة</li>
+                <li>بطل الدرع II (الموسم الثاني) - 13 حلقة</li>
+                <li>بطل الدرع III (الموسم الثالث) - 12 حلقة</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">اللايت نوفل:</h3>
+            <p>بالنسبة للذين يرغبون بمتابعة القصة بعد الأنمي، يمكن قراءة اللايت نوفل من المجلد السادس حيث توقف الموسم الأول.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نيتشيجو | Nichijou</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6a1b9a;
+            --secondary: #e1bee7;
+            --dark: #7e57c2;
+            --darker: #5e35b1;
+            --light: #f3e5f5;
+            --gray: #b39ddb;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #5e35b1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(94, 53, 177, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--darker);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم المواسم */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #5e35b1;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #5e35b1;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: var(--darker);
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #f1d4f7;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(225, 190, 231, 0.3);
+        }
+        
+        /* قسم المفاهيم */
+        .concepts-container {
+            margin-top: 30px;
+        }
+        
+        .concept-card {
+            background: #5e35b1;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .concept-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .concept-description {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #7e57c2;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>نيتشيجو | Nichijou</h1>
+            <p>أنمي الكوميديا الساخر نيتشيجو، تعرف على القصة، الشخصيات، المواقف الكوميدية وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('episodes')">الحلقات</button>
+            <button class="tab-btn" onclick="openTab('comedy')">الكوميديا</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأنمي نيتشيجو</h2>
+                <p>نيتشيجو (الحياة اليومية) هو أنمي كوميدي ساخر يتبع الحياة اليومية لمجموعة من طالبات المدرسة الثانوية وأصدقائهن الغريبي الأطوار. الأنمي لا يتبع قصة خطية بل يعرض سلسلة من المواقف الكوميدية المبالغ فيها.</p>
+                
+                <p>يركز الأنمي على ثلاث طالبات رئيسيات: يووكو، ماي وميو، بالإضافة إلى عالم مليء بالشخصيات الغريبة مثل العبقري الصغير هاكاسي، الرئيسة النينجا، والروبوت نانو والبروفيسورة الصغيرة التي صنعتها.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي الحياة المدرسية اليومية لكن بطريقة مبالغ فيها وغير منطقية، مع التركيز على الكوميديا السريعة، المفاجآت غير المتوقعة، والعناصر السريالية التي تكسر روتين الحياة اليومية.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي Nichijou من إنتاج استوديو كيوتو أنيميشن، مقتبس من مانغا تحمل نفس الاسم للكاتب كيه آرايا. عرض الأنمي في 2011 ويتكون من 26 حلقة. يتميز الأنمي بجودة رسومية عالية وتنوع في أساليب الكوميديا.</p>
+                
+                <h3>الأجزاء الرئيسية</h3>
+                <ul>
+                    <li>الموسم الوحيد (2011) - 26 حلقة</li>
+                    <li>حلقات خاصة (OVA)</li>
+                    <li>مانغا منتهية في 2015</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي نيتشيجو</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="يووكو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">يووكو آينو</h3>
+                        <span class="character-role">الطالبة المتفائلة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> يووكو</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> إثارة المشاكل</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> متفائلة، حماسية، طائشة</div>
+                            <p>طالبة في المدرسة الثانوية، تحب اللعب والمرح، دائماً ما تسبب الفوضى دون قصد، وتعتبر المحرك الرئيسي للعديد من المواقف الكوميدية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="ماي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ماي ميناكامي</h3>
+                        <span class="character-role">الهادئة الغامضة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> ماي</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> الرسم</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> هادئة، غامضة، قوية</div>
+                            <p>صديقة يووكو المقربة، تتمتع بشخصية هادئة لكنها قوية جسدياً، غالباً ما تتفاعل مع مواقف يووكو بلكمات قوية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="ميو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ميو ناكانوهارا</h3>
+                        <span class="character-role">الطالبة المجتهدة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> ميو</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> الدراسة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> مجتهدة، خجولة، مسؤولة</div>
+                            <p>طالبة مجتهدة تحاول الحفاظ على هدوئها لكنها غالباً ما تنزلق إلى مواقف محرجة بسبب تصرفات يووكو.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="نانو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">نانو شينونومي</h3>
+                        <span class="character-role">الروبوت</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> نانو</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> الأعمال المنزلية</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> لطيفة، خجولة، مطيعة</div>
+                            <p>روبوت صنعتها البروفيسورة، تحلم بأن تعيش حياة طبيعية كباقي الطالبات، لكن مظهرها الغريب (مفتاح في ظهرها) يعيق ذلك.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="البروفيسورة" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">البروفيسورة</h3>
+                        <span class="character-role">العالمة الصغيرة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> هاكاسي</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> الاختراعات</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> عبقري، صغير، مزاجي</div>
+                            <p>عالمة صغيرة في السن لكنها عبقريّة، صنعت نانو وتعيش معها، تتميز بشخصية طفولية ومزاجية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="ساكاموتو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ساكاموتو</h3>
+                        <span class="character-role">القط المتكلم</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> ساكاموتو-سان</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> التحدث</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> متكلم، أنيق، مغرور</div>
+                            <p>قط أسود متكلم يعيش مع ميساشي، يتصرف بأناقة ويمتلك شخصية مغرورة، غالباً ما يكون ضحية مواقف كوميدية.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الحلقات -->
+        <div id="episodes" class="tab-content">
+            <h2>أبرز الحلقات</h2>
+            <p>بعض من أشهر المواقف والحلقات في أنمي نيتشيجو</p>
+            
+            <div class="arcs-container">
+                <!-- حلقة 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-laugh-squint"></i> معركة الورق المقوى</h3>
+                    <div class="arc-chapters">الحلقة 2</div>
+                    <p>موقف كوميدي حيث تخوض يووكو وماي معركة شديدة الجدية باستخدام أسلحة من الورق المقوى، مع مؤثرات صوتية وحركية مبالغ فيها.</p>
+                </div>
+                
+                <!-- حلقة 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-hotdog"></i> الهوت دوغ الطائر</h3>
+                    <div class="arc-chapters">الحلقة 7</div>
+                    <p>مشهد شهير حيث يحاول ساكاموتو القط أكل هوت دوغ لكنه يطير بعيداً منه، مما يؤدي إلى سلسلة من ردود الأفعال المبالغ فيها.</p>
+                </div>
+                
+                <!-- حلقة 3 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-running"></i> سباق المدرسة</h3>
+                    <div class="arc-chapters">الحلقة 12</div>
+                    <p>حلقة كاملة مخصصة لسباق المدرسة السنوي، مع مشاهد مبالغ فيها حيث يتحول السباق إلى معركة ملحمية.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الكوميديا -->
+        <div id="comedy" class="tab-content">
+            <h2>أنماط الكوميديا</h2>
+            <p>تعرف على أنواع الكوميديا المستخدمة في أنمي نيتشيجو</p>
+            
+            <div class="concepts-container">
+                <!-- مفهوم 1 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">المبالغة</h3>
+                    <div class="concept-description">الردود المبالغ فيها</div>
+                    <p>أسلوب كوميدي يعتمد على المبالغة في ردود الأفعال، حيث تتحول المواقف البسيطة إلى أحداث درامية مع مؤثرات خاصة مبالغ فيها.</p>
+                </div>
+                
+                <!-- مفهوم 2 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">اللامنطقية</h3>
+                    <div class="concept-description">المواقف السريالية</div>
+                    <p>العديد من المشاهد تخرق قوانين الفيزياء والمنطق، مثل ظهور شخصيات من العدم أو تحول الأشياء إلى أخرى دون تفسير.</p>
+                </div>
+                
+                <!-- مفهوم 3 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">التكرار</h3>
+                    <div class="concept-description">النكات المتكررة</div>
+                    <p>بعض النكات تعتمد على التكرار، مثل محاولات نانو إخفاء أنها روبوت، أو ردود فعل ماي العنيفة تجاه يووكو.</p>
+                </div>
+                
+                <!-- مفهوم 4 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">الكوميديا الجافة</h3>
+                    <div class="concept-description">التوقيت الكوميدي</div>
+                    <p>بعض المشاهد تعتمد على التوقيت الكوميدي الدقيق والصمت المفاجئ لخلق تأثير مضحك.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي نيتشيجو على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=nichijou+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>متوفر في بعض المناطق</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GY8VM9WGY/nichijou" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">هيدرا</div>
+                        <p>متوفر بالترجمة العربية</p>
+                    </div>
+                    <a href="https://www.hidraplay.com/search/nichijou" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>الموسم الوحيد (2011) - 26 حلقة</li>
+                <li>الحلقات الخاصة (OVA)</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">المانغا:</h3>
+            <p>بالنسبة للذين يرغبون بمتابعة القصة بعد الأنمي، يمكن قراءة المانغا التي تحتوي على مواقف كوميدية إضافية.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سورد آرت أونلاين | Sword Art Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2196F3;
+            --secondary: #FF5722;
+            --dark: #1976D2;
+            --darker: #0D47A1;
+            --light: #BBDEFB;
+            --gray: #90CAF9;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #1565C0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(33, 150, 243, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم المواسم */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #1565C0;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #1565C0;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #FF7043;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 87, 34, 0.3);
+        }
+        
+        /* قسم أنظمة اللعبة */
+        .systems-container {
+            margin-top: 30px;
+        }
+        
+        .system-card {
+            background: #1565C0;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .system-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .system-games {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #42A5F5;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>سورد آرت أونلاين | Sword Art Online</h1>
+            <p>أنمي سورد آرت أونلاين (SAO)، تعرف على القصة، الشخصيات، الأجزاء، أنظمة اللعبة وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('arcs')">الأجزاء</button>
+            <button class="tab-btn" onclick="openTab('systems')">أنظمة اللعبة</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأنمي SAO</h2>
+                <p>تدور أحداث القصة في المستقبل القريب حيث أصبحت ألعاب الواقع الافتراضي متقدمة جداً. كيريتو، فتى يبلغ من العمر 14 عاماً، ينضم إلى لعبة Sword Art Online (SAO)، وهي لعبة MMORPG تستخدم نظام NerveGear للواقع الافتراضي الكامل.</p>
+                
+                <p>يتحول حلم اللاعبين إلى كابوس عندما يكتشفون أنهم لا يستطيعون تسجيل الخروج، وأن الموت في اللعبة يعني الموت في الواقع. يجب على كيريتو وآلاف اللاعبين الآخرين اجتياز جميع طوابق البرج للتحرر.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل الواقع الافتراضي، العلاقات الإنسانية في العصر الرقمي، البقاء على قيد الحياة، الحب في ظل الظروف الصعبة، والفرق بين العالم الافتراضي والواقع.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي Sword Art Online من إنتاج استوديو A-1 Pictures، مقتبس من سلسلة لايت نوفل للكاتب ريكي كاواهارا. بدأ عرض الأنمي في 2012 وحقق شعبية كبيرة عالمياً.</p>
+                
+                <h3>الأجزاء الرئيسية</h3>
+                <ul>
+                    <li>Sword Art Online (2012) - 25 حلقة</li>
+                    <li>Sword Art Online II (2014) - 24 حلقة</li>
+                    <li>Sword Art Online: Alicization (2018-2020) - 47 حلقة</li>
+                    <li>Sword Art Online: Progressive (أفلام وسلسلة)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي Sword Art Online</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="كيريتو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">كيريتو</h3>
+                        <span class="character-role">البطل الرئيسي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> السيف الأسود</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> المبارزة بالسيف</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> شجاع، ذكي، مخلص</div>
+                            <p>بطل القصة الرئيسي، أحد أقوى اللاعبين في SAO. يعرف باسم "السيف الأسود" ويصبح رمزاً للأمل للاعبين المحاصرين.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="أوسونا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">أوسونا</h3>
+                        <span class="character-role">البطلة الرئيسية</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> الوميض</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> المبارزة بالسيف الرقيق</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوية، حنونة، صادقة</div>
+                            <p>فتاة قوية تصبح رفيقة كيريتو في SAO ثم زوجته في الواقع. تعرف باسم "الوميض" بسبب سرعتها الكبيرة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="ليفا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ليفا</h3>
+                        <span class="character-role">جنية السيليف</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> جنية السيليف</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> الطيران والمبارزة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> مخلصة، شجاعة، عاطفية</div>
+                            <p>شخصية NPC في ALfheim Online تصبح صديقة مقربة لكيريتو. تلعب دوراً مهماً في قصة الجزء الثاني.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="سينون" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">سينون</h3>
+                        <span class="character-role">قناصة البندقية</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> ملاك الموت</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> القنص الدقيق</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> هادئة، قوية، غامضة</div>
+                            <p>أفضل قناص في Gun Gale Online، تصبح حليفة لكيريتو في الجزء الثاني من الأنمي.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="يوكي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">يوكي</h3>
+                        <span class="character-role">فارس القمر</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> فارس القمر</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> المبارزة بالسيف</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوي، غامض، نبيل</div>
+                            <p>أحد أقوى اللاعبين في SAO، يعرف باسم "فارس القمر". لديه علاقة معقدة مع كيريتو.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="أليس" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">أليس</h3>
+                        <span class="character-role">فارس التكامل</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> فارس التكامل</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> المبارزة بالسيف</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوية، مخلصة، شجاعة</div>
+                            <p>شخصية رئيسية في سلسلة Alicization، تعتبر أقوى فارس في Underworld.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الأجزاء -->
+        <div id="arcs" class="tab-content">
+            <h2>أجزاء الأنمي</h2>
+            <p>المراحل الرئيسية لتطور القصة في أنمي SAO</p>
+            
+            <div class="arcs-container">
+                <!-- جزء 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-gamepad"></i> Sword Art Online</h3>
+                    <div class="arc-chapters">الحلقات 1-14</div>
+                    <p>الجزء الأول حيث يحاصر كيريتو وآلاف اللاعبين في لعبة SAO. يجب عليهم اجتياز 100 طابق للتحرر.</p>
+                </div>
+                
+                <!-- جزء 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-angel"></i> ALfheim Online</h3>
+                    <div class="arc-chapters">الحلقات 15-25</div>
+                    <p>بعد أحداث SAO، يدخل كيريتو لعبة ALfheim Online لإنقاذ أوسونا التي لا تزال محتجزة في الواقع الافتراضي.</p>
+                </div>
+                
+                <!-- جزء 3 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-gun"></i> Gun Gale Online</h3>
+                    <div class="arc-chapters">الحلقات 1-12 (الموسم الثاني)</div>
+                    <p>في الجزء الثاني، يدخل كيريتو لعبة Gun Gale Online للتحقيق في سلسلة جرائم مرتبطة باللعبة.</p>
+                </div>
+                
+                <!-- جزء 4 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-brain"></i> Alicization</h3>
+                    <div class="arc-chapters">الحلقات 1-47 (الموسم الثالث)</div>
+                    <p>أكبر قوس في السلسلة، حيث يجد كيريتو نفسه في عالم Underworld المتقدم مع ذكاء اصطناعي متطور.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم أنظمة اللعبة -->
+        <div id="systems" class="tab-content">
+            <h2>أنظمة الألعاب في SAO</h2>
+            <p>تعرف على أنظمة الألعاب المختلفة التي ظهرت في السلسلة</p>
+            
+            <div class="systems-container">
+                <!-- نظام 1 -->
+                <div class="system-card">
+                    <h3 class="system-title">Sword Art Online (SAO)</h3>
+                    <div class="system-games">اللعبة الأصلية</div>
+                    <p>لعبة MMORPG تستخدم نظام NerveGear للواقع الافتراضي الكامل. تحتوي على 100 طابق يجب اجتيازها. الموت في اللعبة يعني الموت في الواقع.</p>
+                </div>
+                
+                <!-- نظام 2 -->
+                <div class="system-card">
+                    <h3 class="system-title">ALfheim Online (ALO)</h3>
+                    <div class="system-games">لعبة الجنيات</div>
+                    <p>لعبة تتمحور حول الجنيات والقدرة على الطيران. تستخدم نظام AmuSphere الأكثر أماناً من NerveGear.</p>
+                </div>
+                
+                <!-- نظام 3 -->
+                <div class="system-card">
+                    <h3 class="system-title">Gun Gale Online (GGO)</h3>
+                    <div class="system-games">لعبة الرماية</div>
+                    <p>لعبة رماية واقعية مع عناصر خيال علمي. تتميز بنظام البقاء ومباريات الفرق.</p>
+                </div>
+                
+                <!-- نظام 4 -->
+                <div class="system-card">
+                    <h3 class="system-title">Underworld</h3>
+                    <div class="system-games">عالم Alicization</div>
+                    <p>عالم محاكاة متقدم يحتوي على ذكاء اصطناعي متطور. يستخدم تقنية Soul Translator للدخول الكامل للعقل.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي Sword Art Online على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرسمية لمشاهدة الأنمي بجودة عالية وترجمة احترافية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GY5P48XEY/sword-art-online" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=sword+art+online+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">Netflix</div>
+                        <p>متوفر بعض أجزاء الأنمي على نتفليكس</p>
+                    </div>
+                    <a href="https://www.netflix.com/search?q=sword%20art%20online" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>Sword Art Online (الموسم الأول) - 25 حلقة</li>
+                <li>Sword Art Online II - 24 حلقة</li>
+                <li>Sword Art Online: Alicization - 47 حلقة</li>
+                <li>Sword Art Online: Progressive (أفلام وسلسلة)</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">اللايت نوفل:</h3>
+            <p>بالنسبة للذين يرغبون بمتابعة القصة بعد الأنمي، يمكن قراءة اللايت نوفل التي تحتوي على تفاصيل أكثر وتطورات إضافية.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

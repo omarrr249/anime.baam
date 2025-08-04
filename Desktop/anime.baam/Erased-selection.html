@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ممسوحة | ERASED</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e53935;
+            --secondary: #1e88e5;
+            --dark: #b71c1c;
+            --darker: #7f0000;
+            --light: #ffcdd2;
+            --gray: #e57373;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #c62828;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(229, 57, 53, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم الأحداث */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #c62828;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #c62828;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #42a5f5;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(30, 136, 229, 0.3);
+        }
+        
+        /* قسم القدرات */
+        .powers-container {
+            margin-top: 30px;
+        }
+        
+        .power-card {
+            background: #c62828;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .power-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .power-users {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #e53935;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>ممسوحة | ERASED</h1>
+            <p>أنمي إراسد (Boku dake ga Inai Machi)، تعرف على القصة الغامضة، الشخصيات، الأحداث والقدرات الفريدة</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('arcs')">الأحداث</button>
+            <button class="tab-btn" onclick="openTab('powers')">القدرات</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأنمي إراسد</h2>
+                <p>تدور أحداث القصة حول ساتورو فوجينوما، فنان مانغا في التاسعة والعشرين من عمره يمتلك قدرة غريبة تسمى "الإحياء" التي ترسله إلى الوراء في الزمن قبل وقوع المآسي لمنعها من الحدوث.</p>
+                
+                <p>عندما يتهم ظلماً بقتل والدته، يتم إرساله بالزمن إلى الوراء 18 عاماً إلى أيام طفولته، حيث تتاح له فرصة لمنع سلسلة من اختفاءات الأطفال التي حدثت في الماضي، بما في ذلك اختفاء زميلته في الصف كايوري هيناتازوكي.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل القدرية، العدالة، الطفولة، العلاقات الإنسانية، والصراع بين الماضي والمستقبل. كما يقدم نظرة قوية على مواضيع العنف المنزلي وحماية الأطفال.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي ERASED من إنتاج استوديو A-1 Pictures، مقتبس من مانغا تحمل نفس الاسم للكاتب كي سانبي. عرض الأنمي في 2016 ويتكون من 12 حلقة فقط، لكنه حقق نجاحاً كبيراً لنضجه الفكري وحبكته المشوقة.</p>
+                
+                <h3>الأجزاء الرئيسية</h3>
+                <ul>
+                    <li>الأنمي التلفزيوني (2016) - 12 حلقة</li>
+                    <li>المانغا الأصلية (2012-2016) - 8 مجلدات</li>
+                    <li>نسخة لايف أكشن على نتفليكس (2017)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي إراسد</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="ساتورو فوجينوما" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ساتورو فوجينوما</h3>
+                        <span class="character-role">البطل الرئيسي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> الإحياء (Revival)</div>
+                            <div class="detail-row"><span class="detail-label">العمر:</span> 29 سنة (10 في الماضي)</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> ذكي، حساس، مثابر</div>
+                            <p>بطل القصة الرئيسي، فنان مانغا فاشل يمتلك قدرة غريبة على العودة بالزمن لمنع المآسي. يعود إلى طفولته لمحاولة إنقاذ زميلته كايوري.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="كايوري هيناتازوكي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">كايوري هيناتازوكي</h3>
+                        <span class="character-role">الفتاة المفقودة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">العمر:</span> 10 سنوات</div>
+                            <div class="detail-row"><span class="detail-label">الحالة:</span> ضحية محتملة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> لطيفة، وحيدة، شجاعة</div>
+                            <p>زميلة ساتورو في الصف الابتدائي التي تختفي في الماضي. تصبح محور محاولات ساتورو لتغيير الماضي.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="هيروكي كاسي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">هيروكي كاسي</h3>
+                        <span class="character-role">صديق الطفولة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">العمر:</span> 10 سنوات</div>
+                            <div class="detail-row"><span class="detail-label">الدور:</span> الصديق الداعم</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> مخلص، شجاع، متفائل</div>
+                            <p>أفضل صديق لساتورو في طفولته. يساعده في تحقيقاته لمحاولة منع اختفاء الأطفال.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="ساتشيكو فوجينوما" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ساتشيكو فوجينوما</h3>
+                        <span class="character-role">والدة ساتورو</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">العمر:</span> 29 سنة (في الماضي)</div>
+                            <div class="detail-row"><span class="detail-label">الدور:</span> الحامية</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> حنونة، قوية، ذكية</div>
+                            <p>والدة ساتورو التي تقتل في الحاضر مما يؤدي بعودة ساتورو إلى الماضي. تتمتع بحدس قوي وتدعم ابنها دائماً.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="غاكو ياشيرو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">غاكو ياشيرو</h3>
+                        <span class="character-role">المعلم</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">المهنة:</span> معلم مدرسة</div>
+                            <div class="detail-row"><span class="detail-label">الدور:</span> شخصية غامضة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> هادئ، ذكي، غامض</div>
+                            <p>معلم ساتورو وكايوري في المدرسة الابتدائية. يلعب دوراً محورياً في أحداث القصة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="أيري كاتاغيري" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">أيري كاتاغيري</h3>
+                        <span class="character-role">زميلة العمل</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">المهنة:</span> موظفة في مطعم بيتزا</div>
+                            <div class="detail-row"><span class="detail-label">الدور:</span> الدعم في الحاضر</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> نشيطة، متفائلة، داعمة</div>
+                            <p>زميلة ساتورو في العمل في الوقت الحاضر. تساعد في التحقيق في مقتل والدة ساتورو.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الأحداث -->
+        <div id="arcs" class="tab-content">
+            <h2>الأحداث الرئيسية</h2>
+            <p>المراحل الرئيسية لتطور القصة في أنمي إراسد</p>
+            
+            <div class="arcs-container">
+                <!-- حدث 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-undo"></i> العودة إلى الماضي</h3>
+                    <div class="arc-chapters">الحلقات 1-2</div>
+                    <p>بعد اتهامه بقتل والدته، يتم إرسال ساتورو بالزمن إلى الوراء 18 عاماً إلى أيام طفولته. يدرك أن هذه فرصته لمنع اختفاء كايوري والأحداث المأساوية الأخرى.</p>
+                </div>
+                
+                <!-- حدث 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-search"></i> التحقيق</h3>
+                    <div class="arc-chapters">الحلقات 3-7</div>
+                    <p>يبدأ ساتورو التحقيق في اختفاءات الأطفال مع صديقه هيروكي. يحاول حماية كايوري وتغيير الأحداث التي أدت إلى اختفائها في الجدول الزمني الأصلي.</p>
+                </div>
+                
+                <!-- حدث 3 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-lightbulb"></i> اكتشاف الحقيقة</h3>
+                    <div class="arc-chapters">الحلقات 8-10</div>
+                    <p>يكتشف ساتورو هوية القاتل الحقيقي ويحاول إيقافه. في هذه الأثناء، نتعرف أكثر على ماضي الشخصيات ودوافعها.</p>
+                </div>
+                
+                <!-- حدث 4 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-hourglass-end"></i> المواجهة النهائية</h3>
+                    <div class="arc-chapters">الحلقات 11-12</div>
+                    <p>المواجهة الحاسمة بين ساتورو والقاتل، حيث يتم الكشف عن جميع الأسرار وتحديد مصير الشخصيات.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم القدرات -->
+        <div id="powers" class="tab-content">
+            <h2>القدرات الفريدة</h2>
+            <p>تعرف على القدرات الغريبة في عالم إراسد</p>
+            
+            <div class="powers-container">
+                <!-- قدرة 1 -->
+                <div class="power-card">
+                    <h3 class="power-title">الإحياء (Revival)</h3>
+                    <div class="power-users">المستخدم: ساتورو فوجينوما</div>
+                    <p>قدرة ساتورو على العودة بالزمن إلى الوراء قبل وقوع المآسي. تحدث بشكل لا إرادي عندما يكون هناك خطر وشيك، وتمكنه من تغيير الأحداث لمنع المأساة.</p>
+                </div>
+                
+                <!-- قدرة 2 -->
+                <div class="power-card">
+                    <h3 class="power-title">الحدس القوي</h3>
+                    <div class="power-users">المستخدمة: ساتشيكو فوجينوما</div>
+                    <p>تمتلك والدة ساتورو حدساً قوياً يمكّنها من الشعور عندما يكون ابنها في ورطة أو عندما يكون هناك شيء غير صحيح في محيطها.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي إراسد على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرسمية لمشاهدة الأنمي بجودة عالية وترجمة احترافية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GY5P48XEY/erased" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=erased+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">Netflix</div>
+                        <p>متوفر في بعض المناطق</p>
+                    </div>
+                    <a href="https://www.netflix.com/search?q=erased" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>أنمي ERASED (2016) - 12 حلقة</li>
+                <li>المانغا الأصلية (لرؤية النهاية المختلفة)</li>
+                <li>النسخة لايف أكشن (اختياري)</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">المانغا:</h3>
+            <p>بالنسبة للذين يرغبون بمتابعة القصة بعد الأنمي، يمكن قراءة المانغا التي تحتوي على نهاية مختلفة وتفاصيل إضافية.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

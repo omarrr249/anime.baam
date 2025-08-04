@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ذا تايم آي غوت رينكارنيتد آز آ سلايم | That Time I Got Reincarnated as a Slime</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2196F3;
+            --secondary: #FF5722;
+            --dark: #1976D2;
+            --darker: #0D47A1;
+            --light: #BBDEFB;
+            --gray: #90CAF9;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #1E88E5;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(33, 150, 243, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم المواسم */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #1E88E5;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #1E88E5;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #FF7043;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 87, 34, 0.3);
+        }
+        
+        /* قسم القوى السحرية */
+        .magic-container {
+            margin-top: 30px;
+        }
+        
+        .magic-card {
+            background: #1E88E5;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .magic-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .magic-users {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #64B5F6;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>ذا تايم آي غوت رينكارنيتد آز آ سلايم</h1>
+            <p>أنمي That Time I Got Reincarnated as a Slime، تعرف على القصة، الشخصيات، الأجزاء، القوى السحرية وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('arcs')">الأجزاء</button>
+            <button class="tab-btn" onclick="openTab('magic')">القوى السحرية</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة للأنمي</h2>
+                <p>تدور أحداث القصة حول ساتورو ميكامي، موظف عادي في شركة يبلغ من العمر 37 عامًا، يُقتل أثناء محاولته إنقاذ زميل له من مهاجم. بعد وفاته، يستيقظ في عالم خيالي على هيئة سلايم (كائن هلامي) مع قدرات فريدة.</p>
+                
+                <p>بعد أن أعطته التنين العظيم "فيلدورا" اسم "ريمورو تيمبست"، يبدأ ريمورو رحلته لاكتشاف هذا العالم الجديد، حيث يجمع الحلفاء ويبني مملكته الخاصة التي تسعى لتحقيق التعايش السلمي بين جميع الأجناس.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل إعادة الميلاد، بناء المجتمع، الصداقة، القيادة، والعلاقات بين الأجناس المختلفة. كما يقدم نظرة عميقة عن كيفية بناء حضارة من الصفر.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي That Time I Got Reincarnated as a Slime من إنتاج استوديو 8-bit، مقتبس من سلسلة لايت نوفل بنفس الاسم للكاتب فوسي. بدأ عرض الموسم الأول عام 2018 والموسم الثاني عام 2021. كما تم إنتاج أنمي جانبي بعنوان "The Slime Diaries".</p>
+                
+                <h3>الأجزاء الرئيسية</h3>
+                <ul>
+                    <li>الموسم الأول (2018-2019) - 24 حلقة</li>
+                    <li>ذا سلايم دايريز (2021) - 12 حلقة (أنمي جانبي)</li>
+                    <li>الموسم الثاني الجزء الأول (2021) - 12 حلقة</li>
+                    <li>الموسم الثاني الجزء الثاني (2021) - 12 حلقة</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي That Time I Got Reincarnated as a Slime</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="ريمورو تيمبست" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ريمورو تيمبست</h3>
+                        <span class="character-role">البطل الرئيسي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القوة:</span> القدرة على المحاكاة</div>
+                            <div class="detail-row"><span class="detail-label">الجهة:</span> مملكة تيمبست</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> ذكي، لطيف، قوي</div>
+                            <p>البطل الرئيسي للقصة، ساتورو ميكامي السابق الذي أعيد تجسده كسلايم. يمتلك قدرات فريدة ويحاول بناء عالم مثالي.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="فيلدورا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">فيلدورا</h3>
+                        <span class="character-role">التنين العاصفي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القوة:</span> قوة التنين</div>
+                            <div class="detail-row"><span class="detail-label">الجهة:</span> مملكة تيمبست</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوي، مغرور، صديق مخلص</div>
+                            <p>واحد من الأربعة تنانين القديمة، أصبح صديقاً مقرباً لريمورو بعد أن سجنه داخل نفسه.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="شيونا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">شيونا</h3>
+                        <span class="character-role">ملكة العفاريت</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القوة:</span> سحر العفاريت</div>
+                            <div class="detail-row"><span class="detail-label">الجهة:</span> قرية العفاريت</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوية، حكيمة، ملكة</div>
+                            <p>ملكة قرية العفاريت التي تصبح حليفة قوية لريمورو. تتمتع بقوة سحرية هائلة وحكمة كبيرة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="بنيمو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">بنيمو</h3>
+                        <span class="character-role">وزير المالية</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القوة:</span> إدارة الاقتصاد</div>
+                            <div class="detail-row"><span class="detail-label">الجهة:</span> مملكة تيمبست</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> ذكي، عملي، مخلص</div>
+                            <p>غوبلين أصبح وزير المالية في مملكة تيمبست. يتمتع بذكاء حاد في إدارة الاقتصاد والموارد.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="ديابلو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ديابلو</h3>
+                        <span class="character-role">الوصي على ريمورو</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القوة:</span> قوة الشيطان البدائي</div>
+                            <div class="detail-row"><span class="detail-label">الجهة:</span> مملكة تيمبست</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوي، مخلص بشكل مفرط، غامض</div>
+                            <p>أحد الشياطين البدائيين الذين أصبحوا أتباعاً لريمورو. يعتبر من أقوى الشخصيات في العالم.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="هيناتا ساكاغوتشي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">هيناتا ساكاغوتشي</h3>
+                        <span class="character-role">البشرية القوية</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القوة:</span> مهارات قتالية خارقة</div>
+                            <div class="detail-row"><span class="detail-label">الجهة:</span> اليابان</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوية، مستقلة، مثابرة</div>
+                            <p>فتاة يابانية تم نقلها إلى العالم الجديد مع مجموعة أخرى. تعتبر من أقوى البشر في القصة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الأجزاء -->
+        <div id="arcs" class="tab-content">
+            <h2>أجزاء الأنمي</h2>
+            <p>المراحل الرئيسية لتطور القصة في أنمي That Time I Got Reincarnated as a Slime</p>
+            
+            <div class="arcs-container">
+                <!-- جزء 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-dungeon"></i> بداية الرحلة</h3>
+                    <div class="arc-chapters">الحلقات 1-12 (الموسم الأول)</div>
+                    <p>بداية القصة حيث يستيقظ ريمورو كسلايم في كهف ويبدأ باكتشاف العالم الجديد، يلتقي بفيلدورا ويحصل على قدراته الفريدة.</p>
+                </div>
+                
+                <!-- جزء 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-city"></i> تأسيس تيمبست</h3>
+                    <div class="arc-chapters">الحلقات 13-24 (الموسم الأول)</div>
+                    <p>يبدأ ريمورو ببناء مملكة تيمبست ويجمع الحلفاء من مختلف الأجناس، يواجه العديد من التحديات والأعداء.</p>
+                </div>
+                
+                <!-- جزء 3 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-crown"></i> حرب المهرجان</h3>
+                    <div class="arc-chapters">الحلقات 1-12 (الموسم الثاني الجزء الأول)</div>
+                    <p>يتعرض ريمورو ومملكته لتهديد كبير من مملكة فارموس، مما يؤدي إلى حرب كبيرة تتطلب كل مهاراته وقدراته.</p>
+                </div>
+                
+                <!-- جزء 4 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-globe"></i> الاعتراف الدولي</h3>
+                    <div class="arc-chapters">الحلقات 1-12 (الموسم الثاني الجزء الثاني)</div>
+                    <p>بعد الحرب، تسعى مملكة تيمبست للحصول على اعتراف دولي وتوطيد علاقاتها مع القوى الأخرى في العالم.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم القوى السحرية -->
+        <div id="magic" class="tab-content">
+            <h2>القوى السحرية في العالم</h2>
+            <p>تعرف على نظام القوى السحرية في عالم That Time I Got Reincarnated as a Slime</p>
+            
+            <div class="magic-container">
+                <!-- قوة 1 -->
+                <div class="magic-card">
+                    <h3 class="magic-title">القدرة على المحاكاة</h3>
+                    <div class="magic-users">المستخدمون: ريمورو</div>
+                    <p>قوة فريدة يتمتع بها ريمورو تمكنه من تحليل ونسخ أي قدرة أو سحر يراه، ثم تطويره ليكون أقوى من الأصل.</p>
+                </div>
+                
+                <!-- قوة 2 -->
+                <div class="magic-card">
+                    <h3 class="magic-title">قوة التنين</h3>
+                    <div class="magic-users">المستخدمون: فيلدورا، فيلدوا</div>
+                    <p>قوة سحرية هائلة يتمتع بها التنانين القديمة، تمكنهم من التحكم في العناصر وإطلاق هجمات مدمرة.</p>
+                </div>
+                
+                <!-- قوة 3 -->
+                <div class="magic-card">
+                    <h3 class="magic-title">قوة الشيطان البدائي</h3>
+                    <div class="magic-users">المستخدمون: ديابلو، تيستاروسا</div>
+                    <p>قوة سحرية مظلمة يتمتع بها الشياطين البدائيون، تمنحهم قدرات خارقة وسيطرة على القوى المظلمة.</p>
+                </div>
+                
+                <!-- قوة 4 -->
+                <div class="magic-card">
+                    <h3 class="magic-title">سحر العفاريت</h3>
+                    <div class="magic-users">المستخدمون: شيونا</div>
+                    <p>قوة سحرية فريدة للعفاريت تمكنهم من التحكم في الطبيعة والعناصر الأساسية.</p>
+                </div>
+                
+                <!-- قوة 5 -->
+                <div class="magic-card">
+                    <h3 class="magic-title">قوة الأبطال</h3>
+                    <div class="magic-users">المستخدمون: هيناتا، بعض البشر</div>
+                    <p>قوة فريدة يتمتع بها بعض البشر المنقولين، تمنحهم قدرات خارقة تجعلهم منافسين للأبطال الأسطوريين.</p>
+                </div>
+                
+                <!-- قوة 6 -->
+                <div class="magic-card">
+                    <h3 class="magic-title">قوة الملوك الوحشيين</h3>
+                    <div class="magic-users">المستخدمون: الملوك الوحشيون</div>
+                    <p>قوة يتمتع بها الملوك الوحشيون الذين يحكمون مناطق واسعة، تمنحهم سيطرة على أتباعهم وقدرات قتالية هائلة.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي That Time I Got Reincarnated as a Slime على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرسمية لمشاهدة الأنمي بجودة عالية وترجمة احترافية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GRDV0019R/that-time-i-got-reincarnated-as-a-slime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=That+Time+I+Got+Reincarnated+as+a+Slime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">Aniwatch</div>
+                        <p>منصة غير رسمية توفر الأنمي بجودة عربية</p>
+                    </div>
+                    <a href="https://aniwatch.to/that-time-i-got-reincarnated-as-a-slime-47?ref=search" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>الموسم الأول (2018-2019) - 24 حلقة</li>
+                <li>ذا سلايم دايريز (2021) - 12 حلقة (أنمي جانبي)</li>
+                <li>الموسم الثاني الجزء الأول (2021) - 12 حلقة</li>
+                <li>الموسم الثاني الجزء الثاني (2021) - 12 حلقة</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">اللايت نوفل والمانجا:</h3>
+            <p>بالنسبة للذين يرغبون بمتابعة القصة بعد الأنمي، يمكن قراءة المانجا أو اللايت نوفل حيث توجد أحداث أكثر تطوراً بعد حيث توقف الأنمي.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

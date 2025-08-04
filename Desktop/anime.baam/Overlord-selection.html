@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أوفرلورد | Overlord</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #9c27b0;
+            --secondary: #ff9800;
+            --dark: #7b1fa2;
+            --darker: #4a0072;
+            --light: #e1bee7;
+            --gray: #b39ddb;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #8e24aa;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(156, 39, 176, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم المواسم */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #8e24aa;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #8e24aa;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #ffb74d;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.3);
+        }
+        
+        /* قسم القوى السحرية */
+        .magic-container {
+            margin-top: 30px;
+        }
+        
+        .magic-card {
+            background: #8e24aa;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .magic-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .magic-users {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #ba68c8;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>أوفرلورد | Overlord</h1>
+            <p>أنمي أوفرلورد (Overlord)، تعرف على القصة، الشخصيات، المواسم، السحر وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('arcs')">المواسم</button>
+            <button class="tab-btn" onclick="openTab('magic')">السحر</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأنمي أوفرلورد</h2>
+                <p>تدور أحداث القصة حول لاعب يوري ألفا (مومونجا) الذي يجد نفسه محاصراً داخل لعبة الواقع الافتراضي "يغردراسيل" بعد إغلاق الخوادم. يستيقظ في جسده داخل اللعبة كساحر غير ميت قوي جداً، مع بقاء جميع خوادم NPC الخاصة بنقابه "أينز أول غاون" وقد أصبحت كائنات حية ذات وعي.</p>
+                
+                <p>يقرر مومونجا، الذي يتبنى الآن اسم "أينز أول غاون"، استكشاف هذا العالم الجديد واكتشاف ما إذا كان هناك لاعبون آخرون مثله، مع الحفاظ على صورة نقابه القوية والمخيفة.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل القوة والسلطة، الأخلاق في عالم بلا قوانين، العلاقة بين الخالق والمخلوق، والصراع بين العواطف والمنطق.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي أوفرلورد من إنتاج استوديو مادهاوس، مقتبس من سلسلة لايت نوفل تحمل نفس الاسم للكاتب كوغانه ماروياما. بدأ عرض الأنمي في 2015 وحقق شعبية كبيرة بسبب قصته الفريدة وشخصياته المميزة.</p>
+                
+                <h3>المواسم الرئيسية</h3>
+                <ul>
+                    <li>أوفرلورد (2015) - 13 حلقة</li>
+                    <li>أوفرلورد II (2018) - 13 حلقة</li>
+                    <li>أوفرلورد III (2018) - 13 حلقة</li>
+                    <li>أوفرلورد IV (2022) - 13 حلقة</li>
+                    <li>فيلم Overlord: The Undead King (2017)</li>
+                    <li>فيلم Overlord: The Dark Warrior (2017)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي أوفرلورد</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="أينز أول غاون" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">أينز أول غاون</h3>
+                        <span class="character-role">الساحر الأعلى</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القوة:</span> ساحر مستوى 100</div>
+                            <div class="detail-row"><span class="detail-label">العرق:</span> غير ميت</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوي، حكيم، وقائد</div>
+                            <p>بطل القصة الرئيسي، المعروف سابقاً باسم مومونجا. يحاول فهم العالم الجديد الذي وجد نفسه فيه مع الحفاظ على هيبة نقابه.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="ألبيدو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ألبيدو</h3>
+                        <span class="character-role">حارسة الأرضية</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القوة:</span> مستوى 100</div>
+                            <div class="detail-row"><span class="detail-label">العرق:</span> شيطان</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> مخلصة، قوية، عاطفية</div>
+                            <p>حارسة الأرضية الأولى في نازاريك، تعشق أينز حباً شديداً وتعتبره إلهاً. هي واحدة من أقوى شخصيات النقابة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="شالتيير" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">شالتيير</h3>
+                        <span class="character-role">حارسة الأرضية</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القوة:</span> مستوى 100</div>
+                            <div class="detail-row"><span class="detail-label">العرق:</span> غير ميت</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قاسية، مخلصة، استراتيجية</div>
+                            <p>حارسة الأرضية الثالثة في نازاريك، مسؤولة عن الدفاعات العامة للنقابة. تتمتع بذكاء استراتيجي حاد.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="دميورج" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">دميورج</h3>
+                        <span class="character-role">حارس الأرضية</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القوة:</span> مستوى 100</div>
+                            <div class="detail-row"><span class="detail-label">العرق:</span> شيطان</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> شرير، مخلص، قوي</div>
+                            <p>حارس الأرضية السابعة في نازاريك، معروف بقسوته وولائه المطلق لأينز. يمتلك قوة هائلة في القتال.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="آينز" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">آينز</h3>
+                        <span class="character-role">خادمة القتال</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القوة:</span> مستوى 100</div>
+                            <div class="detail-row"><span class="detail-label">العرق:</span> غير ميت</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوية، مخلصة، صامتة</div>
+                            <p>خادمة القتال الرئيسية لأينز، تتمتع بقوة هائلة وسرعة خارقة. نادراً ما تتكلم ولكنها مميتة في القتال.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="سيباس تيان" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">سيباس تيان</h3>
+                        <span class="character-role">حارس الأرضية</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القوة:</span> مستوى 100</div>
+                            <div class="detail-row"><span class="detail-label">العرق:</span> تنين قديم</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> حكيم، قوي، مخلص</div>
+                            <p>حارس الأرضية الرابعة في نازاريك، هو تنين قديم قوي جداً. يعتبر أحد أكثر الشخصيات حكمة في النقابة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المواسم -->
+        <div id="arcs" class="tab-content">
+            <h2>مواسم الأنمي</h2>
+            <p>المراحل الرئيسية لتطور القصة في أنمي أوفرلورد</p>
+            
+            <div class="arcs-container">
+                <!-- موسم 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-skull"></i> الموسم الأول</h3>
+                    <div class="arc-chapters">الحلقات 1-13 (2015)</div>
+                    <p>بداية القصة حيث يجد أينز نفسه في عالم جديد ويبدأ باستكشافه. يلتقي بمجموعة من المغامرين ويؤسس شخصية "مومون" لاستكشاف العالم دون الكشف عن هويته الحقيقية.</p>
+                </div>
+                
+                <!-- موسم 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-lizard"></i> الموسم الثاني</h3>
+                    <div class="arc-chapters">الحلقات 1-13 (2018)</div>
+                    <p>يركز على مملكة السحالي والصراع بينها وبين قوات نازاريك. يظهر أينز قوته كحاكم ويبدأ في التخطيط لتوسيع نفوذه.</p>
+                </div>
+                
+                <!-- موسم 3 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-king"></i> الموسم الثالث</h3>
+                    <div class="arc-chapters">الحلقات 1-13 (2018)</div>
+                    <p>أينز يشن حرباً على المملكة البشرية ويظهر قوة نازاريك الكاملة. تتوج الأحداث بمعركة كبرى تثبت تفوق أينز.</p>
+                </div>
+                
+                <!-- موسم 4 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-crown"></i> الموسم الرابع</h3>
+                    <div class="arc-chapters">الحلقات 1-13 (2022)</div>
+                    <p>أينز يؤسس مملكته الخاصة "إمبراطورية سوروشان" ويبدأ في التخطيط لغزو العالم. تظهر تحديات جديدة وتهديدات محتملة.</p>
+                </div>
+                
+                <!-- أفلام -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-film"></i> الأفلام</h3>
+                    <div class="arc-chapters">فيلمان (2017)</div>
+                    <p>فيلم Overlord: The Undead King و Overlord: The Dark Warrior، يعيدان سرد أحداث الموسم الأول مع إضافات جديدة.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم السحر -->
+        <div id="magic" class="tab-content">
+            <h2>نظام السحر في أوفرلورد</h2>
+            <p>تعرف على نظام القوى السحرية في عالم أوفرلورد</p>
+            
+            <div class="magic-container">
+                <!-- سحر 1 -->
+                <div class="magic-card">
+                    <h3 class="magic-title">السحر الأعلى</h3>
+                    <div class="magic-users">المستخدمون: أينز أول غاون</div>
+                    <p>أقوى أنواع السحر في العالم، يتطلب مستويات عالية جداً لاستخدامه. أينز قادر على استخدام سحر المستوى العاشر وهو الأعلى.</p>
+                </div>
+                
+                <!-- سحر 2 -->
+                <div class="magic-card">
+                    <h3 class="magic-title">سحر العناصر</h3>
+                    <div class="magic-users">المستخدمون: معظم السحرة</div>
+                    <p>سحر يعتمد على عناصر الطبيعة مثل النار، الماء، الأرض والهواء. تختلف قوته حسب مستوى المستخدم.</p>
+                </div>
+                
+                <!-- سحر 3 -->
+                <div class="magic-card">
+                    <h3 class="magic-title">سحر الموت</h3>
+                    <div class="magic-users">المستخدمون: غير الأحياء</div>
+                    <p>سحر متخصص يستخدمه غير الأحياء، يركز على استدعاء الموتى، التحكم بهم واستخدام طاقة الموت.</p>
+                </div>
+                
+                <!-- سحر 4 -->
+                <div class="magic-card">
+                    <h3 class="magic-title">سحر القديسين</h3>
+                    <div class="magic-users">المستخدمون: رجال الدين</div>
+                    <p>سحر مقدس يستخدمه رجال الدين، فعال جداً ضد غير الأحياء والكائنات الشريرة.</p>
+                </div>
+                
+                <!-- سحر 5 -->
+                <div class="magic-card">
+                    <h3 class="magic-title">سحر التخصص</h3>
+                    <div class="magic-users">المستخدمون: شخصيات محددة</div>
+                    <p>سحر فريد لشخصيات معينة مثل ألبيدو ودميورج، يعتمد على عرقهم وقدراتهم الفريدة.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي أوفرلورد على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرسمية لمشاهدة الأنمي بجودة عالية وترجمة احترافية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GY5P48XEY/overlord" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=overlord+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">Aniwatch</div>
+                        <p>منصة غير رسمية توفر الأنمي بجودة عربية</p>
+                    </div>
+                    <a href="https://aniwatch.to/overlord-534?ref=search" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>أوفرلورد (الموسم الأول) - 13 حلقة</li>
+                <li>فيلم Overlord: The Undead King</li>
+                <li>فيلم Overlord: The Dark Warrior</li>
+                <li>أوفرلورد II (الموسم الثاني) - 13 حلقة</li>
+                <li>أوفرلورد III (الموسم الثالث) - 13 حلقة</li>
+                <li>أوفرلورد IV (الموسم الرابع) - 13 حلقة</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">اللايت نوفل:</h3>
+            <p>بالنسبة للذين يرغبون بمتابعة القصة بعد الأنمي، يمكن قراءة اللايت نوفل من المجلد العاشر حيث توقف الموسم الرابع.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

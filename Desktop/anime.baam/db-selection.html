@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دراغون بول | Dragon Ball</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff9800;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #e0e0e0;
+            --gray: #a4b0be;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--gray);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab-btn:hover {
+            color: var(--light);
+        }
+        
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--primary);
+            border-right: 3px solid var(--primary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #1e1e1e;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 152, 0, 0.2);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        /* قسم الأركات */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #1e1e1e;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--primary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #1e1e1e;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--primary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #ffb74d;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 152, 0, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('arcs')">الأركات</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لدراغون بول</h2>
+                <p>تدور أحداث القصة حول سون غوكو، فتى سايان من كوكب فيجيتا يتم إرساله إلى الأرض لتدميرها، لكنه يصاب بفقدان الذاكرة وينشأ كفتى طيب القلب. يبدأ غوكو رحلته في البحث عن كرات التنين الأسطورية التي يمكنها تحقيق أي أمنية لمن يجمعها جميعاً.</p>
+                
+                <p>على مدار السلسلة، يواجه غوكو العديد من الأعداء الأقوياء ويتحدى حدود قوته باستمرار. من بطولات فنون القتال إلى المعارك الكونية ضد أعداء يهددون وجود الكون كله، تتطور قصة غوكو وأصدقائه في عالم مليء بالمغامرات والإثارة.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>تتناول القصة مواضيع مثل الصداقة، التضحية، تحسين الذات، وقوة الإرادة. تقدم السلسلة مزيجاً من القتال المثير، الكوميديا، والعواطف الإنسانية، مما جعلها واحدة من أشهر سلاسل الأنمي على الإطلاق.</p>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي دراغون بول</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="goku.jpg" alt="سون غوكو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">سون غوكو</h3>
+                        <span class="character-role">البطل الرئيسي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> سوبر سايان، كي-أوه-كين</div>
+                            <div class="detail-row"><span class="detail-label">النوع:</span> سايان</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> طيب القلب، شجاع، يحب القتال</div>
+                            <p>بطل القصة الرئيسي، سايان من كوكب فيجيتا يتمتع بقوة هائلة وشغف كبير بالقتال. يتطور باستمرار لمواجهة تهديدات أقوى.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="vegeta.jpg" alt="فيجيتا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">فيجيتا</h3>
+                        <span class="character-role">أمير السايان</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> سوبر سايان</div>
+                            <div class="detail-row"><span class="detail-label">النوع:</span> سايان</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> فخور، عنيد، قوي</div>
+                            <p>أمير السايان الذي كان في البداية عدو لغوكو، ثم يصبح حليفه وصديقه. يسعى دائماً لتجاوز غوكو في القوة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="gohan.jpg" alt="غوهان" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">سون غوهان</h3>
+                        <span class="character-role">ابن غوكو</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> هجين سايان-إنسان</div>
+                            <div class="detail-row"><span class="detail-label">النوع:</span> هجين</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> ذكي، قوي، مسالم</div>
+                            <p>ابن غوكو الأكبر، يتمتع بإمكانيات قتالية هائلة تفوق والده. يفضل الحياة الأكاديمية لكنه يضطر للقتال عند الحاجة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="piccolo.jpg" alt="بيكولو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">بيكولو</h3>
+                        <span class="character-role">ناميكيان</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> تقنيات ناميكيان</div>
+                            <div class="detail-row"><span class="detail-label">النوع:</span> ناميكيان</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> جاد، حكيم، قوي</div>
+                            <p>كان في البداية عدو لغوكو، ثم يصبح مدرب غوهان وحليف مقرب لعائلة غوكو. يتمتع بحكمة وقوة كبيرة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="bulma.jpg" alt="بولما" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">بولما</h3>
+                        <span class="character-role">عالمة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> ذكاء عالي</div>
+                            <div class="detail-row"><span class="detail-label">النوع:</span> إنسان</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> ذكية، ثرية، عنيدة</div>
+                            <p>ابنة عائلة بريفس الثرية، عالمة عبقرية صممت رادار كرات التنين. صديقة غوكو منذ الطفولة وزوجة فيجيتا لاحقاً.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="krillin.jpg" alt="كريلين" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">كريلين</h3>
+                        <span class="character-role">أقوى إنسان</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> تقنيات قتالية</div>
+                            <div class="detail-row"><span class="detail-label">النوع:</span> إنسان</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> شجاع، مخلص، مضحك</div>
+                            <p>أقوى مقاتل بشري وأول صديق لغوكو. يشارك في العديد من المعارك رغم محدودية قوته مقارنة بالخصوم.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 7 -->
+                <div class="character-card">
+                    <img src="frieza.jpg" alt="فريزا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">فريزا</h3>
+                        <span class="detail-label">العدو الرئيسي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> تحولات متعددة</div>
+                            <div class="detail-row"><span class="detail-label">النوع:</span> غير معروف</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> شرير، متعجرف، قوي</div>
+                            <p>أحد أخطر الأعداء في السلسلة، دمر كوكب فيجيتا واستعبد السايان. يملك قوة هائلة وعدة أشكال تحول.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 8 -->
+                <div class="character-card">
+                    <img src="trunks.jpg" alt="ترانكس" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ترانكس</h3>
+                        <span class="character-role">ابن فيجيتا</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> سوبر سايان</div>
+                            <div class="detail-row"><span class="detail-label">النوع:</span> هجين</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> جاد، قوي، من المستقبل</div>
+                            <p>ابن فيجيتا وبولما من المستقبل، يأتي بآلة الزمن لتحذير الجميع من أندرويدات مدمرة. يملك سيفاً مميزاً.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 9 -->
+                <div class="character-card">
+                    <img src="cell.jpg" alt="سيل" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">سيل</h3>
+                        <span class="character-role">أندرويد</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> تقنيات جميع المقاتلين</div>
+                            <div class="detail-row"><span class="detail-label">النوع:</span> أندرويد</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> شرير، متغطرس، قوي</div>
+                            <p>أندرويد كامل مصمم من خلايا جميع المقاتلين الأقوياء. يسعى للكمال عن طريق امتصاص أندرويدات أخرى.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 10 -->
+                <div class="character-card">
+                    <img src="beerus.jpg" alt="بيروس" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">بيروس</h3>
+                        <span class="character-role">حاكم الدمار</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> قوة قوية</div>
+                            <div class="detail-row"><span class="detail-label">النوع:</span> حاكم الدمار</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> كسول، غريب الأطوار، قوي جداً</div>
+                            <p>حاكم الدمار المسؤول عن تدمير الكواكب. يتمتع بقوة لا يمكن تصورها وشغف كبير بالطعام اللذيذ.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الأركات -->
+        <div id="arcs" class="tab-content">
+            <h2>أركات القصة</h2>
+            <p>المراحل الرئيسية لتطور القصة في أنمي دراغون بول</p>
+            
+            <div class="arcs-container">
+                <!-- أركة 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-book-open"></i> أرك البحث عن كرات التنين</h3>
+                    <div class="arc-chapters">دراغون بول الكلاسيكية</div>
+                    <p>بداية القصة حيث يبدأ غوكو رحلته مع بولما للبحث عن كرات التنين، مع مواجهة العديد من الأعداء مثل الجيش الأحمر وبيلوس.</p>
+                </div>
+                
+                <!-- أركة 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-users"></i> أرك سايان</h3>
+                    <div class="arc-chapters">دراغون بول زد</div>
+                    <p>ظهور راديتز وكشف حقيقة أصول غوكو السايانية، ثم قدوم فيجيتا ونابا ومواجهة شرسة تكلف حياة العديد من الأصدقاء.</p>
+                </div>
+                
+                <!-- أركة 3 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-bomb"></i> أرك فريزا</h3>
+                    <div class="arc-chapters">دراغون بول زد</div>
+                    <p>الرحلة إلى كوكب ناميك ومواجهة فريزا الشرير، حيث يتحول غوكو لأول مرة إلى سوبر سايان في معركة تاريخية.</p>
+                </div>
+                
+                <!-- أركة 4 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-crown"></i> أرك السيل</h3>
+                    <div class="arc-chapters">دراغون بول زد</div>
+                    <p>ظهور ترانكس من المستقبل وتحذيره من الأندرويدات، ثم ظهور السيل ومواجهته في بطولة سيل التي تصل ذروتها بوفاة غوكو.</p>
+                </div>
+
+                <!-- أركة 5 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-ghost"></i> أرك ماجين بوو</h3>
+                    <div class="arc-chapters">دراغون بول زد</div>
+                    <p>ظهور ماجين بوو الشرير الذي يهدد الكون كله، مع ظهور تحولات جديدة للسوبر سايان ومشاركة غوهان كبطل رئيسي.</p>
+                </div>
+
+                <!-- أركة 6 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-god"></i> أرك الحكام</h3>
+                    <div class="arc-chapters">دراغون بول سوبر</div>
+                    <p>ظهور بيروس حاكم الدمار وويكس، ثم بطولة الكون بين جميع الأكوان ووصول غوكو لتحول السوبر سايان .</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي دراغون بول على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرسمية لمشاهدة الأنمي بجودة عالية وترجمة احترافية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GRMG8ZQZR/dragon-ball-super" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-netflix"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">نتفليكس</div>
+                        <p>متاح في بعض المناطق بترجمة متعددة اللغات ودبلجة</p>
+                    </div>
+                    <a href="https://www.netflix.com/title/80000665" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">Aniwatch</div>
+                        <p>منصة غير رسمية توفر الأنمي بجودة عربية</p>
+                    </div>
+                    <a href="https://aniwatch.to/dragon-ball-157?ref=search" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>دراغون بول (الحلقات 1-153)</li>
+                <li>دراغون بول زد (الحلقات 1-291) أو دراغون بول زد كاي (النسخة المعدلة)</li>
+                <li>دراغون بول جي تي (اختياري، غير مرتبط بالقصة الرئيسية)</li>
+                <li>أفلام دراغون بول (خاصة الأفلام الجديدة)</li>
+                <li>دراغون بول سوبر (الحلقات 1-131)</li>
+                <li>دراغون بول سوبر: برولي (فيلم)</li>
+                <li>دراغون بول سوبر: سوبر هيرو (فيلم)</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سايكو-باس | Psycho-Pass</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #c90054;
+            --secondary: #00bcd4;
+            --dark: #000000;
+            --darker: #880e4f;
+            --light: #f8bbd0;
+            --gray: #f48fb1;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #ad1457;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(233, 30, 99, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم المواسم */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #ad1457;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #ad1457;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #26c6da;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.3);
+        }
+        
+        /* قسم الأسلحة */
+        .weapons-container {
+            margin-top: 30px;
+        }
+        
+        .weapon-card {
+            background: #ad1457;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .weapon-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .weapon-users {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #e91e63;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>سايكو-باس | Psycho-Pass</h1>
+            <p>أنمي سايكو-باس، تعرف على القصة، الشخصيات، المواسم، نظام سيبيل وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('arcs')">المواسم</button>
+            <button class="tab-btn" onclick="openTab('sibyl')">نظام سيبيل</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأنمي سايكو-باس</h2>
+                <p>تدور أحداث القصة في مستقبل حيث تقوم الحكومة بقياس حالة المواطنين العقلية والنفسية من خلال نظام يسمى "سيبيل". يتم تحديد مصير الأفراد بناءً على "معامل الجريمة" الخاص بهم، والذي يقيس احتمالية ارتكابهم للجرائم.</p>
+                
+                <p>تتبع القصة وحدة الشرطة الخاصة المسؤولة عن التعامل مع المجرمين المحتملين، خاصة المفتش أكان تسونيموري والمفتشة الجديدة شينيا كوغامي، بينما يحاولان حل سلسلة من الجرائم الغامضة التي تتحدى نظام سيبيل نفسه.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل حرية الإرادة، العدالة الاجتماعية، طبيعة الشر، وتأثير التكنولوجيا على المجتمع. كما يقدم نقداً لأنظمة المراقبة والتحكم الاجتماعي.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي سايكو-باس من إنتاج استوديو برودكشن آي.جي، من تأليف جين أوروبو (الكاتب الرئيسي لسلسلة الفتاة الساحرة مادوكا ماجيكا). بدأ عرض الأنمي في 2012 وحقق نجاحاً كبيراً بسبب قصته المعقدة وشخصياته العميقة.</p>
+                
+                <h3>المواسم والأفلام</h3>
+                <ul>
+                    <li>سايكو-باس (الموسم الأول) - 22 حلقة (2012-2013)</li>
+                    <li>سايكو-باس 2 (الموسم الثاني) - 11 حلقة (2014)</li>
+                    <li>فيلم سايكو-باس (2015)</li>
+                    <li>سايكو-باس 3 (الموسم الثالث) - 8 حلقات (2019)</li>
+                    <li>أفلام سايكو-باس 3: First Inspector (2020)</li>
+                    <li>سايكو-باس: Providence (فيلم 2023)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي سايكو-باس</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="أكان تسونيموري" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">أكان تسونيموري</h3>
+                        <span class="character-role">المفتش</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">السلاح:</span> دوميناتور</div>
+                            <div class="detail-row"><span class="detail-label">معامل الجريمة:</span> منخفض</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> هادئ، منطقي، مخلص</div>
+                            <p>المفتش الرئيسي في الوحدة، يتمتع بمعامل جريمة منخفض للغاية. يؤمن بنظام سيبيل لكنه يبدأ في التشكيك فيه بعد لقائه شوغو ماكيشيما.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="شينيا كوغامي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">شينيا كوغامي</h3>
+                        <span class="character-role">المفتش</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">السلاح:</span> دوميناتور</div>
+                            <div class="detail-row"><span class="detail-label">معامل الجريمة:</span> متغير</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> ذكي، حدسي، مثالي</div>
+                            <p>المفتشة الجديدة في الوحدة، تتعلم من أكان بينما تحتفظ بمثالية معينة حول العدالة. تطور علاقة معقدة مع نظام سيبيل.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="شوغو ماكيشيما" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">شوغو ماكيشيما</h3>
+                        <span class="character-role">المجرم</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">السلاح:</span> متعدد</div>
+                            <div class="detail-row"><span class="detail-label">معامل الجريمة:</span> غير قابل للقياس</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> كارزماتي، خطير، فيلسوف</div>
+                            <p>العدو الرئيسي في الموسم الأول، مجرم لا يمكن لنظام سيبيل قياس معامل جريمته. يسعى لتحدي النظام وإثبات عيوبه.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="نوبوتشيكا غينوزا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">نوبوتشيكا غينوزا</h3>
+                        <span class="character-role">المفتش الرئيسي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">السلاح:</span> دوميناتور</div>
+                            <div class="detail-row"><span class="detail-label">معامل الجريمة:</span> مستقر</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> صارم، عملي، قيادي</div>
+                            <p>المفتش الرئيسي في الوحدة، يتمتع بخبرة واسعة ويحاول الحفاظ على استقرار الفريق رغم التحديات.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="شيون كرانز" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">شيون كرانز</h3>
+                        <span class="character-role">المفتش</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">السلاح:</span> دوميناتور</div>
+                            <div class="detail-row"><span class="detail-label">معامل الجريمة:</span> متقلب</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> عنيدة، شجاعة، مباشرة</div>
+                            <p>مفتشة في الموسم الثاني، تتصف بالعناد والشجاعة. تواجه تحديات في الحفاظ على معامل جريمتها منخفضاً.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="أرادو شوغو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">أرادو شوغو</h3>
+                        <span class="character-role">المفتش</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">السلاح:</span> دوميناتور</div>
+                            <div class="detail-row"><span class="detail-label">معامل الجريمة:</span> مرتفع</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> متهور، عاطفي، مخلص</div>
+                            <p>مفتش في الموسم الثالث، يتمتع بشخصية متهورة لكنه مخلص لفريقه. يعاني من ارتفاع معامل جريمته أحياناً.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المواسم -->
+        <div id="arcs" class="tab-content">
+            <h2>مواسم الأنمي</h2>
+            <p>المراحل الرئيسية لتطور القصة في أنمي سايكو-باس</p>
+            
+            <div class="arcs-container">
+                <!-- موسم 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-brain"></i> الموسم الأول</h3>
+                    <div class="arc-chapters">الحلقات 1-22 (2012-2013)</div>
+                    <p>بداية القصة حيث نتعرف على نظام سيبيل والعالم الذي يعيش فيه الشخصيات. يركز على مواجهة الوحدة لشوغو ماكيشيما وتحديه لنظام سيبيل.</p>
+                </div>
+                
+                <!-- موسم 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-robot"></i> الموسم الثاني</h3>
+                    <div class="arc-chapters">الحلقات 1-11 (2014)</div>
+                    <p>الوحدة تواجه تهديداً جديداً من شخص غامض يدعى كاموي، بينما تكشف المزيد من الأسرار حول نظام سيبيل وطبيعته الحقيقية.</p>
+                </div>
+                
+                <!-- موسم 3 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-balance-scale"></i> الموسم الثالث</h3>
+                    <div class="arc-chapters">الحلقات 1-8 (2019)</div>
+                    <p>قصة جديدة مع مفتشين جدد، أرادو وكيتسو، حيث يحاولان حل لغز يتعلق باختفاء أشخاص في منطقة بيفروست.</p>
+                </div>
+                
+                <!-- أفلام -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-film"></i> الأفلام</h3>
+                    <div class="arc-chapters">فيلم 2015، First Inspector 2020، Providence 2023</div>
+                    <p>تكمل الأفلام أحداث المسلسل وتكشف المزيد عن عالم سايكو-باس وشخصياته، مع تركيز خاص على كوغامي وتسونيموري.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم نظام سيبيل -->
+        <div id="sibyl" class="tab-content">
+            <h2>نظام سيبيل</h2>
+            <p>تعرف على نظام سيبيل وتقنياته في عالم سايكو-باس</p>
+            
+            <div class="weapons-container">
+                <!-- نظام 1 -->
+                <div class="weapon-card">
+                    <h3 class="weapon-title">معامل الجريمة</h3>
+                    <div class="weapon-users">يستخدمه: نظام سيبيل</div>
+                    <p>مقياس رقمي يحدد احتمالية ارتكاب الشخص للجريمة. عندما يتجاوز حداً معيناً، يتم تصنيف الشخص كمجرم محتمل.</p>
+                </div>
+                
+                <!-- نظام 2 -->
+                <div class="weapon-card">
+                    <h3 class="weapon-title">الدوميناتور</h3>
+                    <div class="weapon-users">يستخدمه: المفتشون</div>
+                    <p>سلاح الشرطة الخاص الذي يقرأ معامل الجريمة للشخص. له وضعان: المخدر (للمجرمين المحتملين) والقاتل (للمجرمين الخطيرين).</p>
+                </div>
+                
+                <!-- نظام 3 -->
+                <div class="weapon-card">
+                    <h3 class="weapon-title">الهولوغرام</h3>
+                    <div class="weapon-users">يستخدمه: المحققون</div>
+                    <p>تقنية تسمح للمحققين بتحليل مسرح الجريمة بشكل ثلاثي الأبعاد، مما يساعد في حل القضايا المعقدة.</p>
+                </div>
+                
+                <!-- نظام 4 -->
+                <div class="weapon-card">
+                    <h3 class="weapon-title">بيفروست</h3>
+                    <div class="weapon-users">يستخدمه: النخبة</div>
+                    <p>نظام فرعي داخل سيبيل يمنح امتيازات خاصة للأثرياء والنخبة، مما يخلق عدم مساواة في تطبيق العدالة.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي سايكو-باس على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرسمية لمشاهدة الأنمي بجودة عالية وترجمة احترافية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GY5P48XEY/psycho-pass" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=psycho-pass+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">Aniwatch</div>
+                        <p>منصة غير رسمية توفر الأنمي بجودة عربية</p>
+                    </div>
+                    <a href="https://aniwatch.to/psycho-pass-534?ref=search" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>سايكو-باس (الموسم الأول) - 22 حلقة</li>
+                <li>فيلم سايكو-باس (2015)</li>
+                <li>سايكو-باس 2 (الموسم الثاني) - 11 حلقة</li>
+                <li>سايكو-باس 3 (الموسم الثالث) - 8 حلقات</li>
+                <li>سايكو-باس 3: First Inspector (فيلم 2020)</li>
+                <li>سايكو-باس: Providence (فيلم 2023)</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">المانجا:</h3>
+            <p>بالنسبة للذين يرغبون بمتابعة القصة بعد الأنمي، يمكن قراءة المانجا التي توسع في بعض جوانب القصة وشخصياتها.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

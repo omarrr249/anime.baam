@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بارانويا أجنيت | Paranoia Agent</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6a1b9a;
+            --secondary: #ffd600;
+            --dark: #4a148c;
+            --darker: #38006b;
+            --light: #e1bee7;
+            --gray: #ba68c8;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #7b1fa2;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(106, 27, 154, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم الحلقات */
+        .episodes-container {
+            margin-top: 30px;
+        }
+        
+        .episode-card {
+            background: #7b1fa2;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .episode-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .episode-description {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #7b1fa2;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #ffea00;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 214, 0, 0.3);
+        }
+        
+        /* قسم المواضيع */
+        .themes-container {
+            margin-top: 30px;
+        }
+        
+        .theme-card {
+            background: #7b1fa2;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .theme-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .theme-description {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #9c27b0;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>بارانويا أجنيت | Paranoia Agent</h1>
+            <p>أنمي بارانويا أجنيت، تعرف على القصة الغامضة، الشخصيات المعقدة، الحلقات النفسية وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('episodes')">الحلقات</button>
+            <button class="tab-btn" onclick="openTab('themes')">المواضيع</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الغامضة لأنمي بارانويا أجنيت</h2>
+                <p>تدور أحداث القصة حول هجوم غامض لفتى يُدعى "ليل سلاغر" أو "الصبي ذو المضرب الذهبي" الذي يهاجم الناس بمضرب بيسبول ذهبي. تبدأ القصة بمصممة الشخصيات تسوباكي التي تتعرض للهجوم، ثم تنتقل لتتبع تأثير هذه الهجمات على المجتمع.</p>
+                
+                <p>مع تقدم القصة، نكتشف أن هجمات "ليل سلاغر" قد تكون مرتبطة بحالة جماعية من الهستيريا أو شيء أكثر غموضاً. يحاول المحققان كيئيتشي إيكوما وميتسوهيرو مانيا الكشف عن الحقيقة وراء هذه الظاهرة الغريبة.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل الضغط الاجتماعي، الهروب من الواقع، الهستيريا الجماعية، الهوية الذاتية، والحدود بين الواقع والخيال. يعتبر نقداً لاذعاً للمجتمع الحديث وضغوطه.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي Paranoia Agent من إخراج ساتوشي كون (مخرج أفلام مثل Perfect Blue و Paprika)، وهو مسلسل تلفزيوني يتكون من 13 حلقة عرض في 2004. يعتبر من أكثر الأعمال النفسية تعقيداً في عالم الأنمي.</p>
+                
+                <h3>مميزات الأنمي</h3>
+                <ul>
+                    <li>سرد غير خطي للقصة</li>
+                    <li>شخصيات معقدة ومتعددة الأبعاد</li>
+                    <li>رموز ودلالات نفسية عميقة</li>
+                    <li>نهاية مفتوحة للتأويل</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي بارانويا أجنيت</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="ليل سلاغر" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ليل سلاغر</h3>
+                        <span class="character-role">الصبي ذو المضرب الذهبي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">الوصف:</span> فتى غامض بمضرب بيسبول</div>
+                            <div class="detail-row"><span class="detail-label">الدور:</span> الشخصية المحورية</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> غامض، سريع، غير متوقع</div>
+                            <p>الشخصية الغامضة التي تهاجم الضحايا بمضرب بيسبول ذهبي. يظهر فجأة ويختفي، ويترك ضحاياه في حالة صدمة نفسية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="تسوباكي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">تسوباكي</h3>
+                        <span class="character-role">مصممة الشخصيات</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">المهنة:</span> مصممة شخصية "مارومي"</div>
+                            <div class="detail-row"><span class="detail-label">الحالة:</span> أول ضحية</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قلقة، مضغوطة، مبدعة</div>
+                            <p>المصممة التي تتعرض للهجوم الأول من قبل ليل سلاغر. تعاني من ضغوط كبيرة بسبب نجاح شخصيتها "مارومي".</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="كيئيتشي إيكوما" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">كيئيتشي إيكوما</h3>
+                        <span class="character-role">المحقق</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">المهنة:</span> محقق شرطة</div>
+                            <div class="detail-row"><span class="detail-label">الشريك:</span> مانيا</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> ذكي، صبور، منطقي</div>
+                            <p>المحقق المسؤول عن قضية ليل سلاغر. يحاول فهم الظاهرة بعقلانية رغم غرابتها المتزايدة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="ميتسوهيرو مانيا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ميتسوهيرو مانيا</h3>
+                        <span class="character-role">المحقق المساعد</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">المهنة:</span> محقق شرطة</div>
+                            <div class="detail-row"><span class="detail-label">الشريك:</span> إيكوما</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> متحمس، فضولي، عاطفي</div>
+                            <p>المحقق الشاب الذي يعمل مع إيكوما. أكثر عاطفية وتأثراً بالحالات النفسية للضحايا.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="شونن باتي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">شونن باتي</h3>
+                        <span class="character-role">الطالب</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">المهنة:</span> طالب مدرسة</div>
+                            <div class="detail-row"><span class="detail-label">الدور:</span> ضحية/مشاهد</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> منطوي، خجول، مراقب</div>
+                            <p>طالب مدرسة يتابع أخبار هجمات ليل سلاغر باهتمام، ويربطها بأحداث غريبة في حياته.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="هارا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">هارا</h3>
+                        <span class="character-role">الرجل العجوز</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">المهنة:</span> غير معروف</div>
+                            <div class="detail-row"><span class="detail-label">الدور:</span> شخصية غامضة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> غريب الأطوار، فلسفي، مبهم</div>
+                            <p>رجل عجوز غامض يظهر في عدة مواقف، غالباً ما يقول كلمات غامضة قد تكون مفتاحاً لفهم الأحداث.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الحلقات -->
+        <div id="episodes" class="tab-content">
+            <h2>الحلقات البارزة</h2>
+            <p>أهم الحلقات في أنمي بارانويا أجنيت</p>
+            
+            <div class="episodes-container">
+                <!-- حلقة 1 -->
+                <div class="episode-card">
+                    <h3 class="episode-title"><i class="fas fa-exclamation-triangle"></i> الحلقة 1: هجوم ليل سلاغر</h3>
+                    <div class="episode-description">الحلقة الافتتاحية</div>
+                    <p>نشهد أول هجوم لـ"ليل سلاغر" على تسوباكي، مصممة شخصية "مارومي" الشهيرة، ونرى بداية انتشار ظاهرة الصبي الغامض.</p>
+                </div>
+                
+                <!-- حلقة 2 -->
+                <div class="episode-card">
+                    <h3 class="episode-title"><i class="fas fa-heart-broken"></i> الحلقة 4: قصة العجوز والكلب</h3>
+                    <div class="episode-description">أكثر الحلقات تأثيراً</div>
+                    <p>تروي قصة مؤثرة عن عجوز تعيش مع كلبها، وتكشف عن جوانب إنسانية عميقة مرتبطة بموضوع الوحدة والهروب من الواقع.</p>
+                </div>
+                
+                <!-- حلقة 3 -->
+                <div class="episode-card">
+                    <h3 class="episode-title"><i class="fas fa-church"></i> الحلقة 8: الإيمان السعيد</h3>
+                    <div class="episode-description">نقد للعبادة العمياء</div>
+                    <p>تستكشف الحلقة ظاهرة عبادة الشخصية من خلال قصة معلمة تتحول إلى موضوع عبادة لطلابها، في تعليق على الهروب من المسؤولية.</p>
+                </div>
+                
+                <!-- حلقة 4 -->
+                <div class="episode-card">
+                    <h3 class="episode-title"><i class="fas fa-rainbow"></i> الحلقة 13: النهاية</h3>
+                    <div class="episode-description">الحلقة الختامية</div>
+                    <p>الحلقة الأخيرة التي تجمع كل الخيوط وتقدم نهاية مفتوحة للتأويل، تاركة المشاهد مع العديد من الأسئلة حول طبيعة الواقع والهروب منه.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المواضيع -->
+        <div id="themes" class="tab-content">
+            <h2>المواضيع النفسية</h2>
+            <p>المواضيع العميقة التي يتناولها أنمي بارانويا أجنيت</p>
+            
+            <div class="themes-container">
+                <!-- موضوع 1 -->
+                <div class="theme-card">
+                    <h3 class="theme-title">الهروب من الواقع</h3>
+                    <div class="theme-description">الموضوع الرئيسي</div>
+                    <p>يستكشف الأنمي طرق هروب الناس من ضغوط الواقع، سواء عبر الهستيريا الجماعية، الأوهام، أو تبني شخصيات بديلة.</p>
+                </div>
+                
+                <!-- موضوع 2 -->
+                <div class="theme-card">
+                    <h3 class="theme-title">الضغط الاجتماعي</h3>
+                    <div class="theme-description">نقد للمجتمع الحديث</div>
+                    <p>يصور كيف يمكن لضغوط العمل، التوقعات الاجتماعية، والشهرة أن تؤدي إلى انهيارات نفسية وتصرفات غير عقلانية.</p>
+                </div>
+                
+                <!-- موضوع 3 -->
+                <div class="theme-card">
+                    <h3 class="theme-title">الهوية الذاتية</h3>
+                    <div class="theme-description">صراع الهوية</div>
+                    <p>يتساءل الأنمي عن طبيعة الهوية الذاتية وكيف يمكن للضغوط أن تشوه إدراكنا لأنفسنا وللواقع من حولنا.</p>
+                </div>
+                
+                <!-- موضوع 4 -->
+                <div class="theme-card">
+                    <h3 class="theme-title">الواقع مقابل الخيال</h3>
+                    <div class="theme-description">الحدود الضبابية</div>
+                    <p>يختبر الأنمي الحدود بين الواقع والخيال، ويطرح أسئلة عن أيها أكثر "حقيقية" في حياة الشخصيات.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي بارانويا أجنيت على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرسمية لمشاهدة الأنمي بجودة عالية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GY5P48XEY/paranoia-agent" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=paranoia+agent+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">Amazon Prime</div>
+                        <p>متوفر في بعض المناطق</p>
+                    </div>
+                    <a href="https://www.amazon.com/Paranoia-Agent/dp/B000V1YXXO" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>المشاهدة بالترتيب من الحلقة 1 إلى 13</li>
+                <li>إعادة المشاهدة لاكتشاف التفاصيل المخفية</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">أعمال مشابهة:</h3>
+            <p>لمحبي بارانويا أجنيت، يمكن مشاهدة أعمال أخرى لساتوشي كون مثل Perfect Blue و Paprika و Tokyo Godfathers.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

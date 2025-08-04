@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-ON! | كي-أون!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff80ab;
+            --secondary: #80d8ff;
+            --dark: #ff4081;
+            --darker: #f50057;
+            --light: #f8bbd0;
+            --gray: #ffb2dd;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            color: #fff;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 10px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #ff4081;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 64, 129, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: #000;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: #fff;
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم المواسم */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #ff4081;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .arc-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: #fff;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #ff4081;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: #000;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #b3e5fc;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(128, 216, 255, 0.3);
+        }
+        
+        /* قسم الأغاني */
+        .music-container {
+            margin-top: 30px;
+        }
+        
+        .music-card {
+            background: #ff4081;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .music-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .music-singer {
+            color: #fff;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #fff;
+            border-top: 1px solid #ff80ab;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>K-ON! | كي-أون!</h1>
+            <p>أنمي K-ON!، تعرف على قصة فرقة الموسيقى المليئة بالمرح، الشخصيات المحببة، الأغاني وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('arcs')">الأجزاء</button>
+            <button class="tab-btn" onclick="openTab('music')">الأغاني</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأنمي K-ON!</h2>
+                <p>تدور أحداث القصة حول يوي هيراساوا، طالبة غير منظمة تنضم إلى نادي الموسيقى الخفيفة في المدرسة الثانوية مع صديقاتها. رغم عدم امتلاكها أي خبرة سابقة مع الآلات الموسيقية، تختار يوي أن تعزف الجيتار وتشكل فرقة مع رفيقاتها.</p>
+                
+                <p>تتبع القصة مغامرات الفرقة المسماة "بعد المدرسة تتاي تايم" (HTT) بينما يتعلمن العزف، يؤلفن الأغاني، ويستمتعن بوقتهن معاً في النادي، مع الكثير من شرب الشاي وتناول الحلويات!</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل الصداقة، النمو الشخصي، شغف الموسيقى، واللحظات الممتعة في الحياة اليومية. يعتبر من أفضل أعمال نوع "الفتيات يقومن بأشياء لطيفة" (Cute Girls Doing Cute Things).</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي K-ON! من إنتاج استوديو كيوتو أنيميشن، مقتبس من مانغا ذات الأربعة لوحات للكاتب كاكيفلي. عرض الأنمي في 2009 وحقق نجاحاً كبيراً لشخصياته المحببة وموسيقاه الجذابة.</p>
+                
+                <h3>الأجزاء الرئيسية</h3>
+                <ul>
+                    <li>K-ON! (2009) - 13 حلقة</li>
+                    <li>K-ON!! (الموسم الثاني) (2010) - 26 حلقة</li>
+                    <li>K-ON! الفيلم (2011)</li>
+                    <li>K-ON! College و K-ON! High School (أوفا)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أعضاء فرقة "بعد المدرسة تتاي تايم"</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="يوي هيراساوا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">يوي هيراساوا</h3>
+                        <span class="character-role">عازفة الجيتار الرئيسي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">الصفة:</span> مشتتة الذهن</div>
+                            <div class="detail-row"><span class="detail-label">الآلة:</span> جيتار غيبسون ليس بول</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> مرحه، طيبة، كسولة</div>
+                            <p>البطلة الرئيسية، تنضم للنادي معتقدة أنه لنادي الشاي. رغم عدم خبرتها، تصبح عازفة جيتار موهوبة لكنها تبقى مشتتة الذهن.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="ريتسو تايناكا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ريتسو تايناكا</h3>
+                        <span class="character-role">عازفة الدرامز</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">الصفة:</span> قائدة الفرقة</div>
+                            <div class="detail-row"><span class="detail-label">الآلة:</span> طبول ياماها</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> نشيطة، مزحة، واثقة</div>
+                            <p>صديقة طفولة يوي وعازفة الدرامز. تعتبر نفسها قائدة الفرقة وتحب المزاح مع ميو.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="ميو أكياما" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ميو أكياما</h3>
+                        <span class="character-role">عازفة الباص</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">الصفة:</span> خجولة</div>
+                            <div class="detail-row"><span class="detail-label">الآلة:</span> باص فندر جاز</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> خجولة، مهذبة، موهوبة</div>
+                            <p>عازفة الباص الموهوبة لكنها شديدة الخجل. تخاف من الأشباح وتنزعج من مزاح ريتسو.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="تسومغي كوتوبوكي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">تسومغي كوتوبوكي</h3>
+                        <span class="character-role">عازفة الكيبورد</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">الصفة:</span> غنية</div>
+                            <div class="detail-row"><span class="detail-label">الآلة:</span> كيبورد كورغ</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> هادئة، غنية، محبة للشاي</div>
+                            <p>عازفة الكيبورد الهادئة التي تأتي من عائلة ثرية. تحب شرب الشاي وتستمتع بالجو الهادئ.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="أزوسا ناكانو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">أزوسا ناكانو</h3>
+                        <span class="character-role">عازفة الجيتار الإيقاعي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">الصفة:</span> جادة</div>
+                            <div class="detail-row"><span class="detail-label">الآلة:</span> جيتار فندر موسيماستر</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> مسؤولة، جادة، مخلصة</div>
+                            <p>تنضم للفرقة في السنة الثانية. جادة ومسؤولة، غالباً ما تكون صوت العقل في المجموعة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="ساوكو ياماناكا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ساوكو ياماناكا</h3>
+                        <span class="character-role">المستشارة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">الصفة:</span> مستشارة النادي</div>
+                            <div class="detail-row"><span class="detail-label">المهنة:</span> معلمة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> لطيفة، متساهلة، محبة للموسيقى</div>
+                            <p>المعلمة المستشارة لنادي الموسيقى الخفيفة. تسمح للعضوات بشرب الشاي وتضييع الوقت طالما أنهن سعيدات.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الأجزاء -->
+        <div id="arcs" class="tab-content">
+            <h2>أجزاء الأنمي</h2>
+            <p>المراحل الرئيسية لتطور القصة في أنمي K-ON!</p>
+            
+            <div class="arcs-container">
+                <!-- جزء 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-music"></i> تشكيل الفرقة</h3>
+                    <div class="arc-chapters">الحلقات 1-6 (الموسم الأول)</div>
+                    <p>يركز على انضمام يوي للنادي وتشكيل الفرقة، مع تعلم الأعضاء الأساسيات وتجاوز أول أداء لهم.</p>
+                </div>
+                
+                <!-- جزء 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-graduation-cap"></i> تخرج السنوات الثالثة</h3>
+                    <div class="arc-chapters">الحلقات 20-24 (الموسم الثاني)</div>
+                    <p>يستعد أعضاء الفرقة من السنوات الثالثة للتخرج، بينما تحاول أزوسا التعامل مع فكرة فراقهن.</p>
+                </div>
+                
+                <!-- جزء 3 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-plane"></i> رحلة إلى لندن</h3>
+                    <div class="arc-chapters">فيلم K-ON!</div>
+                    <p>بعد التخرج، تقرر الفرقة القيام برحلة إلى لندن كهدية تخرج، حيث يعزفن في الشوارع ويستمتعن بوقتهن.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الأغاني -->
+        <div id="music" class="tab-content">
+            <h2>أشهر أغاني الفرقة</h2>
+            <p>تعرف على أشهر أغاني "بعد المدرسة تتاي تايم"</p>
+            
+            <div class="music-container">
+                <!-- أغنية 1 -->
+                <div class="music-card">
+                    <h3 class="music-title">"Cagayake! GIRLS"</h3>
+                    <div class="music-singer">أغنية البداية للموسم الأول</div>
+                    <p>أغنية نشطة ومفعمة بالحيوية تعكس طاقة الفرقة. تغنيها جميع العضوات ما عدا أزوسا.</p>
+                </div>
+                
+                <!-- أغنية 2 -->
+                <div class="music-card">
+                    <h3 class="music-title">"Don't say 'lazy'"</h3>
+                    <div class="music-singer">أغنية النهاية للموسم الأول</div>
+                    <p>أغنية روكية أكثر جدية من باقي أغاني الفرقة، تغنيها ميو.</p>
+                </div>
+                
+                <!-- أغنية 3 -->
+                <div class="music-card">
+                    <h3 class="music-title">"GO! GO! MANIAC"</h3>
+                    <div class="music-singer">أغنية البداية للموسم الثاني</div>
+                    <p>أغنية سريعة الإيقاع تعكس تطور الفرقة الموسيقي.</p>
+                </div>
+                
+                <!-- أغنية 4 -->
+                <div class="music-card">
+                    <h3 class="music-title">"Listen!!"</h3>
+                    <div class="music-singer">أغنية النهاية للموسم الثاني</div>
+                    <p>أغنية حلوة تغنيها يوي وريتسو، تعبر عن صداقتهما.</p>
+                </div>
+                
+                <!-- أغنية 5 -->
+                <div class="music-card">
+                    <h3 class="music-title">"U&I"</h3>
+                    <div class="music-singer">أغنية من الموسم الثاني</div>
+                    <p>أغنية مؤثرة كتبتها يوي لأختها، تعتبر من أفضل أغاني الفرقة.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي K-ON! على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرسمية لمشاهدة الأنمي بجودة عالية وترجمة احترافية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GY5P48XEY/k-on" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=k-on+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">Netflix</div>
+                        <p>متوفر في بعض المناطق</p>
+                    </div>
+                    <a href="https://www.netflix.com/search?q=k-on" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>K-ON! (الموسم الأول) - 13 حلقة</li>
+                <li>K-ON!! (الموسم الثاني) - 26 حلقة</li>
+                <li>K-ON! الفيلم</li>
+                <li>K-ON! College و K-ON! High School (أوفا)</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">المانغا:</h3>
+            <p>بالنسبة للذين يرغبون بمتابعة القصة بعد الأنمي، يمكن قراءة المانغا التي تحتوي على بعض الأحداث الإضافية.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

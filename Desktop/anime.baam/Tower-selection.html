@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>برج الله | Tower of God</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --secondary: #FFC107;
+            --dark: #2E7D32;
+            --darker: #1B5E20;
+            --light: #C8E6C9;
+            --gray: #81C784;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #388E3C;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(76, 175, 80, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم المواسم */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #388E3C;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #388E3C;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #FFD54F;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+        }
+        
+        /* قسم القوى */
+        .powers-container {
+            margin-top: 30px;
+        }
+        
+        .power-card {
+            background: #388E3C;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .power-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .power-users {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #66BB6A;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>برج الحاكم | Tower of God</h1>
+            <p>أنمي/ويبتون برج الحاكم (Tower of God)، تعرف على القصة، الشخصيات، الأجزاء، القوى وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('arcs')">الأجزاء</button>
+            <button class="tab-btn" onclick="openTab('powers')">القوى</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لبرج الحاكم</h2>
+                <p>تدور أحداث القصة حول فتى يدعى بام الذي يدخل البرج الغامض بحثاً عن صديقته راشيل. في هذا البرج، يجب على المتسلقين اجتياز طوابق مليئة بالتحديات والأعداء للوصول إلى القمة حيث يُقال أن أي أمنية تتحقق.</p>
+                
+                <p>يحتوي البرج على نظام معقد من القواعد والقوى، حيث يلتقي بام بأصدقاء وأعداء أثناء صعوده. تكشف القصة تدريجياً أسرار البرج وأهداف الشخصيات الرئيسية.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول العمل مواضيع مثل الصداقة، الخيانة، القوة والضعف، الصراع من أجل السلطة، ومعنى الإرادة الحقيقية. كما يقدم عالمًا غنيًا بالأساطير والقوانين الفريدة.</p>
+                
+                <h3>نبذة عن العمل</h3>
+                <p>برج الله هو ويبتون كوري من تأليف رسوم SIU (سونغ إل-جو)، بدأ نشره في 2010. تم تحويله إلى أنمي من إنتاج استوديو Telecom Animation Film وعرض في 2020.</p>
+                
+                <h3>الأجزاء الرئيسية</h3>
+                <ul>
+                    <li>الموسم الأول من الأنمي (2020) - 13 حلقة</li>
+                    <li>الويبتون مقسم إلى 3 أجزاء رئيسية (الموسم 1، 2، 3)</li>
+                    <li>تم الإعلان عن موسم ثاني للأنمي</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات برج الحاكم</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="بام" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">بام</h3>
+                        <span class="character-role">البطل الرئيسي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القوة:</span> شونسو غير عادي</div>
+                            <div class="detail-row"><span class="detail-label">الوضع:</span> متسلق غير نظامي</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> طيب القلب، قوي الإرادة، ساذج</div>
+                            <p>بطل القصة الرئيسي، يدخل البرج بحثاً عن راشيل. يتمتع بقدرات شونسو فريدة ويصبح متسلقاً غير نظامي.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="راشيل" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">راشيل</h3>
+                        <span class="character-role">الدافع الرئيسي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القوة:</span> ذكاء تكتيكي</div>
+                            <div class="detail-row"><span class="detail-label">الوضع:</span> متسلقة منتظمة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> طموحة، غامضة، معقدة</div>
+                            <p>صديقة بام التي دخلت البرج قبله. علاقتها ببام ومعنى أفعالها تشكل جزءاً رئيسياً من القصة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="خون" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">خون</h3>
+                        <span class="character-role">الأمير القاتل</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القوة:</span> قتال مميت</div>
+                            <div class="detail-row"><span class="detail-label">الوضع:</span> متسلق منتظم</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوي، غامض، خطير</div>
+                            <p>متسلق غامض وقوي يعرف باسم "الأمير القاتل". يصبح أحد أصدقاء بام المقربين رغم شخصيته الخطيرة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="أندورسي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">أندورسي</h3>
+                        <span class="character-role">صيادة الثعابين</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القوة:</span> قتال بالرماح</div>
+                            <div class="detail-row"><span class="detail-label">الوضع:</span> متسلقة منتظمة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> شرسة، مخلصة، مباشرة</div>
+                            <p>فتاة قوية من صيادي الثعابين تصبح صديقة مقربة لبام. تتمتع بشخصية شرسة ولكنها مخلصة لأصدقائها.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="راك" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">راك</h3>
+                        <span class="character-role">المقاتل الضخم</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القوة:</span> قوة بدنية هائلة</div>
+                            <div class="detail-row"><span class="detail-label">الوضع:</span> متسلق منتظم</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوي، طيب، بسيط</div>
+                            <p>متسلق ضخم الجثة يتمتع بقوة بدنية خارقة. يصبح أحد أصدقاء بام المخلصين.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="يوري" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">يوري</h3>
+                        <span class="character-role">أميرة جاهارد</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القوة:</span> قوة رتبة عالية</div>
+                            <div class="detail-row"><span class="detail-label">الوضع:</span> متسلقة رفيعة المستوى</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوية، كريمة، متهورة</div>
+                            <p>أميرة من عائلة جاهارد القوية، تساعد بام في بداية رحلته. تتمتع بقوة هائلة وشخصية متهورة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الأجزاء -->
+        <div id="arcs" class="tab-content">
+            <h2>أجزاء القصة</h2>
+            <p>المراحل الرئيسية لتطور القصة في برج الحاكم</p>
+            
+            <div class="arcs-container">
+                <!-- جزء 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-door-open"></i> اختبار الطابق الثاني</h3>
+                    <div class="arc-chapters">الحلقات 1-6</div>
+                    <p>بداية القصة حيث يدخل بام البرج ويبدأ اختبارات الطابق الثاني. يلتقي بأصدقائه الجدد ويتعلم أساسيات البرج.</p>
+                </div>
+                
+                <!-- جزء 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-crown"></i> لعبة التاج</h3>
+                    <div class="arc-chapters">الحلقات 7-13</div>
+                    <p>الجزء الرئيسي من الموسم الأول حيث يشارك بام وفريقه في "لعبة التاج" ضد فرق أخرى من المتسلقين.</p>
+                </div>
+                
+                <!-- جزء 3 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-chess-rook"></i> اختبار الطابق الثلاثين (ويبتون)</h3>
+                    <div class="arc-chapters">ويبتون الموسم 2</div>
+                    <p>في الويبتون، يتطور بام ويواجه تحديات أكبر في الطوابق العليا من البرج، بما في ذلك مواجهات مع أقوى المتسلقين.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم القوى -->
+        <div id="powers" class="tab-content">
+            <h2>نظام القوى في البرج</h2>
+            <p>تعرف على نظام القوى في عالم برج الحاكم</p>
+            
+            <div class="powers-container">
+                <!-- قوة 1 -->
+                <div class="power-card">
+                    <h3 class="power-title">الشونسو</h3>
+                    <div class="power-users">المستخدمون: جميع المتسلقين</div>
+                    <p>طاقة الحياة الأساسية في البرج، يمكن استخدامها للهجوم أو الدفاع أو التعزيز الجسدي. تختلف قوة وكفاءة الشونسو بين الأفراد.</p>
+                </div>
+                
+                <!-- قوة 2 -->
+                <div class="power-card">
+                    <h3 class="power-title">مواد الحاكم</h3>
+                    <div class="power-users">المستخدمون: المتسلقون المتميزون</div>
+                    <p>أسلحة ومعدات مصنوعة من مواد خاصة تزيد من قوة المستخدم. تختلف أنواعها وقدراتها بشكل كبير.</p>
+                </div>
+                
+                <!-- قوة 3 -->
+                <div class="power-card">
+                    <h3 class="power-title">المواهب الخاصة</h3>
+                    <div class="power-users">المستخدمون: أفراد مختارون</div>
+                    <p>قدرات فريدة يمتلكها بعض الأفراد مثل التحكم بالنار، التخفي، أو قراءة الأفكار. تختلف هذه المواهب من شخص لآخر.</p>
+                </div>
+                
+                <!-- قوة 4 -->
+                <div class="power-card">
+                    <h3 class="power-title">عقود الإدارة</h3>
+                    <div class="power-users">المستخدمون: حكام الطوابق</div>
+                    <p>قوى خاصة يمنحها البرج لحكام الطوابق، تمكنهم من التحكم في بيئة طابقهم وإنشاء قواعد خاصة.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي/قراءة الويبتون</h2>
+            <p>روابط مباشرة لمشاهدة أنمي برج الحاكم وقراءة الويبتون</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرسمية لمشاهدة الأنمي بجودة عالية وترجمة احترافية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GRDV0019R/tower-of-god" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=tower+of+god+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">ويبتون</div>
+                        <p>المنصة الرسمية لقراءة الويبتون الأصلي (إنجليزي)</p>
+                    </div>
+                    <a href="https://www.webtoons.com/en/fantasy/tower-of-god/list?title_no=95" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة/القراءة الموصى به:</h3>
+            <ol>
+                <li>أنمي Tower of God (الموسم الأول) - 13 حلقة</li>
+                <li>ويبتون Tower of God من البداية (لرؤية القصة الكاملة)</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">الفرق بين الأنمي والويبتون:</h3>
+            <p>الأنمي يغطي فقط الجزء الأول من الويبتون (الموسم 1). للاستمرار في القصة، يجب قراءة الويبتون الذي يحتوي على تطورات أكبر للشخصيات وأحداث أكثر تعقيداً.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أبطال الكرة | Inazuma Eleven</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e88e5;
+            --secondary: #ff5722;
+            --dark: #0d47a1;
+            --darker: #002171;
+            --light: #bbdefb;
+            --gray: #90a4ae;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #1565c0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(30, 136, 229, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم المواسم */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #1565c0;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #1565c0;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #ff7043;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 87, 34, 0.3);
+        }
+        
+        /* تقنيات التسديد */
+        .techniques {
+            margin-top: 30px;
+        }
+        
+        .technique-card {
+            background: #1565c0;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .technique-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .technique-users {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #42a5f5;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>أبطال الكرة</h1>
+            <p>(Inazuma Eleven)، تعرف على القصة، الشخصيات، المواسم، تقنيات التسديد وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('arcs')">المواسم</button>
+            <button class="tab-btn" onclick="openTab('techniques')">تقنيات التسديد</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأبطال الكرة</h2>
+                <p>تدور أحداث القصة حول مارك إيفانز، حارس مرمى موهوب وابن أشهر حارس مرمى في اليابان. بعد أن كاد نادي أكاديمية رايمون لكرة القدم أن يُغلق بسبب قلة عدد اللاعبين، يقرر مارك إنقاذ النادي بتشكيل فريق قوي للمشاركة في بطولة كرة القدم.</p>
+                
+                <p>خلال رحلته، يلتقي مارك بعدد من اللاعبين الموهوبين ويطورون تقنيات تسديد قوية لمواجهة الفرق القوية في البطولات المحلية والدولية. يواجه الفريق العديد من التحديات والأعداء الأقوياء الذين يمتلكون قدرات خارقة في كرة القدم.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>تتناول القصة مواضيع مثل الصداقة، العمل الجماعي، الإصرار، والتغلب على الصعاب. تقدم السلسلة مزيجاً من كرة القدم الحقيقية مع تقنيات خارقة جعلتها واحدة من أشهر سلاسل الأنمي الرياضية.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي أبطال الكرة من إنتاج استوديو OLM، بدأ عرضه عام 2008 واستمر لعدة مواسم. حقق الأنمي نجاحاً كبيراً وتم إنتاج أجزاء متعددة منه وأفلام سينمائية.</p>
+                
+                <h3>الأجزاء الرئيسية</h3>
+                <ul>
+                    <li>أبطال الكرة (2008-2011) - 127 حلقة</li>
+                    <li>أبطال الكرة GO (2011-2014) - 141 حلقة</li>
+                    <li>أبطال الكرة Ares (2018) - 26 حلقة</li>
+                    <li>أبطال الكرة Orion (2018-2019) - 49 حلقة</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي أبطال الكرة</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="mark.jpg" alt="مارك إيفانز" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">مارك إيفانز</h3>
+                        <span class="character-role">حارس مرمى - كابتن الفريق</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">التقنية:</span> القبضة الإلهية</div>
+                            <div class="detail-row"><span class="detail-label">الفريق:</span> أكاديمية رايمون</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قيادي، شجاع، مثابر</div>
+                            <p>بطل القصة الرئيسي، حارس مرمى موهوب وابن دايفيد إيفانز أشهر حارس مرمى في اليابان. يقود فريق رايمون نحو المجد.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="zen.jpg" alt="أكسيل بلاز" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">أكسيل بلاز</h3>
+                        <span class="character-role">لاعب وسط - نجم الفريق</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">التقنية:</span> إعصار النار</div>
+                            <div class="detail-row"><span class="detail-label">الفريق:</span> أكاديمية رايمون</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> موهوب، واثق، صديق مقرب لمارك</div>
+                            <p>أفضل لاعب في فريق رايمون وواحد من أقوى اللاعبين في اليابان. يتمتع بسرعة وقوة تسديد هائلة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="mah.jpg" alt="جودي شور" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">جودي شور</h3>
+                        <span class="character-role">مهاجم</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">التقنية:</span> سهم التنين</div>
+                            <div class="detail-row"><span class="detail-label">الفريق:</span> أكاديمية رايمون</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> هداف، سريع، عنيد</div>
+                            <p>أحد أفضل المهاجمين في فريق رايمون. يتمتع بقدرة تسديد قوية ودقة عالية في التهديف.</p>
+                        </div>
+                    </div>
+                </div>
+                
+              
+        
+        <!-- قسم المواسم -->
+        <div id="arcs" class="tab-content">
+            <h2>مواسم الأنمي</h2>
+            <p>المراحل الرئيسية لتطور القصة في أنمي أبطال الكرة</p>
+            
+            <div class="arcs-container">
+                <!-- موسم 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-futbol"></i> موسم أبطال الكرة</h3>
+                    <div class="arc-chapters">الحلقات 1-127</div>
+                    <p>بداية القصة حيث يحاول مارك إنقاذ نادي أكاديمية رايمون من الإغلاق بتشكيل فريق قوي. يواجه الفريق العديد من التحديات في بطولة منطقة كانتو ثم البطولة الوطنية.</p>
+                </div>
+                
+                <!-- موسم 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-globe"></i> موسم أبطال الكرة: كأس العالم</h3>
+                    <div class="arc-chapters">الحلقات 128-145</div>
+                    <p>يتم اختيار مارك وأصدقائه لتمثيل اليابان في كأس العالم للشباب. يواجهون فرقاً قوية من مختلف أنحاء العالم ويتعلمون تقنيات جديدة.</p>
+                </div>
+                
+                <!-- موسم 3 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-bolt"></i> موسم أبطال الكرة GO</h3>
+                    <div class="arc-chapters">الحلقات 1-47</div>
+                    <p>تدور أحداثه بعد 10 سنوات من الجزء الأول، حيث يظهر جيل جديد من اللاعبين بقيادة آرون إيفانز (ابن مارك). يتم تقديم مفهوم "القوة المقدسة" في هذا الجزء.</p>
+                </div>
+                
+                <!-- موسم 4 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-shield-alt"></i> موسم أبطال الكرة GO: كرونو ستون</h3>
+                    <div class="arc-chapters">الحلقات 48-98</div>
+                    <p>يجب على آرون وفريقه السفر عبر الزمن لمنع تغيير تاريخ كرة القدم. يواجهون فرقاً تاريخية قوية ويطورون تقنيات جديدة.</p>
+                </div>
+
+                <!-- موسم 5 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-galaxy"></i> موسم أبطال الكرة GO: المجرة</h3>
+                    <div class="arc-chapters">الحلقات 99-141</div>
+                    <p>يشارك آرون وفريقه في بطولة فضائية ضد فرق من كواكب أخرى. يتم تقديم مفهوم "القوة المختلطة" في هذا الجزء.</p>
+                </div>
+
+                <!-- موسم 6 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-star"></i> موسم أبطال الكرة: Ares</h3>
+                    <div class="arc-chapters">الحلقات 1-26</div>
+                    <p>عودة إلى زمن مارك إيفانز مع قصة بديلة. يتم تقديم شخصيات جديدة وتقنيات مختلفة في هذا الجزء.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم تقنيات التسديد -->
+        <div id="techniques" class="tab-content">
+            <h2>تقنيات التسديد والدفاع</h2>
+            <p>تعرف على التقنيات الخارقة في عالم أبطال الكرة</p>
+            
+            <div class="techniques">
+                <!-- تقنية 1 -->
+                <div class="technique-card">
+                    <h3 class="technique-title">إعصار النار</h3>
+                    <div class="technique-users">المستخدمون: أكسيل بلاز</div>
+                    <p>تقنية تسديد قوية حيث يحيط بالكرة إعصار من النار أثناء تحركها نحو المرمى. تعتبر من أقوى تقنيات التسديد في السلسلة.</p>
+                </div>
+                
+                <!-- تقنية 2 -->
+                <div class="technique-card">
+                    <h3 class="technique-title">سهم التنين</h3>
+                    <div class="technique-users">المستخدمون: جودي شور</div>
+                    <p>تقنية تسديد سريعة ودقيقة تشبه سهم التنين الذي ينطلق بقوة نحو المرمى. يصعب على الحراس التصدي لها بسبب سرعتها.</p>
+                </div>
+                
+                <!-- تقنية 3 -->
+                <div class="technique-card">
+                    <h3 class="technique-title">القبضة الإلهية</h3>
+                    <div class="technique-users">المستخدمون: مارك إيفانز</div>
+                    <p>تقنية حراسة قوية حيث يحيط الحارس يديه بهالة زرقاء تمكنه من التصدي لأقوى التسديدات.</p>
+                </div>
+                
+                <!-- تقنية 4 -->
+                <div class="technique-card">
+                    <h3 class="technique-title">المطرقة الإلهية</h3>
+                    <div class="technique-users">المستخدمون: إريك إيجل</div>
+                    <p>تقنية تسديد قوية تشبه ضربة المطرقة، حيث تنطلق الكرة بقوة هائلة يصعب إيقافها.</p>
+                </div>
+                
+                <!-- تقنية 5 -->
+                <div class="technique-card">
+                    <h3 class="technique-title">سيف الإمبراطور</h3>
+                    <div class="technique-users">المستخدمون: كابتن كيدو</div>
+                    <p>تقنية دفاعية قوية تشبه سيفاً يقطع أي هجوم. يستخدمها كيدو لاعتراض الكرات ومنع المهاجمين من التقدم.</p>
+                </div>
+                
+                <!-- تقنية 6 -->
+                <div class="technique-card">
+                    <h3 class="technique-title">الجدار الحديدي</h3>
+                    <div class="technique-users">المستخدمون: ري سيغا</div>
+                    <p>تقنية حراسة خارقة حيث يظهر جدار حديدي أمام المرمى يمنع أي كرة من الدخول.</p>
+                </div>
+                
+                <!-- تقنية 7 -->
+                <div class="technique-card">
+                    <h3 class="technique-title">بركان التنين</h3>
+                    <div class="technique-users">المستخدمون: مارك وأكسيل</div>
+                    <p>تقنية مشتركة قوية تجمع بين القبضة الإلهية وإعصار النار، تنتج عنها قوة تدميرية هائلة.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي أبطال الكرة على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرسمية لمشاهدة الأنمي بجودة عالية وترجمة احترافية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GY5P48XEY/inazuma-eleven" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=inazuma+eleven" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">Aniwatch</div>
+                        <p>منصة غير رسمية توفر الأنمي بجودة عربية</p>
+                    </div>
+                    <a href="https://aniwatch.to/inazuma-eleven-128?ref=search" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>أبطال الكرة (الموسم الأول) - 127 حلقة</li>
+                <li>أبطال الكرة: كأس العالم - 17 حلقة</li>
+                <li>أبطال الكرة GO - 47 حلقة</li>
+                <li>أبطال الكرة GO: كرونو ستون - 51 حلقة</li>
+                <li>أبطال الكرة GO: المجرة - 43 حلقة</li>
+                <li>أبطال الكرة: Ares - 26 حلقة</li>
+                <li>أبطال الكرة: Orion - 49 حلقة</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">أفلام أبطال الكرة:</h3>
+            <ul>
+                <li>أبطال الكرة: هجوم الجيش الأقوى أوغر (2010)</li>
+                <li>أبطال الكرة: الفيلم - التحدي الأخير (2011)</li>
+                <li>أبطال الكرة GO vs دانبورا سنكي (2012)</li>
+            </ul>
+        </div>
+    </div>
+
+    
+   
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

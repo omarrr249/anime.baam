@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جوجوتسو كايسن | Jujutsu Kaisen</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #000000;
+            --secondary: #ff0000;
+            --dark: #1a1a1a;
+            --darker: #0a0a0a;
+            --light: #e6e6e6;
+            --gray: #b3b3b3;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(255,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #262626;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            border: 1px solid var(--secondary);
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 0, 0, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم المواسم */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #262626;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #262626;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #ff3333;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+        }
+        
+        /* قسم التقنيات */
+        .techniques-container {
+            margin-top: 30px;
+        }
+        
+        .technique-card {
+            background: #262626;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .technique-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .technique-users {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid var(--secondary);
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>جوجوتسو كايسن | Jujutsu Kaisen</h1>
+            <p>أنمي جوجوتسو كايسن، تعرف على القصة، الشخصيات، الأحداث، تقنيات الجوجوتسو وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('arcs')">الأحداث</button>
+            <button class="tab-btn" onclick="openTab('techniques')">تقنيات الجوجوتسو</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأنمي جوجوتسو كايسن</h2>
+                <p>تدور أحداث القصة حول يوجي إيتادوري، طالب ثانوي عادي يلتقي بالساحر ميجومي فوشيغورو أثناء مطاردته لكائن ملعون. بعد تناول إصبع سوكونا، أحد أقوى الكائنات الملعونة، يصبح يوجي مضيفًا له ويتم تجنيده في مدرسة طوكيو للسحر لمحاربة الكائنات الملعونة.</p>
+                
+                <p>في هذا العالم، تنتشر الطاقة الملعونة التي تولدها المشاعر السلبية للبشر. مهمة السحرة هي حماية البشر العاديين من هذه الكائنات الملعونة والقضاء عليها.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل الموت والقدر، الصداقة والولاء، الصراع بين الخير والشر، وطبيعة القوة والضعف. كما يقدم معارك استراتيجية مذهلة وتطورًا عميقًا للشخصيات.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي جوجوتسو كايسن من إنتاج استوديو مابا، مقتبس من مانغا تحمل نفس الاسم للكاتب جيجي أكوتامي. بدأ عرض الأنمي في 2020 وحقق نجاحًا ساحقًا بسبب أنيميشن المقاتلات المذهل وشخصياته الجذابة.</p>
+                
+                <h3>المواسم والأفلام</h3>
+                <ul>
+                    <li>جوجوتسو كايسن (الموسم الأول) - 24 حلقة (2020-2021)</li>
+                    <li>جوجوتسو كايسن 0 (فيلم) - (2021)</li>
+                    <li>جوجوتسو كايسن (الموسم الثاني) - يتكون من جزئين: Hidden Inventory/Premature Death و Shibuya Incident (2023)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي جوجوتسو كايسن</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="يوجي إيتادوري" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">يوجي إيتادوري</h3>
+                        <span class="character-role">بطل القصة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">التقنية:</span> طاقة ملعونة هائلة</div>
+                            <div class="detail-row"><span class="detail-label">الصفة:</span> مضيف سوكونا</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> طيب القلب، قوي، مخلص</div>
+                            <p>البطل الرئيسي للقصة، يتمتع بقوة بدنية هائلة ويصبح مضيفًا لملك الكائنات الملعونة سوكونا. يؤمن بمساعدة الآخرين وحماية أصدقائه.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="ميغومي فوشيغورو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ميغومي فوشيغورو</h3>
+                        <span class="character-role">ساحر من الدرجة الثانية</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">التقنية:</span> ظل المخزن</div>
+                            <div class="detail-row"><span class="detail-label">الصفة:</span> من عائلة زينين</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> جاد، ذكي، قوي</div>
+                            <p>ساحر محترف من عائلة زينين العريقة، يتمتع بتقنية "ظل المخزن" التي تمكنه من تخزين واستدعاء الأسلحة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="نوبارا كوجي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">نوبارا كوجي</h3>
+                        <span class="character-role">ساحرة من الدرجة الثالثة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">التقنية:</span> دمية الملعونة</div>
+                            <div class="detail-row"><span class="detail-label">الصفة:</span> فتاة قوية</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> شجاعة، مستقلة، مرحة</div>
+                            <p>ساحرة تستخدم مسامير ودبابيس ملعونة في قتالها. تتمتع بشخصية قوية ومستقلة ولا تخشى التعبير عن رأيها.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="ساتورو غوجو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ساتورو غوجو</h3>
+                        <span class="character-role">أقوى ساحر</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">التقنية:</span> اللانهاية</div>
+                            <div class="detail-row"><span class="detail-label">الصفة:</span> معلم يوجي</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوي، غامض، مرح</div>
+                            <p>يعتبر أقوى ساحر في العالم، يتمتع بتقنية "اللانهاية" التي تجعله شبه منيع. معلم يوجي وأصدقائه.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="سوكونا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">سوكونا</h3>
+                        <span class="character-role">ملك الكائنات الملعونة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">التقنية:</span> تقطيع وتدمير</div>
+                            <div class="detail-row"><span class="detail-label">الصفة:</span> مضيفه يوجي</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> شرير، قوي، متعجرف</div>
+                            <p>أحد أقوى الكائنات الملعونة في التاريخ، يعيش داخل يوجي. يسعى للعودة كاملاً والسيطرة على العالم.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="توجي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">توجي</h3>
+                        <span class="character-role">عدو رئيسي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">التقنية:</span> تحويل الكائنات</div>
+                            <div class="detail-row"><span class="detail-label">الصفة:</span> عدو السحرة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> غامض، خطير، ذكي</div>
+                            <p>عدو خطير للسحرة، يتمتع بقدرات غريبة ويخطط لأحداث كارثية في حادثة شيبويا.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الأحداث -->
+        <div id="arcs" class="tab-content">
+            <h2>أحداث الأنمي</h2>
+            <p>المراحل الرئيسية لتطور القصة في أنمي جوجوتسو كايسن</p>
+            
+            <div class="arcs-container">
+                <!-- حدث 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-fingerprint"></i> قوس إصبع سوكونا</h3>
+                    <div class="arc-chapters">الحلقات 1-13</div>
+                    <p>بداية القصة حيث يلتقي يوجي بالساحر ميغومي ويصبح مضيفًا لسوكونا. ينضم إلى مدرسة طوكيو للسحر ويتدرب ليصبح ساحرًا.</p>
+                </div>
+                
+                <!-- حدث 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-school"></i> قوس المدرسة</h3>
+                    <div class="arc-chapters">الحلقات 14-21</div>
+                    <p>يوجي وأصدقاؤه يواجهون تحديات في المدرسة ويتعلمون المزيد عن عالم السحر والكائنات الملعونة.</p>
+                </div>
+                
+                <!-- حدث 3 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-ghost"></i> قوس مهمة كيوتو</h3>
+                    <div class="arc-chapters">الحلقات 22-24</div>
+                    <p>مواجهة بين طلاب مدرسة طوكيو ومدرسة كيوتو، مع ظهور تهديدات جديدة.</p>
+                </div>
+                
+                <!-- حدث 4 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-bomb"></i> قوس حادثة شيبويا</h3>
+                    <div class="arc-chapters">الموسم الثاني</div>
+                    <p>أحد أكثر الأحداث دموية في القصة، حيث يشن الكائنات الملعونة هجومًا كبيرًا على منطقة شيبويا.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم التقنيات -->
+        <div id="techniques" class="tab-content">
+            <h2>تقنيات الجوجوتسو</h2>
+            <p>تعرف على تقنيات الجوجوتسو السحرية في الأنمي</p>
+            
+            <div class="techniques-container">
+                <!-- تقنية 1 -->
+                <div class="technique-card">
+                    <h3 class="technique-title">اللانهاية (Limitless)</h3>
+                    <div class="technique-users">المستخدم: ساتورو غوجو</div>
+                    <p>تقنية فريدة لعائلة غوجو، تمكن المستخدم من التحكم في المسافات والجاذبية، مما يجعل الهجمات لا تصل إليه.</p>
+                </div>
+                
+                <!-- تقنية 2 -->
+                <div class="technique-card">
+                    <h3 class="technique-title">ظل المخزن (Ten Shadows Technique)</h3>
+                    <div class="technique-users">المستخدم: ميغومي فوشيغورو</div>
+                    <p>تقنية عائلة زينين، تمكن المستخدم من استدعاء كائنات ملعونة مخزنة في الظلال للمساعدة في القتال.</p>
+                </div>
+                
+                <!-- تقنية 3 -->
+                <div class="technique-card">
+                    <h3 class="technique-title">تقطيع وتدمير (Cleave and Dismantle)</h3>
+                    <div class="technique-users">المستخدم: سوكونا</div>
+                    <p>تقنية قوية تمكن سوكونا من قطع أي شيء في نطاقه، سواء كان كائنًا حيًا أو غير حي.</p>
+                </div>
+                
+                <!-- تقنية 4 -->
+                <div class="technique-card">
+                    <h3 class="technique-title">دمية الملعونة (Cursed Doll)</h3>
+                    <div class="technique-users">المستخدم: نوبارا كوجي</div>
+                    <p>تقنية تستخدم المسامير والدبابيس الملعونة للسيطرة على الكائنات الملعونة أو إيذائها.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي جوجوتسو كايسن على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرسمية لمشاهدة الأنمي بجودة عالية وترجمة احترافية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GRDV0019R/jujutsu-kaisen" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=jujutsu+kaisen+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">Aniwatch</div>
+                        <p>منصة غير رسمية توفر الأنمي بجودة عربية</p>
+                    </div>
+                    <a href="https://aniwatch.to/jujutsu-kaisen-534?ref=search" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>جوجوتسو كايسن (الموسم الأول) - 24 حلقة</li>
+                <li>جوجوتسو كايسن 0 (الفيلم) - يعرض قصة يوتا أوكوتسو</li>
+                <li>جوجوتسو كايسن (الموسم الثاني) - قوس Hidden Inventory/Premature Death ثم Shibuya Incident</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">المانجا:</h3>
+            <p>بالنسبة للذين يرغبون بمتابعة القصة بعد الأنمي، يمكن قراءة المانجا من الفصل 64 حيث توقف الموسم الأول.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

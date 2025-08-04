@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ديمون سلاير | Demon Slayer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff2d2d;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #e0e0e0;
+            --gray: #a4b0be;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--gray);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--gray);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--light);
+        }
+        
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--primary);
+            border-right: 3px solid var(--primary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #1e1e1e;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 45, 45, 0.2);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--primary);
+            color: #121212;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        /* قسم الأركات */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #1e1e1e;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--primary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #1e1e1e;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--primary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--primary);
+            color: #121212;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #ff6b6b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 45, 45, 0.3);
+        }
+        
+        /* تقنيات التنفس */
+        .breathing-techniques {
+            margin-top: 30px;
+        }
+        
+        .technique-card {
+            background: #1e1e1e;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .technique-title {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .technique-users {
+            color: var(--gray);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--gray);
+            border-top: 1px solid #333;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>ديمون سلاير</h1>
+            <p>(Kimetsu no Yaiba)، تعرف على القصة، الشخصيات، الأركات، تقنيات التنفس وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('arcs')">الاركات</button>
+            <button class="tab-btn" onclick="openTab('techniques')">تقنيات التنفس</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لديمون سلاير</h2>
+                <p>تدور أحداث القصة حول تانجيرو كامادو، فتى يعيش مع عائلته الفقيرة في الجبال. بعد عودته من العمل يوماً ما، يجد عائلته قد قتلت على يد شياطين، باستثناء أخته نيزوكو التي تحولت إلى شيطانة لكنها احتفظت بمشاعرها البشرية.</p>
+                
+                <p>يقرر تانجيرو أن يصبح صائد شياطين (Demon Slayer) ليعيد أخته إلى حالتها البشرية وينتقم لمقتل عائلته. في رحلته، يلتقي بأصدقاء مقاتلين وينضم إلى فيلق صيادي الشياطين لمحاربة الشياطين وأقواهم، موزان كيبوتسوجي.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>تتناول القصة مواضيع مثل الروابط العائلية، التضحية، الإرادة القوية، والرحمة. تقدم السلسلة مزيجاً من القتال المذهل، التطور الشخصي للشخصيات، والعالم الغني بالتفاصيل الذي جعلها واحدة من أشهر سلاسل الأنمي والمانجا.</p>
+                
+                <h3>نبذة عن المانجا</h3>
+                <p>مانجا ديمون سلاير من تأليف كويوهارو غوتوجي، بدأت نشر فصولها عام 2016 في مجلة شونن جمب الأسبوعية وانتهت عام 2020 بعد 205 فصل. حققت المانجا نجاحاً كبيراً وبيعت أكثر من 150 مليون نسخة.</p>
+                
+                <h3>الأنمي</h3>
+                <p>تم إنتاج الأنمي بواسطة استوديو ufotable عام 2019، وتميز بجودة رسومية عالية وتقنيات تحريك متطورة. كما تم إنتاج فيلم "قطار اللانهاية" الذي حقق نجاحاً ساحقاً في شباك التذاكر.</p>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي ديمون سلاير</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="تانجيرو كامادو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">تانجيرو كامادو</h3>
+                        <span class="character-role">البطل الرئيسي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">تقنية التنفس:</span> تنفس الماء</div>
+                            <div class="detail-row"><span class="detail-label">السلاح:</span> نيشين كاتانا</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> طيب القلب، حاسة شم قوية، مثابر</div>
+                            <p>بطل القصة الرئيسي، يصبح صائد شياطين لإنقاذ أخته نيزوكو. يتمتع بحاسة شم استثنائية تمكنه من تتبع الشياطين.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="نيزوكو كامادو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">نيزوكو كامادو</h3>
+                        <span class="character-role">أخت تانجيرو</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> قوة شيطانية، تحمل الشمس</div>
+                            <div class="detail-row"><span class="detail-label">السلاح:</span> الركلات، الدم</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> لطيفة، قوية، لا تأكل البشر</div>
+                            <p>أخت تانجيرو التي تحولت إلى شيطانة لكنها احتفظت بمشاعرها البشرية. تسافر مع أخيها بحثاً عن علاج لها.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="زينيتسو أغاتسوما" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">زينيتسو أغاتسوما</h3>
+                        <span class="character-role">صائد شياطين</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">تقنية التنفس:</span> تنفس الرعد</div>
+                            <div class="detail-row"><span class="detail-label">السلاح:</span> نيشين كاتانا</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> جبان، سريع جداً، حاسة سمع قوية</div>
+                            <p>صائد شياطين ينضم إلى تانجيرو في رحلته. رغم جبنه الشديد إلا أنه يصبح مقاتلاً شرساً عندما يضطر للقتال.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="إينوسكي هاشيبيرا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">إينوسكي هاشيبيرا</h3>
+                        <span class="character-role">صائد شياطين</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">تقنية التنفس:</span> تنفس الخنزير</div>
+                            <div class="detail-row"><span class="detail-label">السلاح:</span> نيشين كاتانا</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> عدواني، قوي جسدياً، يرتدي رأس خنزير</div>
+                            <p>صائد شياطين غريب الأطوار يرتدي رأس خنزير. يتمتع بقوة جسدية هائلة وأسلوب قتال يعتمد على الغريزة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="كايغاي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">كايغاي</h3>
+                        <span class="character-role">عمود اللهب</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">تقنية التنفس:</span> تنفس اللهب</div>
+                            <div class="detail-row"><span class="detail-label">السلاح:</span> نيشين كاتانا</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> صارم، قوي، قائد متمرس</div>
+                            <p>أحد أعمدة فيلق صيادي الشياطين وأقواهم. يتمتع بشخصية صارمة ويتقن تقنية تنفس اللهب القوية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="موزان كيبوتسوجي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">موزان كيبوتسوجي</h3>
+                        <span class="character-role">ملك الشياطين</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> تحويل البشر، قوى دم</div>
+                            <div class="detail-row"><span class="detail-label">السلاح:</span> الدم، التحول</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> شرير، قوي، خالد</div>
+                            <p>أول شيطان وملك الشياطين. يبحث عن زهرة الزرقاء لتجاوز ضعف الشمس. هو الهدف الرئيسي لفيلق صيادي الشياطين.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!--تقسم الأركان -->
+        <div id="arcs" class="tab-content">
+            <h2>أركات القصة</h2>
+            <p>المراحل الرئيسية لتطور القصة في أنمي ديمون سلاير</p>
+            
+            <div class="arcs-container">
+                <!-- أركة 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-book-open"></i> أرك صائد الشياطين</h3>
+                    <div class="arc-chapters">الحلقات 1-5</div>
+                    <p>بداية القصة حيث يفقد تانجيرو عائلته على يد الشياطين، ويقرر أن يصبح صائد شياطين لإنقاذ أخته نيزوكو. يتدرب مع سابيتو ويجتاز اختبار الاختيار النهائي.</p>
+                </div>
+                
+                <!-- أركة 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-home"></i> أرك بيت ناتاغومو</h3>
+                    <div class="arc-chapters">الحلقات 6-7</div>
+                    <p>أول مهمة لتانجيرو كصائد شياطين، حيث يحقق في اختفاء الفتيات في بيت غامض. يواجه شيطانة قوية تتحكم في الحبال.</p>
+                </div>
+                
+                <!-- أركة 3 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-spider"></i> أرك جبل الأساي</h3>
+                    <div class="arc-chapters">الحلقات 8-10</div>
+                    <p>يتوجه تانجيرو إلى جبل الأساي حيث يختفي صيادو شياطين. يكتشف وجود شيطان قوي يتحول إلى عنكبوت ويتحكم في الضحايا.</p>
+                </div>
+                
+                <!-- أركة 4 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-city"></i> أرك الحي الترفيهي</h3>
+                    <div class="arc-chapters">الحلقات 11-17</div>
+                    <p>ينتقل تانجيرو إلى المدينة للتحقيق في اختفاء الفتيات. يكتشف وجود شيطانين قويين يختبئان في الحي الترفيهي.</p>
+                </div>
+
+                <!-- أركة 5 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-train"></i> أرك قطار اللانهاية</h3>
+                    <div class="arc-chapters">الحلقات 18-21 + الفيلم</div>
+                    <p>ينضم تانجيرو وأصدقاؤه إلى العمود كايغاي في مهمة على قطار غامض. يواجهون شيطاناً قوياً يتحكم في الأحلام.</p>
+                </div>
+
+                <!-- أركة 6 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-chess-queen"></i> أرك قرية الحدادين</h3>
+                    <div class="arc-chapters">الحلقات 22-26</div>
+                    <p>يتوجه تانجيرو إلى قرية الحدادين لتصليح سيفه. يواجه شيطاناً قوياً من الأعمدة الاثني عشر.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم تقنيات التنفس -->
+        <div id="techniques" class="tab-content">
+            <h2>تقنيات التنفس القتالي</h2>
+            <p>تعرف على نظام التنفس وأساليب القتال المختلفة في عالم ديمون سلاير</p>
+            
+            <div class="breathing-techniques">
+                <!-- تقنية 1 -->
+                <div class="technique-card">
+                    <h3 class="technique-title">تنفس الماء</h3>
+                    <div class="technique-users">المستخدمون: تانجيرو كامادو</div>
+                    <p>أسلوب قتالي يحاكي حركة الماء، يتميز بالسيولة والمرونة. يتضمن حركات دائرية ودفاعات قوية. يعتبر من أكثر الأساليب توازناً بين الهجوم والدفاع.</p>
+                </div>
+                
+                <!-- تقنية 2 -->
+                <div class="technique-card">
+                    <h3 class="technique-title">تنفس الرعد</h3>
+                    <div class="technique-users">المستخدمون: زينيتسو أغاتسوما</div>
+                    <p>أسلوب قتالي يركز على السرعة الفائقة والضربات السريعة مثل البرق. يتطلب تركيزاً عالياً على الساقين لتحقيق سرعة خارقة.</p>
+                </div>
+                
+                <!-- تقنية 3 -->
+                <div class="technique-card">
+                    <h3 class="technique-title">تنفس الخنزير</h3>
+                    <div class="technique-users">المستخدمون: إينوسكي هاشيبيرا</div>
+                    <p>أسلوب قتالي يعتمد على القوة الغريزية والهجمات المباشرة. لا يحتوي على حركات دفاعية، بل يركز كلياً على الهجوم.</p>
+                </div>
+                
+                <!-- تقنية 4 -->
+                <div class="technique-card">
+                    <h3 class="technique-title">تنفس اللهب</h3>
+                    <div class="technique-users">المستخدمون: كايغاي</div>
+                    <p>أسلوب قتالي قوي يحاكي حركة اللهب، يتميز بهجمات سريعة وحادة. يعتبر من أقوى أساليب التنفس ويتطلب قوة جسدية كبيرة.</p>
+                </div>
+                
+                <!-- تقنية 5 -->
+                <div class="technique-card">
+                    <h3 class="technique-title">تنفس الرياح</h3>
+                    <div class="technique-users">المستخدمون: سانيمي</div>
+                    <p>أسلوب قتالي يحاكي حركة الرياح، يتميز بحركات واسعة وهجمات تغطي مساحة كبيرة. يعتمد على القطع الأفقي والعمودي.</p>
+                </div>
+                
+                <!-- تقنية 6 -->
+                <div class="technique-card">
+                    <h3 class="technique-title">تنفس القمر</h3>
+                    <div class="technique-users">المستخدمون: كوكوشيبو</div>
+                    <p>أسلوب قتالي يستخدمه أحد الأعمدة الاثني عشر، يحاكي حركة القمر وأشعته. يتميز بحركات دائرية وهجمات متعددة الاتجاهات.</p>
+                </div>
+                
+                <!-- تقنية 7 -->
+                <div class="technique-card">
+                    <h3 class="technique-title">تنفس الشمس</h3>
+                    <div class="technique-users">المستخدمون: يورييتسو</div>
+                    <p>أسلوب قتالي أسطوري يعتبر أصل جميع أساليب التنفس. فقدت معظم تقنياته مع الزمن ولم يتبق سوى بعض الحركات الأساسية.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي ديمون سلاير على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرسمية لمشاهدة الأنمي بجودة عالية وترجمة احترافية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GY5P48XEY/demon-slayer-kimetsu-no-yaiba" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-netflix"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">نتفليكس</div>
+                        <p>متاح في بعض المناطق بترجمة متعددة اللغات</p>
+                    </div>
+                    <a href="https://www.netflix.com/title/81091393" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">Aniwatch</div>
+                        <p>منصة غير رسمية توفر الأنمي بجودة عربية</p>
+                    </div>
+                    <a href="https://aniwatch.to/demon-slayer-kimetsu-no-yaiba-47?ref=search" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>ديمون سلاير - الموسم الأول (الحلقات 1-26)</li>
+                <li>ديمون سلاير: قطار اللانهاية (الفيلم)</li>
+                <li>ديمون سلاير: قرية الحدادين (الموسم الثاني)</li>
+                <li>ديمون سلاير: تدريب الهاشيرا (الموسم الثالث)</li>
+                <li>ديمون سلاير: معركة القصر اللانهائي (الموسم الرابع)</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">أفلام ديمون سلاير:</h3>
+            <ul>
+                <li>ديمون سلاير: قطار اللانهاية (2020)</li>
+                <li>ديمون سلاير: إلى قرية الحدادين (2023)</li>
+            </ul>
+        </div>
+    </div>
+
+   
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هايكيو!! | Haikyuu!!</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d32f2f;
+            --secondary: #ffcdd2;
+            --dark: #b71c1c;
+            --darker: #8e0000;
+            --light: #ffebee;
+            --gray: #e57373;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #c62828;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(198, 40, 40, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--darker);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم الفرق */
+        .teams-container {
+            margin-top: 30px;
+        }
+        
+        .team-card {
+            background: #c62828;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .team-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .team-members {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #c62828;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: var(--darker);
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #ffebee;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 205, 210, 0.3);
+        }
+        
+        /* قسم المباريات */
+        .matches-container {
+            margin-top: 30px;
+        }
+        
+        .match-card {
+            background: #c62828;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .match-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .match-description {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #d32f2f;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>هايكيو!! | Haikyuu!!</h1>
+            <p>أنمي رياضة الكرة الطائرة، تعرف على القصة، الشخصيات، الفرق، المباريات وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('teams')">الفرق</button>
+            <button class="tab-btn" onclick="openTab('matches')">المباريات</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأنمي هايكيو!!</h2>
+                <p>شويو هيناتا، طالب قصير القامة لكنه مليء بالحماس، يقع في حب الكرة الطائرة بعد مشاهدة مباراة للاعب الملقب بـ"العملاق الصغير". رغم عدم امتلاكه للطول المثالي، يطور هيناتا مهارات قفز استثنائية وعزيمة لا تلين.</p>
+                
+                <p>عند التحاقه بمدرسة كاراسونو الثانوية، يجد هيناتا نفسه في مواجهة توبيو كاجياما، اللاعب الموهوب الذي هزمه في المدرسة الإعدادية. من خلال الانضمام إلى فريق الكرة الطائرة في المدرسة، يبدأ هيناتا رحلته لتحقيق حلمه بأن يصبح مثل "العملاق الصغير".</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل العمل الجماعي، المثابرة، الصداقة، والتنافس الشريف. يعرض هذه المواضيع من خلال مباريات مثيرة وتطور شخصيات عميقة.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي Haikyuu!! من إنتاج استوديو Production I.G، مقتبس من مانغا تحمل نفس الاسم للكاتب هاروتشي فوروداتي. بدأ عرض الأنمي في 2014 وحقق نجاحاً كبيراً لجودة رسومه المتحركة وقصته الملهمة.</p>
+                
+                <h3>الأجزاء الرئيسية</h3>
+                <ul>
+                    <li>الموسم الأول (2014) - 25 حلقة</li>
+                    <li>الموسم الثاني (2015) - 25 حلقة</li>
+                    <li>الموسم الثالث (2016) - 10 حلقات</li>
+                    <li>الموسم الرابع (2020) - 25 حلقة</li>
+                    <li>أفلام ومسلسلات خاصة</li>
+                    <li>مانغا منتهية في 2020</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي هايكيو!!</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="هيناتا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">شويو هيناتا</h3>
+                        <span class="character-role">لاعب وسط</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> العصفور الصغير</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> القفز السريع</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> حماسي، مثابر، سريع</div>
+                            <p>بطل القصة الرئيسي، لاعب قصير لكنه يتمتع بقدرة قفز مذهلة. حماسه المعدي يلهم الفريق بأكمله.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="كاجياما" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">توبيو كاجياما</h3>
+                        <span class="character-role">ضارب</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> ملك الملعب</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> الضربات القوية</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> موهوب، جاد، تنافسي</div>
+                            <p>لاعب موهوب كان منافس هيناتا في المدرسة الإعدادية. علاقته مع هيناتا تتطور من عداوة إلى صداقة قوية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="كورو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">تيتسورو كورو</h3>
+                        <span class="character-role">لاعب وسط</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> العقل المدبر</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> التكتيك والاستراتيجية</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> ذكي، هادئ، قائد</div>
+                            <p>قائد فريق كاراسونو ولاعب الوسط الرئيسي. يتمتع بذكاء تكتيكي حاد وقدرة على قراءة المباريات.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="نشينويا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">يو نيشينويا</h3>
+                        <span class="character-role">ليبرو</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> الحارس</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> الدفاع والاستقبال</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> حماسي، مخلص، صادق</div>
+                            <p>ليبرو الفريق وقلبه النابض. دفاعاته المذهلة تنقذ الفريق في أصعب المواقف.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="تسوكيشيما" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">كي تسوكيشيما</h3>
+                        <span class="character-role">حاجز</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> الساخر</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> الحجب</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> ساخر، ذكي، طويل</div>
+                            <p>حاجز طويل القامة يتمتع بشخصية ساخرة. رغم سلوكه المتعالي، يمتلك موهبة كبيرة في الحجب.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="دايتشي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">دايتشي ساوامورا</h3>
+                        <span class="character-role">قائد الفريق</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> الأب الروحي</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> القيادة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> مسؤول، حنون، قوي</div>
+                            <p>قائد الفريق السابق والأب الروحي للاعبي كاراسونو. يتمتع بروح قيادية عالية واهتمام كبير بزملائه.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الفرق -->
+        <div id="teams" class="tab-content">
+            <h2>أهم الفرق</h2>
+            <p>تعرف على أشهر فرق الكرة الطائرة في الأنمي</p>
+            
+            <div class="teams-container">
+                <!-- فريق 1 -->
+                <div class="team-card">
+                    <h3 class="team-title"><i class="fas fa-users"></i> كاراسونو</h3>
+                    <div class="team-members">هيناتا، كاجياما، كورو، نيشينويا</div>
+                    <p>فريق المدرسة الثانوية الرئيسي في القصة. كان فريقاً قوياً في الماضي وعاد للظهور بقوة بفضل الجهود المشتركة لأعضائه الجدد والقدامى.</p>
+                </div>
+                
+                <!-- فريق 2 -->
+                <div class="team-card">
+                    <h3 class="team-title"><i class="fas fa-users"></i> نيكو</h3>
+                    <div class="team-members">أكاتوشي، كينما، ليف</div>
+                    <p>أحد أقوى الفرق في البطولة، يتميز أعضاؤه بالتناغم التام والاستراتيجيات المعقدة. هم المنافس الرئيسي لكاراسونو.</p>
+                </div>
+                
+                <!-- فريق 3 -->
+                <div class="team-card">
+                    <h3 class="team-title"><i class="fas fa-users"></i> شيراتوريزاوا</h3>
+                    <div class="team-members">أوسامو، واكاتوشي، سيمي</div>
+                    <p>فريق وطني قوي يضم بعضاً من أفضل اللاعبين في البلاد. يتميزون بالقوة البدنية الهائلة والمهارات الفردية الاستثنائية.</p>
+                </div>
+                
+                <!-- فريق 4 -->
+                <div class="team-card">
+                    <h3 class="team-title"><i class="fas fa-users"></i> آوباجوشي</h3>
+                    <div class="team-members">كوتارو، كونومي، ميتشينويا</div>
+                    <p>فريق غير تقليدي يعتمد على القوة البدنية والضربات القوية. يتميز أعضاؤه بالشخصيات القوية والتصرفات الغريبة أحياناً.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المباريات -->
+        <div id="matches" class="tab-content">
+            <h2>أهم المباريات</h2>
+            <p>أشهر المباريات في أنمي هايكيو!!</p>
+            
+            <div class="matches-container">
+                <!-- مباراة 1 -->
+                <div class="match-card">
+                    <h3 class="match-title">كاراسونو ضد نيكو</h3>
+                    <div class="match-description">الموسم الثاني</div>
+                    <p>أول مواجهة رسمية بين كاراسونو ونيكو. مباراة مثيرة تظهر تطور مهارات هيناتا وكاجياما وتناغمهما مع الفريق.</p>
+                </div>
+                
+                <!-- مباراة 2 -->
+                <div class="match-card">
+                    <h3 class="match-title">كاراسونو ضد شيراتوريزاوا</h3>
+                    <div class="match-description">الموسم الثالث</div>
+                    <p>مواجهة ملحمية ضد الفريق الوطني. تعتبر أحد أكثر المباريات إثارة في الأنمي وتختبر حدود قدرات فريق كاراسونو.</p>
+                </div>
+                
+                <!-- مباراة 3 -->
+                <div class="match-card">
+                    <h3 class="match-title">كاراسونو ضد آوباجوشي</h3>
+                    <div class="match-description">الموسم الرابع</div>
+                    <p>مباراة صعبة ضد فريق يعتمد على القوة البدنية. تظهر هذه المباراة تطور الفريق وقدرتهم على التكيف مع أنماط لعب مختلفة.</p>
+                </div>
+                
+                <!-- مباراة 4 -->
+                <div class="match-card">
+                    <h3 class="match-title">كاراسونو ضد نيكو (اللقاء الثاني)</h3>
+                    <div class="match-description">الموسم الرابع</div>
+                    <p>إعادة المواجهة مع نيكو بعد تطور مهارات الفريق. مباراة استراتيجية معقدة تظهر نمو جميع اللاعبين.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي هايكيو!! على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-crunchyroll"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المصدر الرئيسي لمشاهدة الأنمي</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GY5P48XEY/haikyuu" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=haikyuu+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">هيدرا</div>
+                        <p>متوفر بالترجمة العربية</p>
+                    </div>
+                    <a href="https://www.hidraplay.com/search/haikyuu" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>الموسم الأول (2014) - 25 حلقة</li>
+                <li>الموسم الثاني (2015) - 25 حلقة</li>
+                <li>الموسم الثالث (2016) - 10 حلقات</li>
+                <li>الموسم الرابع (2020) - 25 حلقة</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">المانغا:</h3>
+            <p>بالنسبة للذين يرغبون بمتابعة القصة بعد الأنمي، يمكن قراءة المانغا التي تحتوي على أحداث إضافية وتستمر في القصة بعد أحداث الموسم الرابع.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

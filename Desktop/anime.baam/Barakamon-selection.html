@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>باراكامون | Barakamon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5d4037;
+            --secondary: #d7ccc8;
+            --dark: #8d6e63;
+            --darker: #5d4037;
+            --light: #efebe9;
+            --gray: #bcaaa4;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #6d4c41;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(93, 64, 55, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم المواسم */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #6d4c41;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #6d4c41;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #efdcd5;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(215, 204, 200, 0.3);
+        }
+        
+        /* قسم المفاهيم */
+        .concepts-container {
+            margin-top: 30px;
+        }
+        
+        .concept-card {
+            background: #6d4c41;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .concept-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .concept-description {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #8d6e63;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>باراكامون | Barakamon</h1>
+            <p>أنمي باراكامون، تعرف على القصة، الشخصيات، المفاهيم وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('arcs')">الأحداث</button>
+            <button class="tab-btn" onclick="openTab('concepts')">المفاهيم</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأنمي باراكامون</h2>
+                <p>تدور أحداث القصة حول سيشو هاندا، خطاط ياباني موهوب لكنه متعجرف، والذي يتم نفيه إلى جزيرة نائية بعد أن ضرب أمين معرض انتقد عمله. في الجزيرة، يلتقي هاندا بمجموعة من السكان المحليين الغريبين والمضحكين الذين يساعدونه على إعادة اكتشاف شغفه بالخط وتغيير نظرته للحياة.</p>
+                
+                <p>باراكامون هو مزيج رائع من الكوميديا الدافئة وقصة النمو الشخصي، حيث يظهر تحول هاندا من شخص متكبر إلى إنسان متواضع ومبدع حقاً.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل الإبداع، التواضع، الصداقة، وقيمة الحياة البسيطة. كما يقدم نظرة عميقة على عملية الإبداع الفني وصعوباتها.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي Barakamon من إنتاج استوديو Kinema Citrus، مقتبس من مانغا تحمل نفس الاسم للكاتبة ساتسكي يوشينو. عرض الأنمي في 2014 ويتكون من 12 حلقة.</p>
+                
+                <h3>الأجزاء الرئيسية</h3>
+                <ul>
+                    <li>الموسم الأول (2014) - 12 حلقة</li>
+                    <li>سبين أوف: Handa-kun (2016) - 12 حلقة (قصة سابقة)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي باراكامون</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="هاندا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">سيشو هاندا</h3>
+                        <span class="character-role">البطل الرئيسي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">العمر:</span> 23 سنة</div>
+                            <div class="detail-row"><span class="detail-label">المهنة:</span> خطاط</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> متعجرف (في البداية)، مبدع، صادق</div>
+                            <p>بطل القصة الرئيسي، خطاط موهوب لكنه متعجرف يخضع لتحول كبير في شخصيته بعد انتقاله للجزيرة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="نارو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">نارو كوشيكاوا</h3>
+                        <span class="character-role">الفتاة الصغيرة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">العمر:</span> 6 سنوات</div>
+                            <div class="detail-row"><span class="detail-label">المهنة:</span> تلميذة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> نشيطة، فضولية، صريحة</div>
+                            <p>فتاة صغيرة مليئة بالحيوية تصبح صديقة هاندا المقربة وتزعجه كثيراً لكنها أيضاً تلهمه.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="هيراو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">هيراو كوغاوا</h3>
+                        <span class="character-role">الشاب الهادئ</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">العمر:</span> 15 سنة</div>
+                            <div class="detail-row"><span class="detail-label">المهنة:</span> طالب</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> هادئ، طيب، مخلص</div>
+                            <p>فتى مراهق هادئ يحترم هاندا كثيراً ويقضي وقتاً طويلاً معه، معجب بموهبته في الخط.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="ميوا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ميوا يامامورا</h3>
+                        <span class="character-role">المزارعة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">العمر:</span> 21 سنة</div>
+                            <div class="detail-row"><span class="detail-label">المهنة:</span> مزارعة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوية، مستقلة، عملية</div>
+                            <p>فتاة قوية تعمل في الزراعة، تتعامل مع هاندا بصراحة وتضحك على تصرفاته المدنية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="تاما" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">تاما</h3>
+                        <span class="character-role">الرئيس السابق</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">العمر:</span> 70+ سنة</div>
+                            <div class="detail-row"><span class="detail-label">المهنة:</span> رئيس القرية السابق</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> حكيم، مرح، محبوب</div>
+                            <p>رئيس القرية السابق، شخصية محبوبة تحب إغاظة هاندا لكنها أيضاً تقدم له النصائح الحكيمة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="هينا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">هينا</h3>
+                        <span class="character-role">صديقة نارو</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">العمر:</span> 6 سنوات</div>
+                            <div class="detail-row"><span class="detail-label">المهنة:</span> تلميذة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> خجولة، لطيفة، مرحة</div>
+                            <p>صديقة نارو المقربة، أكثر هدوءاً من نارو لكنها تشاركها في مغامراتها مع هاندا.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الأحداث -->
+        <div id="arcs" class="tab-content">
+            <h2>أحداث رئيسية</h2>
+            <p>اللحظات والأحداث المهمة في أنمي باراكامون</p>
+            
+            <div class="arcs-container">
+                <!-- حدث 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-home"></i> وصول هاندا للجزيرة</h3>
+                    <div class="arc-chapters">الحلقة 1</div>
+                    <p>يصل هاندا إلى الجزيرة غاضباً ومستاءً من نفيه، لكنه سرعان ما يكتشف أن الحياة هناك مختلفة تماماً عما اعتاد عليه في طوكيو.</p>
+                </div>
+                
+                <!-- حدث 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-child"></i> لقاء نارو</h3>
+                    <div class="arc-chapters">الحلقات 1-2</div>
+                    <p>يبدأ هاندا في التعرف على نارو المزعجة لكن البريئة التي ستغير حياته دون أن يدري.</p>
+                </div>
+                
+                <!-- حدث 3 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-paint-brush"></i> إعادة اكتشاف الإبداع</h3>
+                    <div class="arc-chapters">الحلقات 3-5</div>
+                    <p>يبدأ هاندا في استعادة شغفه بالخط بعد أن حررته البيئة الجديدة من قيود التقاليد والتوقعات.</p>
+                </div>
+                
+                <!-- حدث 4 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-users"></i> تكوين الصداقات</h3>
+                    <div class="arc-chapters">الحلقات 6-8</div>
+                    <p>يبدأ هاندا في تكوين روابط حقيقية مع سكان الجزيرة الذين يعلمونه دروساً قيمة في الحياة.</p>
+                </div>
+                
+                <!-- حدث 5 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-award"></i> مسابقة الخط</h3>
+                    <div class="arc-chapters">الحلقات 9-12</div>
+                    <p>يشارك هاندا في مسابقة خط كبيرة بأسلوبه الجديد الذي طوره في الجزيرة، مما يختبر تطوره الفني والشخصي.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المفاهيم -->
+        <div id="concepts" class="tab-content">
+            <h2>المفاهيم الفنية</h2>
+            <p>تعرف على المفاهيم الفنية والثقافية في باراكامون</p>
+            
+            <div class="concepts-container">
+                <!-- مفهوم 1 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">فن الخط الياباني</h3>
+                    <div class="concept-description">شودو</div>
+                    <p>فن تقليدي ياباني للكتابة الجميلة باستخدام الفرشاة والحبر، وهو موضوع مركزي في الأنمي حيث يصور صراع هاندا بين التقاليد والإبداع.</p>
+                </div>
+                
+                <!-- مفهوم 2 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">الحياة الريفية</h3>
+                    <div class="concept-description">البساطة</div>
+                    <p>يصور الأنمي جمال الحياة البسيطة في الريف الياباني وتباينها مع تعقيدات الحياة في طوكيو.</p>
+                </div>
+                
+                <!-- مفهوم 3 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">النمو الشخصي</h3>
+                    <div class="concept-description">التطور</div>
+                    <p>يركز الأنمي على عملية النضج والتغيير التي يمر بها هاندا عندما يخرج من منطقة الراحة الخاصة به.</p>
+                </div>
+                
+                <!-- مفهوم 4 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">العلاقات الإنسانية</h3>
+                    <div class="concept-description">التواصل</div>
+                    <p>يستكشف الأنمي كيف يمكن للعلاقات الصادقة أن تغير الأشخاص وتلهمهم، بغض النظر عن الفروق العمرية أو الثقافية.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي باراكامون على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-crunchyroll"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرئيسية لمشاهدة الأنمي بجودة عالية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GY8VM9W0Y/barakamon" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=barakamon+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">فنميشن</div>
+                        <p>متوفر في بعض المناطق</p>
+                    </div>
+                    <a href="https://www.funimation.com/" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>الموسم الرئيسي: Barakamon (2014) - 12 حلقة</li>
+                <li>السبين أوف: Handa-kun (2016) - 12 حلقة (قصة سابقة عن حياة هاندا في المدرسة)</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">المانغا:</h3>
+            <p>بالنسبة للذين يرغبون بمتابعة القصة بعد الأنمي، يمكن قراءة المانغا التي تحتوي على تفاصيل أكثر وتستمر في القصة بعد أحداث الأنمي.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

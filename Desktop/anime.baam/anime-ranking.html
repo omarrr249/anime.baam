@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقييم الأنمي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: #0f0f1a;
+            color: #fff;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #e94560;
+        }
+        
+        .rating-system {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .rating-system h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #e94560;
+            font-size: 1.8rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #2a2a3a;
+        }
+        
+        th {
+            background-color: #e94560;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #1a1a2e;
+        }
+        
+        tr:hover {
+            background-color: #2a2a3a;
+        }
+        
+        .rating-level {
+            font-weight: bold;
+        }
+        
+        .legendary { color: #ff00ff; }
+        .excellent { color: #00ff00; }
+        .very-good { color: #4fc3f7; }
+        .good { color: #ffeb3b; }
+        .acceptable { color: #ff9800; }
+        .bad { color: #f44336; }
+        
+        .drop-zone {
+            min-height: 60px;
+            border: 2px dashed #e94560;
+            border-radius: 8px;
+            margin: 10px 0;
+            padding: 10px;
+            transition: all 0.3s;
+        }
+        
+        .drop-zone.highlight {
+            background-color: #2a2a3a;
+            border-color: #4fc3f7;
+        }
+        
+        .popular-anime {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .anime-card {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+            cursor: grab;
+        }
+        
+        .anime-card:active {
+            cursor: grabbing;
+        }
+        
+        .anime-card.dragging {
+            opacity: 0.5;
+            transform: scale(0.95);
+        }
+        
+        .anime-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+        
+        .anime-info {
+            padding: 15px;
+        }
+        
+        .anime-info h3 {
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .anime-info .rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            color: #ffd700;
+        }
+        
+        .rate-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            padding: 12px;
+            background: linear-gradient(to right, #e94560, #ff6b81);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .rate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+        }
+        
+        .anime-in-rating {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .rated-anime {
+            background: #2a2a3a;
+            padding: 5px 10px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .rated-anime img {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-star"></i> نظام تقييم الأنمي</h1>
+            <p>اسحب وأسقط الأنمي في مستوى التقييم الذي تريده</p>
+        </header>
+        
+        <div class="rating-system">
+            <h2><i class="fas fa-chart-bar"></i> نظام التقييم</h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>المستوى</th>
+                        <th>النقاط</th>
+                        <th>التعريف</th>
+                        <th>الأنميات المقيّمة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="rating-level legendary">أسطوري</td>
+                        <td>9.5 - 10</td>
+                        <td>تحفة فنية، أنمي يجب مشاهدته بأي ثمن</td>
+                        <td class="drop-zone" data-rating="legendary">
+                            <div class="anime-in-rating"></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="rating-level excellent">ممتاز</td>
+                        <td>8.5 - 9.4</td>
+                        <td>أنمي رائع بكل المقاييس، إنتاج عالي الجودة</td>
+                        <td class="drop-zone" data-rating="excellent">
+                            <div class="anime-in-rating"></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="rating-level very-good">جيد جداً</td>
+                        <td>7.5 - 8.4</td>
+                        <td>أنمي ممتع ويستحق المشاهدة</td>
+                        <td class="drop-zone" data-rating="very-good">
+                            <div class="anime-in-rating"></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="rating-level good">جيد</td>
+                        <td>6.5 - 7.4</td>
+                        <td>أنمي مقبول به بعض النقاط المميزة</td>
+                        <td class="drop-zone" data-rating="good">
+                            <div class="anime-in-rating"></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="rating-level acceptable">مقبول</td>
+                        <td>5.0 - 6.4</td>
+                        <td>أنمي عادي يمكن مشاهدته إذا كان لديك وقت</td>
+                        <td class="drop-zone" data-rating="acceptable">
+                            <div class="anime-in-rating"></div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="rating-level bad">سيء</td>
+                        <td>0 - 4.9</td>
+                        <td>أنمي ضعيف ولا ينصح بمشاهدته</td>
+                        <td class="drop-zone" data-rating="bad">
+                            <div class="anime-in-rating"></div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <a href="#" class="rate-btn" id="save-ratings">
+                <i class="fas fa-save"></i> حفظ التقييمات
+            </a>
+        </div>
+        
+        <h2 style="margin-bottom: 20px; color: #4fc3f7;"><i class="fas fa-fire"></i> أشهر الأنميات هذا الشهر</h2>
+        
+        <div class="popular-anime" id="anime-list">
+            <!-- أنمي 1 -->
+            <div class="anime-card" draggable="true" data-anime-id="1">
+                <img src="images/attack-on-titan.jpg" alt="هجوم العمالقة">
+                <div class="anime-info">
+                    <h3>هجوم العمالقة</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>9.8/10</span>
+                    </div>
+                    <p>أكشن، دراما، فانتازيا</p>
+                </div>
+            </div>
+            
+            <!-- أنمي 2 -->
+            <div class="anime-card" draggable="true" data-anime-id="2">
+                <img src="images/demon-slayer.jpg" alt="قاتل الشياطين">
+                <div class="anime-info">
+                    <h3>قاتل الشياطين</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>9.5/10</span>
+                    </div>
+                    <p>أكشن، مغامرة، خارق</p>
+                </div>
+            </div>
+            
+            <!-- أنمي 3 -->
+            <div class="anime-card" draggable="true" data-anime-id="3">
+                <img src="jujutsu.jpg" alt="جوجوتسو كايسن">
+                <div class="anime-info">
+                    <h3>جوجوتسو كايسن</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>9.3/10</span>
+                    </div>
+                    <p>أكشن، رعب، خارق</p>
+                </div>
+            </div>
+            
+            <!-- أنمي 4 -->
+            <div class="anime-card" draggable="true" data-anime-id="4">
+                <img src="One.jpg" alt="ون بانش مان">
+                <div class="anime-info">
+                    <h3>ون بانش مان</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>9.0/10</span>
+                    </div>
+                    <p>أكشن، كوميدي، خارق</p>
+                </div>
+            </div>
+            
+            <!-- أنمي 5 -->
+            <div class="anime-card" draggable="true" data-anime-id="5">
+                <img src="images/naruto.jpg" alt="ناروتو">
+                <div class="anime-info">
+                    <h3>ناروتو</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>8.9/10</span>
+                    </div>
+                    <p>أكشن، مغامرة، نينجا</p>
+                </div>
+            </div>
+            
+            <!-- أنمي 6 -->
+            <div class="anime-card" draggable="true" data-anime-id="6">
+                <img src="images/one-piece.jpg" alt="ون بيس">
+                <div class="anime-info">
+                    <h3>ون بيس</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>9.0/10</span>
+                    </div>
+                    <p>مغامرة، أكشن، كوميدي</p>
+                </div>
+            </div>
+            
+            <!-- أنمي 7 -->
+            <div class="anime-card" draggable="true" data-anime-id="7">
+                <img src="images/mha.jpg" alt="أكاديميتي للأبطال">
+                <div class="anime-info">
+                    <h3>أكاديميتي للأبطال</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>8.7/10</span>
+                    </div>
+                    <p>أكشن، خارق، مدرسي</p>
+                </div>
+            </div>
+            
+            <!-- أنمي 8 -->
+            <div class="anime-card" draggable="true" data-anime-id="8">
+                <img src="images/dragon-ball.jpg" alt="دراغون بول">
+                <div class="anime-info">
+                    <h3>دراغون بول</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>8.5/10</span>
+                    </div>
+                    <p>أكشن، مغامرة، قتال</p>
+                </div>
+            </div>
+            
+            <!-- أنمي 9 -->
+            <div class="anime-card" draggable="true" data-anime-id="9">
+                <img src="images/hunterxhunter.jpg" alt="هانتر x هانتر">
+                <div class="anime-info">
+                    <h3>هانتر x هانتر</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>9.2/10</span>
+                    </div>
+                    <p>مغامرة، أكشن، خيال</p>
+                </div>
+            </div>
+            
+            <!-- أنمي 10 -->
+            <div class="anime-card" draggable="true" data-anime-id="10">
+                <img src="death-note.jpg" alt="مذكرة الموت">
+                <div class="anime-info">
+                    <h3>مذكرة الموت</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>9.1/10</span>
+                    </div>
+                    <p>غموض، إثارة، نفسي</p>
+                </div>
+            </div>
+            
+            <!-- أنمي 11 -->
+            <div class="anime-card" draggable="true" data-anime-id="11">
+                <img src="images/bleach.jpg" alt="بليتش">
+                <div class="anime-info">
+                    <h3>بليتش</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>8.6/10</span>
+                    </div>
+                    <p>أكشن، خارق، سيوف</p>
+                </div>
+            </div>
+            
+            <!-- أنمي 12 -->
+            <div class="anime-card" draggable="true" data-anime-id="12">
+                <img src="fairy-tail.jpg" alt="فيري تايل">
+                <div class="anime-info">
+                    <h3>فيري تايل</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>8.3/10</span>
+                    </div>
+                    <p>مغامرة، أكشن، سحر</p>
+                </div>
+            </div>
+            
+            <!-- أنمي 13 -->
+            <div class="anime-card" draggable="true" data-anime-id="13">
+                <img src="sailor-moon.jpg" alt="سيلور مون">
+                <div class="anime-info">
+                    <h3>سيلور مون</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>8.0/10</span>
+                    </div>
+                    <p>سحر، رومانسية، أكشن</p>
+                </div>
+            </div>
+            
+            <!-- أنمي 14 -->
+            <div class="anime-card" draggable="true" data-anime-id="14">
+                <img src="code-geass.jpg" alt="كود جياس">
+                <div class="anime-info">
+                    <h3>كود جياس</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>9.0/10</span>
+                    </div>
+                    <p>إستراتيجية، أكشن، ميكا</p>
+                </div>
+            </div>
+            
+            <!-- أنمي 15 -->
+            <div class="anime-card" draggable="true" data-anime-id="15">
+                <img src="fma.jpg" alt="فولمتال ألكيميست">
+                <div class="anime-info">
+                    <h3>فولمتال ألكيميست</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>9.2/10</span>
+                    </div>
+                    <p>مغامرة، أكشن، دراما</p>
+                </div>
+            </div>
+            
+            <!-- أنمي 16 -->
+            <div class="anime-card" draggable="true" data-anime-id="16">
+                <img src="tokyo-ghoul.jpg" alt="طوكيو غول">
+                <div class="anime-info">
+                    <h3>طوكيو غول</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>8.4/10</span>
+                    </div>
+                    <p>رعب، أكشن، نفسي</p>
+                </div>
+            </div>
+            
+            <!-- أنمي 17 -->
+            <div class="anime-card" draggable="true" data-anime-id="17">
+                <img src="black-clover.jpg" alt="بلاك كلوفر">
+                <div class="anime-info">
+                    <h3>بلاك كلوفر</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>8.2/10</span>
+                    </div>
+                    <p>أكشن، سحر، شونن</p>
+                </div>
+            </div>
+            
+            <!-- أنمي 19 -->
+            <div class="anime-card" draggable="true" data-anime-id="19">
+                <img src="spy-family.jpg" alt="سباي x فاميلي">
+                <div class="anime-info">
+                    <h3>سباي x فاميلي</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>9.0/10</span>
+                    </div>
+                    <p>كوميدي، أكشن، عائلي</p>
+                </div>
+            </div>
+            
+            <!-- أنمي 20 -->
+            <div class="anime-card" draggable="true" data-anime-id="20">
+                <img src="sword-art-online.jpg" alt="سورد آرت أونلاين">
+                <div class="anime-info">
+                    <h3>سورد آرت أونلاين</h3>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <span>8.3/10</span>
+                    </div>
+                    <p>أكشن، رومانسية، خيال علمي</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const animeCards = document.querySelectorAll('.anime-card');
+            const dropZones = document.querySelectorAll('.drop-zone');
+            const animeList = document.getElementById('anime-list');
+            
+            let draggedItem = null;
+            
+            // سحب الأنمي
+            animeCards.forEach(card => {
+                card.addEventListener('dragstart', function() {
+                    draggedItem = this;
+                    setTimeout(() => {
+                        this.classList.add('dragging');
+                    }, 0);
+                });
+                
+                card.addEventListener('dragend', function() {
+                    this.classList.remove('dragging');
+                });
+            });
+            
+            // إسقاط الأنمي
+            dropZones.forEach(zone => {
+                zone.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    this.classList.add('highlight');
+                });
+                
+                zone.addEventListener('dragleave', function() {
+                    this.classList.remove('highlight');
+                });
+                
+                zone.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    this.classList.remove('highlight');
+                    
+                    if (draggedItem) {
+                        const animeId = draggedItem.getAttribute('data-anime-id');
+                        const animeTitle = draggedItem.querySelector('h3').textContent;
+                        const animeImage = draggedItem.querySelector('img').src;
+                        
+                        // إنشاء عنصر الأنمي المقيّم
+                        const ratedAnime = document.createElement('div');
+                        ratedAnime.className = 'rated-anime';
+                        ratedAnime.innerHTML = `
+                            <img src="${animeImage}" alt="${animeTitle}">
+                            <span>${animeTitle}</span>
+                        `;
+                        ratedAnime.setAttribute('data-anime-id', animeId);
+                        
+                        // إضافة الأنمي إلى منطقة التقييم
+                        const animeContainer = this.querySelector('.anime-in-rating');
+                        animeContainer.appendChild(ratedAnime);
+                        
+                        // إخفاء الأنمي من القائمة الأصلية
+                        draggedItem.classList.add('hidden');
+                        
+                        // إعادة ترتيب العناصر المتبقية
+                        rearrangeAnimeCards();
+                    }
+                });
+            });
+            
+            // دالة لإعادة ترتيب بطاقات الأنمي بعد إخفاء أحدها
+            function rearrangeAnimeCards() {
+                const visibleCards = Array.from(animeList.querySelectorAll('.anime-card:not(.hidden)'));
+                
+                // إعادة تعبئة القائمة بالعناصر المرئية فقط
+                animeList.innerHTML = '';
+                visibleCards.forEach(card => {
+                    animeList.appendChild(card);
+                });
+            }
+            
+            // حفظ التقييمات
+            document.getElementById('save-ratings').addEventListener('click', function() {
+                const ratings = {};
+                
+                dropZones.forEach(zone => {
+                    const ratingLevel = zone.getAttribute('data-rating');
+                    const animeItems = zone.querySelectorAll('.rated-anime');
+                    
+                    ratings[ratingLevel] = Array.from(animeItems).map(item => {
+                        return {
+                            id: item.getAttribute('data-anime-id'),
+                            title: item.querySelector('span').textContent,
+                            image: item.querySelector('img').src
+                        };
+                    });
+                });
+                
+                console.log('التقييمات المحفوظة:', ratings);
+                alert('تم حفظ التقييمات بنجاح!');
+                
+                // هنا يمكنك إرسال التقييمات إلى الخادم أو حفظها محلياً
+            });
+        });
+    </script>
+</body>
+</html>

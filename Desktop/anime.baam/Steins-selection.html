@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شتاينز;غيت | Steins;Gate</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6a1b9a;
+            --secondary: #ffab00;
+            --dark: #4a148c;
+            --darker: #12005e;
+            --light: #e1bee7;
+            --gray: #b39ddb;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(106, 27, 154, 0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #7b1fa2;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(106, 27, 154, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم الخطوط الزمنية */
+        .timelines-container {
+            margin-top: 30px;
+        }
+        
+        .timeline-card {
+            background: #7b1fa2;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .timeline-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .timeline-desc {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #7b1fa2;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #ffc400;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 171, 0, 0.3);
+        }
+        
+        /* قسم تقنيات السفر عبر الزمن */
+        .tech-container {
+            margin-top: 30px;
+        }
+        
+        .tech-card {
+            background: #7b1fa2;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .tech-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #9c27b0;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>شتاينز;غيت | Steins;Gate</h1>
+            <p>أنمي شتاينز;غيت، تعرف على القصة، الشخصيات، الخطوط الزمنية، تقنيات السفر عبر الزمن وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('timelines')">الخطوط الزمنية</button>
+            <button class="tab-btn" onclick="openTab('tech')">تقنيات السفر عبر الزمن</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأنمي شتاينز;غيت</h2>
+                <p>تدور أحداث القصة حول رينتارو أوكابي، طالب عبقري يعتبر نفسه "عالِم مجنون"، والذي يكتشف بالصدفة طريقة لإرسال الرسائل إلى الماضي باستخدام فرن ميكروويف معدل وهاتف محمول. مع أصدقائه في "مختبر مشاكل المستقبل"، يبدأون تجاربهم على تغيير الماضي، مما يؤدي إلى تغيرات غير متوقعة في الحاضر.</p>
+                
+                <p>تتصاعد الأحداث عندما يدرك أوكابي أن منظمة سرية تسمى SERN تتبعهم، وأن تجاربهم قد تسببت في سلسلة من الكوارث التي تهدد مستقبل البشرية. يجب على أوكابي أن يستخدم ذكائه ويخوض رحلة عاطفية صعبة عبر خطوط زمنية متعددة لتصحيح الأخطاء وإنقاذ أحبائه.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل القدر مقابل حرية الإرادة، أخلاقيات العلم، الصداقة والتضحية، وتبعات تغيير الماضي. كما يقدم مزيجًا فريدًا من الخيال العلمي المعقد والتطور العاطفي للشخصيات.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي شتاينز;غيت من إنتاج استوديو وايت فوكس، مقتبس من لعبة مرئية تحمل نفس الاسم. عرض الأنمي في 2011 ويتكون من 24 حلقة بالإضافة إلى فيلم OVA وحلقة خاصة. يعتبر من أفضل أنميات الخيال العلمي والسفر عبر الزمن.</p>
+                
+                <h3>الأجزاء الرئيسية</h3>
+                <ul>
+                    <li>شتاينز;غيت (المسلسل الرئيسي) - 24 حلقة</li>
+                    <li>شتاينز;غيت: أوفا (حلقة إضافية)</li>
+                    <li>شتاينز;غيت: الفيلم (Load Region of Déjà Vu)</li>
+                    <li>شتاينز;غيت 0 (تتمة المسلسل الرئيسي) - 23 حلقة</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي شتاينز;غيت</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="رينتارو أوكابي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">رينتارو أوكابي</h3>
+                        <span class="character-role">بطل القصة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> عالِم مجنون</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> عبقرية علمية</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> عبقري، درامي، مخلص</div>
+                            <p>البطل الرئيسي، طالب عبقري يعتبر نفسه "عالِم مجنون". يكتشف طريقة للسفر عبر الزمن ويصبح مسؤولاً عن تصحيح الأخطاء عبر الخطوط الزمنية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="كوريسو ماكينه" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">كوريسو ماكينه</h3>
+                        <span class="character-role">المساعدة الرئيسية</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> كريستينا</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> عبقرة الكمبيوتر</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> ذكية، سريعة الغضب، مخلصة</div>
+                            <p>طالبة معجزة في علوم الكمبيوتر، تساعد أوكابي في تجاربه. علاقتها بأوكابي مليئة بالشجار ولكنها عميقة جدًا.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="مايوري شينا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">مايوري شينا</h3>
+                        <span class="character-role">صديقة الطفولة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> مايوشي</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> الدعم العاطفي</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> لطيفة، متفائلة، مخلصة</div>
+                            <p>صديقة أوكابي منذ الطفولة، تعمل كموظفة في متجر أجهزة. شخصيتها المتفائلة تجعلها مصدر دعم عاطفي للفريق.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="إيتارو هاشيدا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">إيتارو هاشيدا</h3>
+                        <span class="character-role">سوبر هاكر</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> دارو</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> الاختراق</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> خجول، موهوب، مخلص</div>
+                            <p>هاكر موهوب ينضم إلى فريق أوكابي. على الرغم من مظهره الخجول، فهو يتمتع بمهارات تقنية استثنائية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="سوزوها أماني" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">سوزوها أماني</h3>
+                        <span class="character-role">الفتاة الغامضة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> بارتندر</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> القتال</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> غامضة، قوية، جادة</div>
+                            <p>فتاة غامضة تظهر فجأة وتنضم إلى الفريق. تمتلك مهارات قتالية ممتازة ولديها أسرار كثيرة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="روكا أوروشيبارا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">روكا أوروشيبارا</h3>
+                        <span class="character-role">كاهنة المعبد</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> فايريس نيان نيان</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> معرفة تاريخية</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> غامضة، ذكية، أنيقة</div>
+                            <p>كاهنة في معبد محلي وعارضة أزياء على الإنترنت. تمتلك معرفة عميقة بالتاريخ والعلوم الغريبة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الخطوط الزمنية -->
+        <div id="timelines" class="tab-content">
+            <h2>الخطوط الزمنية الرئيسية</h2>
+            <p>الخطوط الزمنية المختلفة التي يزورها أوكابي في الأنمي</p>
+            
+            <div class="timelines-container">
+                <!-- خط زمني 1 -->
+                <div class="timeline-card">
+                    <h3 class="timeline-title"><i class="fas fa-atom"></i> خط ألفا الزمني</h3>
+                    <div class="timeline-desc">الحلقات 1-22</div>
+                    <p>الخط الزمني الرئيسي حيث تتحكم منظمة SERN بالمستقبل وتسيطر على تقنيات السفر عبر الزمن. في هذا الخط الزمني، تواجه مايوري الموت بشكل متكرر.</p>
+                </div>
+                
+                <!-- خط زمني 2 -->
+                <div class="timeline-card">
+                    <h3 class="timeline-title"><i class="fas fa-globe-asia"></i> خط بيتا الزمني</h3>
+                    <div class="timeline-desc">الحلقات 23-24</div>
+                    <p>الخط الزمني البديل حيث تندلع الحرب العالمية الثالثة. في هذا الخط، تموت كوريسو بينما تعيش مايوري.</p>
+                </div>
+                
+                <!-- خط زمني 3 -->
+                <div class="timeline-card">
+                    <h3 class="timeline-title"><i class="fas fa-star"></i> خط شتاينز;غيت الزمني</h3>
+                    <div class="timeline-desc">نهاية المسلسل</div>
+                    <p>الخط الزمني المثالي الذي يحاول أوكابي تحقيقه، حيث يتم إنقاذ كل من كوريسو ومايوري وتجنب كلا السيناريوهين الكارثيين.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم تقنيات السفر عبر الزمن -->
+        <div id="tech" class="tab-content">
+            <h2>تقنيات السفر عبر الزمن</h2>
+            <p>تعرف على تقنيات السفر عبر الزمن في عالم شتاينز;غيت</p>
+            
+            <div class="tech-container">
+                <!-- تقنية 1 -->
+                <div class="tech-card">
+                    <h3 class="tech-title">هاتف الميكروويف (PhoneWave)</h3>
+                    <p>جهاز ابتكره أوكابي من فرن ميكروويف معدل، يستخدم لإرسال الرسائل إلى الماضي. يعمل عن طريق إرسال بيانات الهاتف المحمول عبر ثقب دودي صغير.</p>
+                </div>
+                
+                <!-- تقنية 2 -->
+                <div class="tech-card">
+                    <h3 class="tech-title">D-Mail (رسالة الزمن)</h3>
+                    <p>رسائل نصية يتم إرسالها إلى الماضي باستخدام هاتف الميكروويف. تغيير صغير في الماضي يمكن أن يؤدي إلى تغيرات كبيرة في الحاضر.</p>
+                </div>
+                
+                <!-- تقنية 3 -->
+                <div class="tech-card">
+                    <h3 class="tech-title">آلة الزمن البشرية</h3>
+                    <p>تطوير متقدم لهاتف الميكروويف يمكنه إرسال ذكريات الشخص إلى نسخته في الماضي، مما يخلق تأثير السفر عبر الزمن.</p>
+                </div>
+                
+                <!-- تقنية 4 -->
+                <div class="tech-card">
+                    <h3 class="tech-title">مستشعر الانزياح الزمني</h3>
+                    <p>جهاز يمكنه كشف التغيرات في الخط الزمني. يساعد أوكابي في تتبع التغيرات التي تحدثها رسائل D-Mail.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي شتاينز;غيت على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرسمية لمشاهدة الأنمي بجودة عالية وترجمة احترافية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GRGGPG93R/steinsgate" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=steins+gate+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">Aniwatch</div>
+                        <p>منصة غير رسمية توفر الأنمي بجودة عربية</p>
+                    </div>
+                    <a href="https://aniwatch.to/steinsgate-534?ref=search" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>شتاينز;غيت (المسلسل الرئيسي) - 24 حلقة</li>
+                <li>شتاينز;غيت: أوفا (حلقة 25)</li>
+                <li>شتاينز;غيت: الفيلم (Load Region of Déjà Vu)</li>
+                <li>شتاينز;غيت 0 (التتمة) - 23 حلقة</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">الألعاب المرئية:</h3>
+            <p>بالنسبة للذين يرغبون بتجربة القصة الأصلية، يمكن لعب اللعبة المرئية التي تحتوي على نهايات متعددة وتفاصيل أكثر.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

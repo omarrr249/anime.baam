@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ميراي نيكي | Mirai Nikki</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d81b60;
+            --secondary: #fdd835;
+            --dark: #c2185b;
+            --darker: #880e4f;
+            --light: #f8bbd0;
+            --gray: #f48fb1;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(216, 27, 96, 0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #ad1457;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(216, 27, 96, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم المذكرات */
+        .diaries-container {
+            margin-top: 30px;
+        }
+        
+        .diary-card {
+            background: #ad1457;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .diary-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .diary-owner {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #ad1457;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #ffee58;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(253, 216, 53, 0.3);
+        }
+        
+        /* قسم الآلهة */
+        .gods-container {
+            margin-top: 30px;
+        }
+        
+        .god-card {
+            background: #ad1457;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .god-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #e91e63;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>ميراي نيكي | Mirai Nikki</h1>
+            <p>أنمي ميراي نيكي (Future Diary)، تعرف على القصة، الشخصيات، المذكرات المستقبلية، الحكام وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('diaries')">المذكرات المستقبلية</button>
+            <button class="tab-btn" onclick="openTab('gods')">الحكام</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأنمي ميراي نيكي</h2>
+                <p>تدور أحداث القصة حول يوكيترو أمانو، طالب ثانوي منعزل يحب كتابة مذكراته على هاتفه المحمول. تتحول حياته رأسًا على عقب عندما يكتشف أن مذكرته تحولت إلى "مذكرة مستقبلية" يمكنها توقع المستقبل، وأنه أصبح مشاركًا في لعبة قاتلة مع 11 شخصًا آخرين يمتلكون مذكرات مستقبلية ذات قدرات مختلفة.</p>
+                
+                <p>الهدف من اللعبة هو البقاء على قيد الحياة وقتل جميع المشاركين الآخرين، حيث سيكون الفائز الوحيد هو من سيتولى منصب إله العالم الجديد. يصبح يوكي مرتبطًا بيونو غاساي، زميلة دراسته الغامضة والمخلصة له بشكل مرضي، والتي تمتلك مذكرة قاتلة خاصة بها.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل الحب المرضي، الجنون، القدر مقابل حرية الإرادة، والصراع من أجل البقاء. كما يقدم تحليلًا نفسيًا عميقًا للشخصيات وعلاقاتهم المعقدة.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي ميراي نيكي من إنتاج استوديو آس ريد، مقتبس من مانغا تحمل نفس الاسم للكاتب ساكاي إسوكو. عرض الأنمي في 2011-2012 ويتكون من 26 حلقة بالإضافة إلى أوفا. يعتبر من أشهر أنميات الإثارة النفسية وألعاب البقاء.</p>
+                
+                <h3>الأجزاء الرئيسية</h3>
+                <ul>
+                    <li>ميراي نيكي (المسلسل الرئيسي) - 26 حلقة</li>
+                    <li>ميراي نيكي: ريديل (أوفا)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي ميراي نيكي</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="يوكيترو أمانو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">يوكيترو أمانو</h3>
+                        <span class="character-role">بطل القصة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">المذكرة:</span> مذكرة الهاتف</div>
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> رؤية 90 دقيقة للمستقبل</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> خجول، طيب القلب، متطور</div>
+                            <p>البطل الرئيسي، طالب ثانوي خجول يحب كتابة المذكرات. مذكرته تتنبأ بالمستقبل القريب بناءً على أنشطته الحالية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="يونو غاساي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">يونو غاساي</h3>
+                        <span class="character-role">البطلة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">المذكرة:</span> مذكرة اليوريكو</div>
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> تتبع موقع يوكي</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> مخلصة بشكل مرضي، قوية، غير مستقرة</div>
+                            <p>زميلة يوكي في المدرسة التي تعشقه بشكل مرضي. تمتلك قدرات قتالية ممتازة وتحمي يوكي بأي ثمن.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="مينيني أورو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">مينيني أورو</h3>
+                        <span class="character-role">المذكرة التاسعة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">المذكرة:</span> مذكرة الهروب</div>
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> التنبؤ بالهجمات</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> ذكية، غامضة، ناجية</div>
+                            <p>مشاركة في اللعبة تبحث عن مخرج من دوامة العنف. تتمتع بذكاء حاد وقدرة على التخطيط.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="أكيسي أورو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">أكيسي أورو</h3>
+                        <span class="character-role">المذكرة الحادية عشر</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">المذكرة:</span> مذكرة القاضي</div>
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> إنفاذ القانون</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> شرير، قاس، عديم الرحمة</div>
+                            <p>قاتل متسلسل يشارك في اللعبة. يسعى لقتل الجميع بطريقة وحشية ومنظمة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="كورو أمانو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">كورو أمانو</h3>
+                        <span class="character-role">المذكرة الثانية</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">المذكرة:</span> مذكرة القاتل</div>
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> تتبع الضحايا</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> غامض، قوي، مخلص للعائلة</div>
+                            <p>والد يوكي بالتبني الذي يخفي أسرارًا كثيرة. يشارك في اللعبة بهدف حماية عائلته.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="ديوس إكس ماشينا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ديوس إكس ماشينا</h3>
+                        <span class="character-role">حاكم الزمن</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">المذكرة:</span> يتحكم بجميع المذكرات</div>
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> التحكم بالزمن</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> غامض، قوي، غير مبال</div>
+                            <p>الحاكم الذي نظم لعبة المذكرات المستقبلية. يبحث عن خليفة له ليصبح إله العالم الجديد.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المذكرات المستقبلية -->
+        <div id="diaries" class="tab-content">
+            <h2>المذكرات المستقبلية</h2>
+            <p>تعرف على المذكرات المستقبلية المختلفة في الأنمي</p>
+            
+            <div class="diaries-container">
+                <!-- مذكرة 1 -->
+                <div class="diary-card">
+                    <h3 class="diary-title"><i class="fas fa-mobile-alt"></i> مذكرة الهاتف</h3>
+                    <div class="diary-owner">مالكها: يوكيترو أمانو</div>
+                    <p>تتنبأ بالمستقبل بناءً على أنشطة يوكي الحالية. تعرض الأحداث التي ستحدث خلال 90 دقيقة قادمة.</p>
+                </div>
+                
+                <!-- مذكرة 2 -->
+                <div class="diary-card">
+                    <h3 class="diary-title"><i class="fas fa-heart"></i> مذكرة اليوريكو</h3>
+                    <div class="diary-owner">مالكتها: يونو غاساي</div>
+                    <p>تركز على موقع يوكي وأنشطته. تعرض أحداث المستقبل المتعلقة بيوكي فقط.</p>
+                </div>
+                
+                <!-- مذكرة 3 -->
+                <div class="diary-card">
+                    <h3 class="diary-title"><i class="fas fa-running"></i> مذكرة الهروب</h3>
+                    <div class="diary-owner">مالكتها: مينيني أورو</div>
+                    <p>تتنبأ بالهجمات القادمة وتساعد صاحبتها على الهروب من الخطر.</p>
+                </div>
+                
+                <!-- مذكرة 4 -->
+                <div class="diary-card">
+                    <h3 class="diary-title"><i class="fas fa-gavel"></i> مذكرة القاضي</h3>
+                    <div class="diary-owner">مالكها: أكيسي أورو</div>
+                    <p>تساعد في تتبع المجرمين وتوقع تحركاتهم. تستخدم لتنفيذ "عدالة" أكيسي.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الحكام -->
+        <div id="gods" class="tab-content">
+            <h2>الحكام في ميراي نيكي</h2>
+            <p>تعرف على نظام الحكام في عالم ميراي نيكي</p>
+            
+            <div class="gods-container">
+                <!-- إله 1 -->
+                <div class="god-card">
+                    <h3 class="god-title">ديوس إكس ماشينا</h3>
+                    <p>حاكم الزمن الحالي الذي نظم لعبة المذكرات المستقبلية. يبحث عن خليفة له بسبب اقتراب نهايته.</p>
+                </div>
+                
+                <!-- إله 2 -->
+                <div class="god-card">
+                    <h3 class="god-title">حاكم العالم الجديد</h3>
+                    <p>المنصب الذي يتنافس عليه جميع حاملي المذكرات. الفائز في اللعبة سيصبح حاكم الجديد ويمتلك قدرات خارقة.</p>
+                </div>
+                
+                <!-- إله 3 -->
+                <div class="god-card">
+                    <h3 class="god-title">مورامو</h3>
+                    <p>خادم ديوس الذي يشرف على سير اللعبة. يقدم التوجيهات للمشاركين ويضمن اتباع القواعد.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي ميراي نيكي على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرسمية لمشاهدة الأنمي بجودة عالية وترجمة احترافية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GRGGPG93R/mirai-nikki" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=mirai+nikki+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">Aniwatch</div>
+                        <p>منصة غير رسمية توفر الأنمي بجودة عربية</p>
+                    </div>
+                    <a href="https://aniwatch.to/mirai-nikki-534?ref=search" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>ميراي نيكي (المسلسل الرئيسي) - 26 حلقة</li>
+                <li>ميراي نيكي: ريديل (أوفا) - تكملة للنهاية</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">المانجا:</h3>
+            <p>بالنسبة للذين يرغبون بمتابعة القصة بعد الأنمي، يمكن قراءة المانجا التي تحتوي على بعض الاختلافات الطفيفة عن الأنمي.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

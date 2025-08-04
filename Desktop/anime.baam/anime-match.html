@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من شبيهك من الأنمي | BAAM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff4757;
+            --dark: #121212;
+            --darker: #0a0a0a;
+            --light: #e0e0e0;
+            --gray: #a4b0be;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .navbar {
+            background-color: var(--darker);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo img {
+            height: 40px;
+            margin-left: 10px;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            font-family: 'Arial', sans-serif;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        h1 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+        
+        .match-form {
+            background: var(--darker);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        input[type="text"] {
+            width: 80%;
+            padding: 12px 15px;
+            border-radius: 30px;
+            border: none;
+            background: #1e1e1e;
+            color: var(--light);
+            font-size: 1rem;
+            text-align: center;
+        }
+        
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        
+        button:hover {
+            background: #ff6b81;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3);
+        }
+        
+        .result {
+            display: none;
+            background: var(--darker);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .character-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .character-image {
+            width: 200px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .character-name {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-anime {
+            color: var(--gray);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .character-desc {
+            color: var(--light);
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .share-buttons {
+            margin-top: 30px;
+        }
+        
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 20px;
+            margin: 0 10px;
+            border-radius: 30px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .share-btn i {
+            margin-left: 8px;
+        }
+        
+        .twitter {
+            background: #1DA1F2;
+        }
+        
+        .facebook {
+            background: #3b5998;
+        }
+        
+        .whatsapp {
+            background: #25D366;
+        }
+        
+        .share-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            input[type="text"] {
+                width: 90%;
+            }
+            
+            .character-image {
+                width: 150px;
+                height: 225px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+   
+    <!-- محتوى الصفحة -->
+    <div class="container">
+        <h1><i class="fas fa-user-astronaut"></i> من شبيهك من الأنمي</h1>
+        
+        <div class="match-form" id="matchForm">
+            <div class="form-group">
+                <label for="name">أدخل اسمك لمعرفة من يشبهك من شخصيات الأنمي:</label>
+                <input type="text" id="name" placeholder="اكتب اسمك هنا..." required>
+            </div>
+            <button onclick="findMatch()">اكتشف شبيهك</button>
+        </div>
+        
+        <div class="result" id="result">
+            <div class="character-card">
+                <img id="charImage" src="" alt="شخصية الأنمي" class="character-image">
+                <h2 id="charName" class="character-name"></h2>
+                <p id="charAnime" class="character-anime"></p>
+                <p id="charDesc" class="character-desc"></p>
+            </div>
+            
+            
+            
+            <button onclick="resetForm()" style="margin-top: 30px;">جرب اسم آخر</button>
+        </div>
+    </div>
+
+    <script>
+        // قائمة الشخصيات
+        const characters = [
+            {
+                name: "ناروتو أوزوماكي",
+                anime: "ناروتو",
+                image: "naruto-character.jpg",
+                description: "مثابر وطموح، لا يستسلم أبداً ويحارب من أجل أحلامه. لديك نفس روح ناروتو التي لا تقهر وإصراره على تحقيق الأهداف رغم كل الصعوبات."
+            },
+            {
+                name: "ساسكي أوتشيها",
+                anime: "ناروتو",
+                image: "sasuke-character.jpg",
+                description: "هادئ وموهوب، لديك نفس طاقة ساسوكي الغامضة والجادة. أنت شخصية قوية ومستقلة، تركّز على تطوير نفسك وتحقيق أهدافك."
+            },
+            {
+                name: "إيرين ييغر",
+                anime: "هجوم العمالقة",
+                image: "eren-character.jpg",
+                description: "لديك نفس شغف إيرين وإصراره على الحرية. أنت شخصية قوية لا تقبل بالظلم وتكافح من أجل ما تؤمن به."
+            },
+            {
+                name: "ميكاسا أكرمان",
+                anime: "هجوم العمالقة",
+                image: "mikasa-character.jpg",
+                description: "قوية ومخلصة، لديك نفس حماية ميكاسا لأحبائها. أنت شخصية جديرة بالثقة وتمتلك مهارات قتالية رائعة."
+            },
+            {
+                name: "لوفي",
+                anime: "ون بيس",
+                image: "luffy-character.jpg",
+                description: "مغامر ومرح، لديك نفس روح لوفي الحرة. أنت شخصية محبوبة لا تهتم بما يقوله الآخرون وتسعى لتحقيق أحلامك الكبيرة."
+            },
+            {
+                name: "زورو",
+                anime: "ون بيس",
+                image: "zoro-character.jpg",
+                description: "جاد ومنضبط، لديك نفس إرادة زورو القوية. أنت لا تستسلم أبداً وتتحمل المسؤولية بجدية."
+            },
+            {
+                name: "تانجيرو كامادو",
+                anime: "ديمون سلاير",
+                image: "tanjiro-character.jpg",
+                description: "طيب القلب وقوي الإرادة، لديك نفس حنان تانجيرو وشجاعته. أنت تهتم بالآخرين وتكافح من أجل حمايتهم."
+            },
+            {
+                name: "نيزوكو كامادو",
+                anime: "ديمون سلاير",
+                image: "nezuko-character.jpg",
+                description: "هادئة وقوية، لديك نفس طيبة نيزوكو وقوتها الداخلية. أنت شخصية حنونة لكنها قادرة على الدفاع عن نفسها."
+            },
+            {
+                name: "إيزوكو ميدوريا",
+                anime: "ماي هيرو أكاديميا",
+                image: "deku-character.jpg",
+                description: "متحمس وطموح، لديك نفس إصرار إيزوكو على أن تصبح بطلاً. أنت لا تستسلم رغم كل التحديات وتؤمن بقدراتك."
+            },
+            {
+                name: "كاتسوكي باكوجو",
+                anime: "ماي هيرو أكاديميا",
+                image: "bakugo-character.jpg",
+                description: "واثق من نفسك وطموح، لديك نفس روح باكوجو التنافسية. أنت لا تقبل بأن تكون الثاني وتعمل بجد لتصبح الأفضل."
+            }
+        ];
+
+        function findMatch() {
+            const nameInput = document.getElementById('name').value.trim();
+            
+            if (!nameInput) {
+                alert("الرجاء إدخال اسمك أولاً!");
+                return;
+            }
+            
+            // إخفاء النموذج وإظهار النتيجة
+            document.getElementById('matchForm').style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+            
+            // اختيار شخصية عشوائية
+            const randomChar = characters[Math.floor(Math.random() * characters.length)];
+            
+            // تعبئة البيانات
+            document.getElementById('charImage').src = randomChar.image;
+            document.getElementById('charName').textContent = randomChar.name;
+            document.getElementById('charAnime').textContent = `من أنمي: ${randomChar.anime}`;
+            document.getElementById('charDesc').textContent = `مرحباً ${nameInput}! ${randomChar.description}`;
+            
+           
+        }
+        
+        function resetForm() {
+            document.getElementById('name').value = '';
+            document.getElementById('matchForm').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

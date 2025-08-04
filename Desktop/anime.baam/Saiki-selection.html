@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السايكي كوسو نو ساي-نان | The Disastrous Life of Saiki K.</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7b1fa2;
+            --secondary: #e1bee7;
+            --dark: #9c27b0;
+            --darker: #6a1b9a;
+            --light: #f3e5f5;
+            --gray: #ba68c8;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #8e24aa;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(142, 36, 170, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--darker);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم الأجزاء */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #8e24aa;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #8e24aa;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: var(--darker);
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #f3e5f5;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(225, 190, 231, 0.3);
+        }
+        
+        /* قسم القوى */
+        .powers-container {
+            margin-top: 30px;
+        }
+        
+        .power-card {
+            background: #8e24aa;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .power-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .power-description {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #9c27b0;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>السايكي كوسو نو ساي-نان | The Disastrous Life of Saiki K.</h1>
+            <p>أنمي كوميدي عن فتى لديه قدرات خارقة يحاول أن يعيش حياة عادية، تعرف على القصة، الشخصيات، القدرات وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('powers')">القدرات</button>
+            <button class="tab-btn" onclick="openTab('comedy')">الكوميديا</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأنمي السايكي</h2>
+                <p>كوسو سايكي هو طالب في المدرسة الثانوية يمتلك مجموعة متنوعة من القدرات النفسية الخارقة مثل التخاطر، التحريك الذهني، التنقل السريع وغيرها الكثير. المشكلة الوحيدة هي أنه يكره الاهتمام ويتمنى فقط أن يعيش حياة عادية.</p>
+                
+                <p>رغم كل جهوده للبقاء بعيداً عن المشاكل، فإن زملائه الغريبين في المدرسة وأفراد عائلته المزعجين يجعلون مهمته مستحيلة. كل حلقة تقدم مواقف كوميدية جديدة حيث يحاول سايكي التعامل مع قدراته الخارقة والمتاعب التي تسببها.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل الرغبة في الانتماء، صعوبة التواصل مع الآخرين، والرغبة في حياة طبيعية رغم الاختلاف. يعرض هذه المواضيع بطريقة كوميدية خفيفة مع لمسات من الإنسانية.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي The Disastrous Life of Saiki K. من إنتاج استوديو J.C.Staff وEgg Firm، مقتبس من مانغا تحمل نفس الاسم للكاتب شويتشي أسو. بدأ عرض الأنمي في 2016 ويتكون من موسمين رئيسيين مع إعادة إنتاج للحلقات.</p>
+                
+                <h3>الأجزاء الرئيسية</h3>
+                <ul>
+                    <li>الموسم الأول (2016) - 120 حلقة قصيرة</li>
+                    <li>الموسم الثاني (2018) - 24 حلقة</li>
+                    <li>إعادة الإنتاج (2019) - 6 حلقات</li>
+                    <li>المانغا منتهية في 2018</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي السايكي</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="سايكي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">كوسو سايكي</h3>
+                        <span class="character-role">البطل الرئيسي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> السايكي</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> القدرات النفسية</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> هادئ، ساخر، كسول</div>
+                            <p>فتى يمتلك قدرات نفسية خارقة لكنه يكره الاهتمام. يرى نفسه شخصاً عادياً رغم كل قدراته، وكل ما يريده هو الاستمتاع بالقهوة الجيلاتينية وهدوء البال.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="نيندو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ريكو نيندو</h3>
+                        <span class="character-role">أفضل صديق</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> نيندو</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> الصداقة القوية</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> حماسي، غبي، مخلص</div>
+                            <p>يعتبر سايكي أفضل صديق له رغم عدم رغبة سايكي في ذلك. شخصيته الطيبة وحماسته المفرطة تجعله محبوباً رغم غبائه.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="كوبو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">شون كوبو</h3>
+                        <span class="character-role">الفتى الوسيم</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> كوبو</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> جذب الانتباه</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> وسيم، أناني، سطحي</div>
+                            <p>فتى وسيم يعتقد أن الجميع معجبون به. يحاول دائماً لفت الانتباه لكن سايكي يكرهه لأنه يجلب الكثير من الاهتمام غير المرغوب فيه.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="تيروهاشي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">كوكومي تيروهاشي</h3>
+                        <span class="character-role">الفتاة الجميلة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> تيروهاشي</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> الكاريزما</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> جميلة، لطيفة، شعبية</div>
+                            <p>أجمل فتاة في المدرسة، تحاول أن تكون لطيفة مع الجميع. تعجب بسايكي لأنه الشخص الوحيد الذي لا يبدو مهتماً بها.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="كايدو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">شون كايدو</h3>
+                        <span class="character-role">المقاتل السري</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> جت بلاك</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> الخيال الخصب</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> خيالي، حماسي، ساذج</div>
+                            <p>يعتقد أنه محارب سري يحمي العالم، لكنه في الواقع طالب عادي لديه خيال خصب جداً. يظن أن سايكي هو عدوه اللدود.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="آري" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">آري كين</h3>
+                        <span class="character-role">الغني المدلل</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> آري</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> إنفاق المال</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> غني، مدلل، طيب القلب</div>
+                            <p>ابن عائلة ثرية جداً، معتاد على الحصول على كل ما يريد. رغم ثرائه، لديه قلب طيب ويحاول أن يكون صديقاً للجميع.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم القدرات -->
+        <div id="powers" class="tab-content">
+            <h2>قدرات سايكي الخارقة</h2>
+            <p>تعرف على القدرات النفسية التي يمتلكها سايكي</p>
+            
+            <div class="powers-container">
+                <!-- قدرة 1 -->
+                <div class="power-card">
+                    <h3 class="power-title">التخاطر</h3>
+                    <div class="power-description">قراءة الأفكار</div>
+                    <p>يستطيع سايكي قراءة أفكار من حوله، مما يجعله يعرف كل أسرارهم. هذه القدرة مزعجة له لأنه يسمع كل الأفكار السخيفة حوله.</p>
+                </div>
+                
+                <!-- قدرة 2 -->
+                <div class="power-card">
+                    <h3 class="power-title">التحريك الذهني</h3>
+                    <div class="power-description">تحريك الأشياء بقوة العقل</div>
+                    <p>يستطيع تحريك أي شيء بقوة عقله، من الأجسام الصغيرة إلى المباني الكبيرة. يستخدم هذه القدرة غالباً لتناول القهوة الجيلاتينية دون تحريك يديه.</p>
+                </div>
+                
+                <!-- قدرة 3 -->
+                <div class="power-card">
+                    <h3 class="power-title">التنقل السريع</h3>
+                    <div class="power-description">الانتقال من مكان لآخر في لحظة</div>
+                    <p>يستطيع الانتقال لأي مكان في العالم في غمضة عين. يستخدم هذه القدرة للهروب من المواقف المحرجة أو للحصول على طعامه المفضل.</p>
+                </div>
+                
+                <!-- قدرة 4 -->
+                <div class="power-card">
+                    <h3 class="power-title">التخفي</h3>
+                    <div class="power-description">اختفاء</div>
+                    <p>يستطيع أن يجعل نفسه غير مرئي للآخرين. يستخدم هذه القدرة عندما يريد أن يختفي من المواقف الاجتماعية.</p>
+                </div>
+                
+                <!-- قدرة 5 -->
+                <div class="power-card">
+                    <h3 class="power-title">التنبؤ بالمستقبل</h3>
+                    <div class="power-description">رؤية ما سيحدث</div>
+                    <p>يستطيع رؤية أحداث المستقبل القريب. هذه القدرة مفيدة لتجنب الكوارث، لكنها تفسد عليه مفاجآت الحياة.</p>
+                </div>
+                
+                <!-- قدرة 6 -->
+                <div class="power-card">
+                    <h3 class="power-title">التحكم في الذاكرة</h3>
+                    <div class="power-description">تعديل ذكريات الآخرين</div>
+                    <p>يستطيع تغيير أو مسح ذكريات الآخرين. يستخدم هذه القدرة لإخفاء أخطائه أو عندما يكشف أحدهم عن قدراته.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الكوميديا -->
+        <div id="comedy" class="tab-content">
+            <h2>أنماط الكوميديا</h2>
+            <p>تعرف على أنواع الكوميديا المستخدمة في أنمي السايكي</p>
+            
+            <div class="powers-container">
+                <!-- نوع 1 -->
+                <div class="power-card">
+                    <h3 class="power-title">كوميديا المفارقة</h3>
+                    <div class="power-description">التناقض بين الرغبة والواقع</div>
+                    <p>الكوميديا تعتمد على المفارقة بين رغبة سايكي في حياة عادية وبين الواقع الذي تفرضه قدراته الخارقة وشخصيات زملائه الغريبة.</p>
+                </div>
+                
+                <!-- نوع 2 -->
+                <div class="power-card">
+                    <h3 class="power-title">كوميديا التوقيت</h3>
+                    <div class="power-description">التوقيت الكوميدي المثالي</div>
+                    <p>الأنمي يستخدم التوقيت الكوميدي بدقة، خاصة في ردود أفعال سايكي الجافة على الأحداث من حوله.</p>
+                </div>
+                
+                <!-- نوع 3 -->
+                <div class="power-card">
+                    <h3 class="power-title">كوميديا الشخصيات</h3>
+                    <div class="power-description">شخصيات غريبة الأطوار</div>
+                    <p>كل شخصية في الأنمي لها سمات غريبة ومبالغ فيها تخلق مواقف كوميدية عند تفاعلها مع سايكي.</p>
+                </div>
+                
+                <!-- نوع 4 -->
+                <div class="power-card">
+                    <h3 class="power-title">كوميديا التعليق</h3>
+                    <div class="power-description">التعليقات الساخرة</div>
+                    <p>سايكي يقوم بتعليقات داخلية ساخرة على كل ما يحدث حوله، مما يخلق طبقة كوميدية إضافية للمشاهدين.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي السايكي على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=saiki+k+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">نتفليكس</div>
+                        <p>المصدر الرئيسي لمشاهدة الأنمي</p>
+                    </div>
+                    <a href="https://www.netflix.com/title/80187345" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">هيدرا</div>
+                        <p>متوفر بالترجمة العربية</p>
+                    </div>
+                    <a href="https://www.hidraplay.com/search/saiki" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>الموسم الأول (2016) - 120 حلقة قصيرة (5 دقائق لكل حلقة)</li>
+                <li>الموسم الثاني (2018) - 24 حلقة عادية</li>
+                <li>إعادة الإنتاج (2019) - 6 حلقات تلخص الأحداث</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">المانغا:</h3>
+            <p>بالنسبة للذين يرغبون بمتابعة القصة بعد الأنمي، يمكن قراءة المانغا التي تحتوي على مواقف كوميدية إضافية.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

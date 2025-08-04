@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فينلاند ساغا | Vinland Saga</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3e2723;
+            --secondary: #d7ccc8;
+            --dark: #5d4037;
+            --darker: #3e2723;
+            --light: #efebe9;
+            --gray: #bcaaa4;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #4e342e;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(62, 39, 35, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم المواسم */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #4e342e;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #4e342e;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #efdcd5;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(215, 204, 200, 0.3);
+        }
+        
+        /* قسم المفاهيم */
+        .concepts-container {
+            margin-top: 30px;
+        }
+        
+        .concept-card {
+            background: #4e342e;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .concept-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .concept-description {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #6d4c41;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>فينلاند ساغا | Vinland Saga</h1>
+            <p>أنمي فينلاند ساغا، تعرف على القصة، الشخصيات، الأجزاء، المفاهيم التاريخية وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('arcs')">الأجزاء</button>
+            <button class="tab-btn" onclick="openTab('concepts')">المفاهيم</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأنمي فينلاند ساغا</h2>
+                <p>تدور أحداث القصة في العصور الوسطى خلال عصر الفايكنج، وتتبع حياة ثورفين، الفتى الذي يشهد مقتل والده على يد زعيم المرتزقة أسكيلاد. يقسم ثورفين على الانتقام وينضم إلى مجموعة أسكيلاد لتعلم فنون القتال والبقاء على قيد الحياة.</p>
+                
+                <p>تتطور القصة لتصبح أكثر من مجرد قصة انتقام، حيث تبحث في مواضيع الحرب والسلام، معنى القوة الحقيقية، وطبيعة الإنسان. يبدأ ثورفين رحلة للبحث عن "فينلاند"، أرض الأحلام الخالية من الحروب والعنف.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل دوامة العنف والانتقام، البحث عن الذات، معنى أن تكون محارباً حقيقياً، والصراع بين القيم المختلفة في عالم الفايكنج القاسي.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي Vinland Saga من إنتاج استوديو ويت، مقتبس من مانغا تحمل نفس الاسم للكاتب ماكوتو يوكيمورا. بدأ عرض الأنمي في 2019 وحقق نجاحاً كبيراً لنضجه الفكري وجودة رسومه.</p>
+                
+                <h3>الأجزاء الرئيسية</h3>
+                <ul>
+                    <li>الموسم الأول (2019) - 24 حلقة</li>
+                    <li>الموسم الثاني (2023) - 24 حلقة</li>
+                    <li>مانغا مستمرة منذ 2005</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي فينلاند ساغا</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="ثورفين" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ثورفين</h3>
+                        <span class="character-role">البطل الرئيسي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> ثورفين كارلسوني</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> القتال بالسيف</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> عنيد، قوي، صادق</div>
+                            <p>بطل القصة الرئيسي، يبدأ كفتى صغير يسعى للانتقام لموت أبيه، ثم يتطور ليصبح شخصاً يبحث عن معنى أعمق للحياة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="أسكيلاد" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">أسكيلاد</h3>
+                        <span class="character-role">زعيم المرتزقة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> قائد يورمفاند</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> القيادة والحرب</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوي، حكيم، غامض</div>
+                            <p>زعيم مرتزقة قوي ومحارب مخضرم. قتل والد ثورفين وأصبح هدف ثورفين للانتقام، لكنه أيضاً بمثابة معلم له.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="ثورس" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ثورس</h3>
+                        <span class="character-role">والد ثورفين</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> ثورس الكذاب</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> القتال بدون عنف</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> حكيم، مسالم، شجاع</div>
+                            <p>والد ثورفين الذي كان يعرف بأنه أقوى محارب في الفايكنج، لكنه تخلى عن العنف وعاش حياة مسالمة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="كانوت" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">كانوت</h3>
+                        <span class="character-role">أمير الدنمارك</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> كانوت العظيم</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> القيادة السياسية</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> ذكي، طموح، هادئ</div>
+                            <p>أمير شاب يتحول إلى ملك قوي. شخصيته تظهر تطوراً كبيراً خلال القصة من طفل ضعيف إلى حاكم حكيم.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="بيلكي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">بيلكي</h3>
+                        <span class="character-role">المحارب</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> بيلكي القوي</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> القتال بالبلطة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوي، مخلص، بسيط</div>
+                            <p>أحد أقوى محاربي أسكيلاد، يتمتع بقوة بدنية هائلة وولاء كبير لزعيمه.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="أينار" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">أينار</h3>
+                        <span class="character-role">المزارع</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> أينار الضعيف</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> الزراعة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> خائف، طيب القلب، واقعي</div>
+                            <p>مزارع بسيط يصبح صديقاً لثورفين في الموسم الثاني، يمثل الجانب المسالم من المجتمع.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الأجزاء -->
+        <div id="arcs" class="tab-content">
+            <h2>أجزاء الأنمي</h2>
+            <p>المراحل الرئيسية لتطور القصة في أنمي فينلاند ساغا</p>
+            
+            <div class="arcs-container">
+                <!-- جزء 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-swords"></i> قوس الانتقام</h3>
+                    <div class="arc-chapters">الحلقات 1-24 (الموسم الأول)</div>
+                    <p>يركز على ثورفين الشاب الذي ينضم إلى مجموعة أسكيلاد للانتقام لموت أبيه. نرى تطوره كمحارب وتفاعله مع عالم الفايكنج القاسي.</p>
+                </div>
+                
+                <!-- جزء 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-tractor"></i> قوس الزراعة</h3>
+                    <div class="arc-chapters">الحلقات 1-24 (الموسم الثاني)</div>
+                    <p>بعد أحداث الموسم الأول، يصبح ثورفين عبداً في مزرعة دنماركية. هنا يبدأ رحلة جديدة للبحث عن معنى الحياة بعيداً عن العنف.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المفاهيم -->
+        <div id="concepts" class="tab-content">
+            <h2>المفاهيم التاريخية</h2>
+            <p>تعرف على المفاهيم التاريخية والثقافية في فينلاند ساغا</p>
+            
+            <div class="concepts-container">
+                <!-- مفهوم 1 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">الفايكنج</h3>
+                    <div class="concept-description">المحاربون الاسكندنافيون</div>
+                    <p>مجموعات من المحاربين والتجار الاسكندنافيين الذين قاموا بالغارات والاستكشافات عبر أوروبا بين القرنين 8-11. اشتهروا بمهاراتهم القتالية وبناء السفن.</p>
+                </div>
+                
+                <!-- مفهوم 2 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">فينلاند</h3>
+                    <div class="concept-description">أرض الأحلام</div>
+                    <p>اسم يطلقه ثورفين على أرض خيالية خالية من الحروب والعنف، مستوحاة من المستوطنات الفايكنجية الحقيقية في أمريكا الشمالية.</p>
+                </div>
+                
+                <!-- مفهوم 3 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">العبودية في العصور الوسطى</h3>
+                    <div class="concept-description">نظام الرق</div>
+                    <p>كانت العبودية ممارسة شائعة في عصر الفايكنج، حيث يتم أسر الناس في الحروب وبيعهم كعبيد. يعالج الأنمي هذا الموضوع بشكل عميق.</p>
+                </div>
+                
+                <!-- مفهوم 4 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">حرب الوراثة الدنماركية</h3>
+                    <div class="concept-description">الخلفية التاريخية</div>
+                    <p>جزء من القصة مبني على الصراعات التاريخية على عرش الدنمارك في القرن 11، خاصة حول شخصية كانوت العظيم.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي فينلاند ساغا على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">Netflix</div>
+                        <p>المنصة الرئيسية لمشاهدة الأنمي بجودة عالية</p>
+                    </div>
+                    <a href="https://www.netflix.com/title/81249833" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=vinland+saga+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>متوفر في بعض المناطق</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GRDV0019R/vinland-saga" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>الموسم الأول (2019) - 24 حلقة</li>
+                <li>الموسم الثاني (2023) - 24 حلقة</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">المانغا:</h3>
+            <p>بالنسبة للذين يرغبون بمتابعة القصة بعد الأنمي، يمكن قراءة المانغا التي تحتوي على تفاصيل أكثر وتستمر في القصة بعد أحداث الموسم الثاني.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فول ميتال ألكيميست | Fullmetal Alchemist</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e91e63;
+            --secondary: #607d8b;
+            --dark: #000000;
+            --darker: #880e4f;
+            --light: #f8bbd0;
+            --gray: #e1bee7;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #ad1457;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(233, 30, 99, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم المواسم */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #ad1457;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #ad1457;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #78909c;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(96, 125, 139, 0.3);
+        }
+        
+        /* قسم الخيمياء */
+        .alchemy-container {
+            margin-top: 30px;
+        }
+        
+        .alchemy-card {
+            background: #ad1457;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .alchemy-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .alchemy-users {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #e91e63;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>فول ميتال ألكيميست | Fullmetal Alchemist</h1>
+            <p>أنمي فول ميتال ألكيميست، تعرف على القصة، الشخصيات، الأجزاء، قوانين الخيمياء وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('arcs')">الأجزاء</button>
+            <button class="tab-btn" onclick="openTab('alchemy')">الخيمياء</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأنمي فول ميتال ألكيميست</h2>
+                <p>تدور أحداث القصة حول الأخوين إدوارد وألفونس إلريك اللذين يحاولان استخدام الخيمياء (علم يحول المواد) لإحياء والدتهما المتوفاة، مما يؤدي إلى فقدان إدوارد ساقه وألفونس جسده بالكامل. يربط إدوارد روح أخيه بدرع ويصبح "الألكيميست الفولاذي".</p>
+                
+                <p>ينطلق الأخوان في رحلة للعثور على حجر الفيلسوف الذي قد يساعدهما في استعادة أجسادهما، ويكتشفان مؤامرة كبيرة تهدد الدولة بأكملها.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل الثمن الذي يجب دفعه مقابل الأخطاء، أهمية العائلة، الصراع بين الأخلاق والسلطة، ومعنى التكافؤ في الكون.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي Fullmetal Alchemist من إنتاج استوديو بونز، مقتبس من مانغا تحمل نفس الاسم للكاتبة هيرومو أراكاوا. هناك نسختان من الأنمي: 2003 (التي اتبعت قصة مختلفة) و Brotherhood (2009) التي تتبع المانغا بدقة.</p>
+                
+                <h3>الأجزاء الرئيسية</h3>
+                <ul>
+                    <li>Fullmetal Alchemist (2003) - 51 حلقة</li>
+                    <li>Fullmetal Alchemist: Brotherhood (2009) - 64 حلقة</li>
+                    <li>أفلام و OVAs متعددة</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي فول ميتال ألكيميست</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="إدوارد إلريك" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">إدوارد إلريك</h3>
+                        <span class="character-role">الألكيميست الفولاذي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">العمر:</span> 15-16 سنة</div>
+                            <div class="detail-row"><span class="detail-label">الرتبة:</span> ألكيميست دولة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> عبقري، عنيد، مخلص</div>
+                            <p>البطل الرئيسي للقصة، أصغر ألكيميست دولة في التاريخ. فقد ساقه في محاولة إحياء والدته واستبدلها بذراع وساق صناعيين.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="ألفونس إلريك" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ألفونس إلريك</h3>
+                        <span class="character-role">الدرع الحي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">العمر:</span> 14-15 سنة</div>
+                            <div class="detail-row"><span class="detail-label">الرتبة:</span> لا يوجد</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> حكيم، لطيف، قوي</div>
+                            <p>الأخ الأصغر لإدوارد، فقد جسده بالكامل في حادثة الخيمياء المحرمة. روحه مرتبطة الآن بدرع ضخم.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="وينري روكبيل" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">وينري روكبيل</h3>
+                        <span class="character-role">الميكانيكية</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">العمر:</span> 15-16 سنة</div>
+                            <div class="detail-row"><span class="detail-label">المهنة:</span> ميكانيكية أطراف</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> ذكية، قوية، حنونة</div>
+                            <p>صديقة الطفولة للإخوة إلريك، متخصصة في صناعة الأطراف الصناعية. تساعد إدوارد في صيانة أطرافه الصناعية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="روي موستانج" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">روي موستانج</h3>
+                        <span class="character-role">ألكيميست اللهب</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">العمر:</span> 29-30 سنة</div>
+                            <div class="detail-row"><span class="detail-label">الرتبة:</span> عقيد</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> ذكي، طموح، قوي</div>
+                            <p>ألكيميست دولة معروف بـ"ألكيميست اللهب". معلم إدوارد وأحد أهم حلفائه في الجيش.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="سكار" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">سكار</h3>
+                        <span class="character-role">الرجل ذو الندبة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">العمر:</span> غير معروف</div>
+                            <div class="detail-row"><span class="detail-label">الانتماء:</span> إيشفالان</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوي، غامض، منتقم</div>
+                            <p>رجل من إيشفال يبحث عن الانتقام من الدولة لقتلها شعبه. يحمل ندبة على جبينه وذراع ألكيميست قوية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="كينغ برادلي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">كينغ برادلي</h3>
+                        <span class="character-role">الرئيس الأعلى</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">العمر:</span> 60 سنة</div>
+                            <div class="detail-row"><span class="detail-label">الرتبة:</span> رئيس الدولة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوي، مخيف، حكيم</div>
+                            <p>الرئيس الأعلى لأمهستريس، معروف بمهاراته القتالية الخارقة. يخفي سراً كبيراً عن هويته الحقيقية.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الأجزاء -->
+        <div id="arcs" class="tab-content">
+            <h2>أجزاء الأنمي</h2>
+            <p>المراحل الرئيسية لتطور القصة في أنمي فول ميتال ألكيميست</p>
+            
+            <div class="arcs-container">
+                <!-- جزء 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-atom"></i> بداية الرحلة</h3>
+                    <div class="arc-chapters">الحلقات 1-13 (Brotherhood)</div>
+                    <p>بداية القصة حيث نتعرف على الإخوة إلريك ورحلتهما للعثور على حجر الفيلسوف. مقدمة لقوانين الخيمياء والشخصيات الرئيسية.</p>
+                </div>
+                
+                <!-- جزء 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-fist-raised"></i> قصة إيشفال</h3>
+                    <div class="arc-chapters">الحلقات 14-26 (Brotherhood)</div>
+                    <p>يكتشف الإخوة المأساة التي حدثت في إيشفال ويتعرفان على سكار. تبدأ المؤامرة الكبرى بالظهور.</p>
+                </div>
+                
+                <!-- جزء 3 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-ring"></i> البحث عن الحجر</h3>
+                    <div class="arc-chapters">الحلقات 27-38 (Brotherhood)</div>
+                    <p>يستمر البحث عن حجر الفيلسوف مع كشف المزيد من أسرار الدولة والأعداء الخفيين.</p>
+                </div>
+                
+                <!-- جزء 4 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-crown"></i> النهاية الكبرى</h3>
+                    <div class="arc-chapters">الحلقات 39-64 (Brotherhood)</div>
+                    <p>المواجهة النهائية مع الأعداء الحقيقيين للدولة، حيث يتم الكشف عن جميع الأسرار والمؤامرات.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الخيمياء -->
+        <div id="alchemy" class="tab-content">
+            <h2>قوانين الخيمياء</h2>
+            <p>تعرف على نظام الخيمياء في عالم فول ميتال ألكيميست</p>
+            
+            <div class="alchemy-container">
+                <!-- قانون 1 -->
+                <div class="alchemy-card">
+                    <h3 class="alchemy-title">قانون التكافؤ</h3>
+                    <div class="alchemy-users">المبدأ الأساسي</div>
+                    <p>"لا يمكن الحصول على شيء دون التخلي عن شيء ذي قيمة مماثلة". هذا هو القانون الأساسي للخيمياء الذي ينص على ضرورة وجود مادة مكافئة للتحويل.</p>
+                </div>
+                
+                <!-- قانون 2 -->
+                <div class="alchemy-card">
+                    <h3 class="alchemy-title">الخيمياء البشرية</h3>
+                    <div class="alchemy-users">المحرمة</div>
+                    <p>محاولة إحياء البشر هي الخطيئة الكبرى في الخيمياء. أي محاولة لخرق هذا القانون تؤدي إلى عواقب وخيمة.</p>
+                </div>
+                
+                <!-- قانون 3 -->
+                <div class="alchemy-card">
+                    <h3 class="alchemy-title">دائرة التحويل</h3>
+                    <div class="alchemy-users">الأساس التقني</div>
+                    <p>الدوائر المرسومة أو المنقوشة ضرورية لأي عملية خيمياء. بدونها لا يمكن تنفيذ أي تحويل.</p>
+                </div>
+                
+                <!-- قانون 4 -->
+                <div class="alchemy-card">
+                    <h3 class="alchemy-title">حجر الفيلسوف</h3>
+                    <div class="alchemy-users">الاستثناء</div>
+                    <p>يسمح حجر الفيلسوف بتجاوز قانون التكافؤ، حيث يوفر طاقة هائلة تمكن من تنفيذ تحويلات دون مادة مكافئة.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي فول ميتال ألكيميست على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرسمية لمشاهدة الأنمي بجودة عالية وترجمة احترافية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GYQ4MW246/fullmetal-alchemist-brotherhood" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=fullmetal+alchemist+brotherhood" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">Netflix</div>
+                        <p>متوفر بعض أجزاء الأنمي على نتفليكس</p>
+                    </div>
+                    <a href="https://www.netflix.com/search?q=fullmetal%20alchemist" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>Fullmetal Alchemist: Brotherhood (2009) - النسخة الأكثر اتباعاً للمانغا</li>
+                <li>Fullmetal Alchemist (2003) - النسخة البديلة</li>
+                <li>أفلام Conqueror of Shamballa و Sacred Star of Milos</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">المانغا:</h3>
+            <p>بالنسبة للذين يرغبون بمتابعة القصة الأصلية، يمكن قراءة المانغا الكاملة التي تعد المصدر الأساسي للقصة.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

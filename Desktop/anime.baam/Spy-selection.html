@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سباي إكس فاميلي | Spy x Family</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d32f2f;
+            --secondary: #ffcdd2;
+            --dark: #f44336;
+            --darker: #d32f2f;
+            --light: #ffebee;
+            --gray: #e57373;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #e53935;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(211, 47, 47, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم المواسم */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #e53935;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #e53935;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #ffebee;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 205, 210, 0.3);
+        }
+        
+        /* قسم المفاهيم */
+        .concepts-container {
+            margin-top: 30px;
+        }
+        
+        .concept-card {
+            background: #e53935;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .concept-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .concept-description {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #ef5350;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>سباي إكس فاميلي | Spy x Family</h1>
+            <p>أنمي سباي إكس فاميلي، تعرف على القصة، الشخصيات، الأجزاء، المفاهيم وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('arcs')">الأجزاء</button>
+            <button class="tab-btn" onclick="openTab('concepts')">المفاهيم</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأنمي سباي إكس فاميلي</h2>
+                <p>تدور أحداث القصة في عالم حيث توترت العلاقات بين دولتين، ويتم إرسال الجاسوس "توايلايت" في مهمة سرية للحفاظ على السلام. لتنفيذ مهمته، عليه أن يشكل عائلة مزيفة - بدون أن يعلم أن زوجته المزيفة قاتلة محترفة وابنته المتبناة تمتلك قدرات قراءة الأفكار!</p>
+                
+                <p>الأنمي يجمع بين عناصر الكوميديا، الحركة، والعائلة بطريقة فريدة، حيث يحاول كل فرد إخفاء هويته الحقيقية عن الآخرين مع الحفاظ على مظهر العائلة الطبيعية.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل العائلة، الهوية، الثقة، والسلام. كما يقدم نقداً لاذعاً للحروب والصراعات السياسية من خلال منظور فكاهي.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي Spy x Family من إنتاج استوديو WIT Studio وCloverWorks، مقتبس من مانغا تحمل نفس الاسم للكاتب تاتسويا إيندو. بدأ عرض الأنمي في 2022 وحقق نجاحاً ساحقاً لجرأته الفريدة بين الأنميات.</p>
+                
+                <h3>الأجزاء الرئيسية</h3>
+                <ul>
+                    <li>الموسم الأول (2022) - 25 حلقة</li>
+                    <li>الموسم الثاني (2023) - 12 حلقة</li>
+                    <li>فيلم Spy x Family Code: White (2023)</li>
+                    <li>المانغا لا تزال مستمرة</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي سباي إكس فاميلي</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="توايلايت" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">توايلايت (لوييد فورجر)</h3>
+                        <span class="character-role">الجاسوس</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">الاسم الحقيقي:</span> غير معروف</div>
+                            <div class="detail-row"><span class="detail-label">المهنة:</span> جاسوس من الدرجة الأولى</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> ذكي، ماهر، متحفظ</div>
+                            <p>أفضل جاسوس في منظمة WISE، يتخذ هوية لوييد فورجر كزوج وأب لتنفيذ مهمته المسماة "عملية سترايكس".</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="يور" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">يور فورجر (ثورن برينس)</h3>
+                        <span class="character-role">القاتلة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">الاسم الحقيقي:</span> يور برينس</div>
+                            <div class="detail-row"><span class="detail-label">المهنة:</span> قاتلة محترفة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوية، عاطفية، حماسية</div>
+                            <p>قاتلة معروفة باسم "ثورن برينس"، تزوجت لوييد للحفاظ على مظهرها الطبيعي لكنها لا تعرف أنه جاسوس.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="أنيا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">أنيا فورجر</h3>
+                        <span class="character-role">الطفلة القارئة للأفكار</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">العمر:</span> 4-5 سنوات</div>
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> قراءة الأفكار</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> لطيفة، فضولية، ذكية</div>
+                            <p>طفلة تم تبنيها من قبل لوييد، تمتلك قدرة خارقة على قراءة الأفكار وتعرف أسرار والديها لكنها تحافظ على السر.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="بوند" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">بوند</h3>
+                        <span class="character-role">الكلب النباح</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">النوع:</span> كلب</div>
+                            <div class="detail-row"><span class="detail-label">القدرة:</span> رؤية المستقبل</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> مخلص، شجاع، ذكي</div>
+                            <p>كلب العائلة الذي تم إنقاذه من مختبر سري، يمتلك قدرة على رؤية المستقبل ويصبح صديقاً مقرباً لأنيا.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="داميان" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">داميان ديزموند</h3>
+                        <span class="character-role">ابن السياسي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">العمر:</span> 6 سنوات</div>
+                            <div class="detail-row"><span class="detail-label">العلاقة:</span> زميل أنيا</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> مغرور، حساس، طموح</div>
+                            <p>ابن دونوفان ديزموند السياسي المهم الذي يحتاج لوييد للتقرب منه، يصبح زميلاً لأنيا في المدرسة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="فيونا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">فيونا فروست</h3>
+                        <span class="character-role">الجاسوسة المنافسة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">الاسم الرمزي:</span> نايتنجيل</div>
+                            <div class="detail-row"><span class="detail-label">المهنة:</span> جاسوسة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> ذكية، باردة، منافسة</div>
+                            <p>جاسوسة من منظمة WISE، منافسة لتوايلايت وتشعر بمشاعر تجاهه، لا تعرف عن عائلته المزيفة.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الأجزاء -->
+        <div id="arcs" class="tab-content">
+            <h2>أجزاء الأنمي</h2>
+            <p>المراحل الرئيسية لتطور القصة في أنمي سباي إكس فاميلي</p>
+            
+            <div class="arcs-container">
+                <!-- جزء 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-ring"></i> قوس تشكيل العائلة</h3>
+                    <div class="arc-chapters">الحلقات 1-5</div>
+                    <p>بداية القصة حيث يجند لوييد أنيا ثم يور لتشكيل عائلته المزيفة، مع التحديات الأولى في الحفاظ على الأكاذيب.</p>
+                </div>
+                
+                <!-- جزء 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-school"></i> قوس أكاديمية إيدن</h3>
+                    <div class="arc-chapters">الحلقات 6-12</div>
+                    <p>أنيا تبدأ دراستها في أكاديمية إيدن المرموقة حيث يجب أن تصادق داميان ديزموند لمساعدة مهمة لوييد.</p>
+                </div>
+                
+                <!-- جزء 3 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-bomb"></i> قوس العملية الكبرى</h3>
+                    <div class="arc-chapters">الحلقات 13-17</div>
+                    <p>لوييد ويور يتعاونان دون علمهما لمنع هجوم إرهابي، مما يظهر كيمياء رائعة بينهما رغم جهلهما بحقيقة بعضهما.</p>
+                </div>
+                
+                <!-- جزء 4 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-dog"></i> قوس إنقاذ بوند</h3>
+                    <div class="arc-chapters">الحلقات 18-21</div>
+                    <p>العائلة تنقذ بوند الكلب من مختبر سري، ويكتشفون قدراته الخارقة بينما يصبح عضوًا في العائلة.</p>
+                </div>
+                
+                <!-- جزء 5 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-tennis-ball"></i> قوس بطولة التنس</h3>
+                    <div class="arc-chapters">الحلقات 22-25</div>
+                    <p>يور تشارك في بطولة تنس مهمة لاستعادة سمعتها كزوجة مثالية، مع تدخلات غير متوقعة من لوييد وأنيا.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المفاهيم -->
+        <div id="concepts" class="tab-content">
+            <h2>المفاهيم الأساسية</h2>
+            <p>تعرف على المفاهيم الأساسية في عالم سباي إكس فاميلي</p>
+            
+            <div class="concepts-container">
+                <!-- مفهوم 1 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">عملية سترايكس</h3>
+                    <div class="concept-description">المهمة الرئيسية</div>
+                    <p>مهمة لوييد السرية للتقرب من دونوفان ديزموند السياسي المؤثر لمنع حرب محتملة بين الدولتين.</p>
+                </div>
+                
+                <!-- مفهوم 2 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">أكاديمية إيدن</h3>
+                    <div class="concept-description">المدرسة النخبوية</div>
+                    <p>مدرسة النخبة حيث يجب أن تدرس أنيا وتكسب صداقة داميان ديزموند، تتميز بنظام النجوم الصارم.</p>
+                </div>
+                
+                <!-- مفهوم 3 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">منظمة WISE</h3>
+                    <div class="concept-description">جهاز الاستخبارات</div>
+                    <p>منظمة الجاسوسية التي يعمل لوييد لصالحها، مهمتها الحفاظ على السلام بين الدولتين المتنافستين.</p>
+                </div>
+                
+                <!-- مفهوم 4 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">مختبرات بيرسيليا</h3>
+                    <div class="concept-description">التجارب السرية</div>
+                    <p>مختبرات سرية تجري تجارب على الأطفال والحيوانات لتحسين القدرات العقلية، أنيا وبوند من ناجين من هذه التجارب.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي سباي إكس فاميلي على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-crunchyroll"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرئيسية لمشاهدة الأنمي بجودة عالية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/G4PH0WXVJ/spy-x-family" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=spy+x+family+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">هيديف</div>
+                        <p>متوفر في بعض المناطق</p>
+                    </div>
+                    <a href="https://www.hidive.com/" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>الموسم الأول (2022) - 25 حلقة</li>
+                <li>فيلم Spy x Family Code: White (2023)</li>
+                <li>الموسم الثاني (2023) - 12 حلقة</li>
+                <li>المانغا (للمتابعة بعد الأنمي)</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">المانغا:</h3>
+            <p>بالنسبة للذين يرغبون بمتابعة القصة بعد الأنمي، يمكن قراءة المانغا التي تحتوي على تفاصيل أكثر وتستمر في القصة بعد أحداث الموسم الثاني.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

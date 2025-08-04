@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كايجي: الناجي الأكبر | Kaiji: Ultimate Survivor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #004d40;
+            --secondary: #b2dfdb;
+            --dark: #00796b;
+            --darker: #00251a;
+            --light: #e0f2f1;
+            --gray: #80cbc4;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #00695c;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 105, 92, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--darker);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم الأحداث */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #00695c;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #00695c;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: var(--darker);
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #e0f2f1;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(178, 223, 219, 0.3);
+        }
+        
+        /* قسم المفاهيم */
+        .concepts-container {
+            margin-top: 30px;
+        }
+        
+        .concept-card {
+            background: #00695c;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .concept-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .concept-description {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #00897b;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>كايجي: الناجي الأكبر | Kaiji: Ultimate Survivor</h1>
+            <p>أنمي الإثارة النفسية عن المقامرة والبقاء، تعرف على القصة، الشخصيات، الألعاب المميتة وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('games')">الألعاب</button>
+            <button class="tab-btn" onclick="openTab('psychology')">علم النفس</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأنمي Kaiji</h2>
+                <p>كايجي إيتو، شاب عاطل عن العمل يعيش حياة بائسة. بعد أن يوقع كفيلاً على دين لصديقه، يجد نفسه مديناً بمبلغ ضخم لتنظيم إجرامي. كخيار أخير، يتم إعطاؤه فرصة للقضاء على ديونه بالمشاركة في سفينة مقامرة سرية.</p>
+                
+                <p>على متن السفينة "إسبيرانزا"، يجد كايجي نفسه محاصراً في سلسلة من الألعاب النفسية المميتة حيث الرهانات هي الحياة نفسها. باستخدام ذكائه البديهي وقدرته على قراءة الناس، يجب عليه أن يتفوق على خصومه لينجو من مصير أسوأ من الموت.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل الجشع البشري، الصراع من أجل البقاء، نفسية المقامر، والتفاوت الطبقي في المجتمع الياباني. يعرض هذه المواضيع بطريقة مكثفة ومليئة بالإثارة النفسية.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي Kaiji: Ultimate Survivor من إنتاج استوديو Madhouse، مقتبس من مانغا تحمل نفس الاسم للكاتب نوبويوكي فوكوموتو. عرض الأنمي في 2007 ويتكون من موسمين (52 حلقة). يتميز الأنمي بأسلوب رسم فريد وحبكة مشوقة.</p>
+                
+                <h3>الأجزاء الرئيسية</h3>
+                <ul>
+                    <li>الموسم الأول: سفينة المقامرة (2007) - 26 حلقة</li>
+                    <li>الموسم الثاني: كابوس واقي الشرفة (2011) - 26 حلقة</li>
+                    <li>أفلام حية مقتبسة</li>
+                    <li>مانغا مستمرة</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي Kaiji: Ultimate Survivor</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="كايجي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">كايجي إيتو</h3>
+                        <span class="character-role">البطل الرئيسي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> الناجي الأكبر</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> التحليل النفسي</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> بديهي، عاطفي، عنيد</div>
+                            <p>شاب عاطل عن العمل يجد نفسه في دوامة من الديون والمقامرات الخطيرة. رغم ضعفه الظاهري، يمتلك ذكاءً حاداً وقدرة على قراءة نوايا الآخرين.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="إندو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">يوكيو تيتسويا (إندو)</h3>
+                        <span class="character-role">الخصم الرئيسي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> إندو</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> التلاعب النفسي</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قاسي، متلاعب، لا يرحم</div>
+                            <p>رجل أعمال ثري وعدو كايجي اللدود. يستميت بإذلال الفقراء ويستمتع برؤيتهم يعانون في ألعابه النفسية القاسية.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="فوروهاتا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ماساتو فوروهاتا</h3>
+                        <span class="character-role">صديق كايجي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> فوروهاتا</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> البقاء</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> خائف، ضعيف، مخلص</div>
+                            <p>صديق كايجي الذي يشاركه في بعض مغامراته. رغم جبنه، يظهر شجاعة في اللحظات الحاسمة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="إيشيكاوا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">مامورو إيشيكاوا</h3>
+                        <span class="character-role">المجند</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> إيشيكاوا</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> الإقناع</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> مخادع، متحفظ، عملي</div>
+                            <p>موظف في شركة التمويل التي تدير ألعاب المقامرة. يقوم بتجنيد المدينين وإجبارهم على المشاركة في الألعاب الخطيرة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="مياموتو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">تارو مياموتو</h3>
+                        <span class="character-role">الخصم</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> مياموتو</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> الخداع</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> مخادع، أناني، عديم الرحمة</div>
+                            <p>مقامر محترف يصبح خصماً لكايجي في إحدى الألعاب. يستخدم أساليب قذرة لتحقيق النصر.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="تشانغ" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">تشانغ هونغ</h3>
+                        <span class="character-role">الحليف</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> تشانغ</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> القوة البدنية</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوي، صادق، مباشر</div>
+                            <p>مقامر صيني يصبح حليفاً لكايجي. يتمتع بقوة بدنية هائلة وشرف شخصي.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الألعاب -->
+        <div id="games" class="tab-content">
+            <h2>ألعاب المقامرة</h2>
+            <p>الألعاب النفسية المميتة في أنمي Kaiji</p>
+            
+            <div class="arcs-container">
+                <!-- لعبة 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-dice"></i> لعبة الورق المعدني</h3>
+                    <div class="arc-chapters">الحلقات 1-8</div>
+                    <p>لعبة نفسية حيث يتنافس المشاركون باستخدام بطاقات معدنية خاصة. يجب على اللاعبين تخمين عدد البطاقات التي سيضعها خصومهم، مع خيار "الهروب" الذي يحمل مخاطرة كبيرة.</p>
+                </div>
+                
+                <!-- لعبة 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-bridge"></i> جسر الإيمان</h3>
+                    <div class="arc-chapters">الحلقات 9-17</div>
+                    <p>لعبة قاسية يتم فيها عبور جسر معدني خطير في الظلام. يجب على المشاركين اختيار المسار الصحيح عبر الجسر مع معرفة أن بعض الألواح مزيفة وستنكسر تحت أقدامهم.</p>
+                </div>
+                
+                <!-- لعبة 3 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-chess"></i> إيشينومي</h3>
+                    <div class="arc-chapters">الحلقات 18-26</div>
+                    <p>لعبة استراتيجية معقدة تشبه الشطرنج ولكن باستخدام قطع حجرية. تتطلب التفكير الاستراتيجي العميق والقدرة على قراءة نوايا الخصم.</p>
+                </div>
+                
+                <!-- لعبة 4 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-poker-chip"></i> لعبة البوكر</h3>
+                    <div class="arc-chapters">الموسم الثاني</div>
+                    <p>نسخة مشوهة من البوكر حيث يتم خداع المشاركين للاعتقاد بأنهم يلعبون لعبة عادلة، بينما في الواقع يتم التلاعب بهم بشكل منهجي.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم علم النفس -->
+        <div id="psychology" class="tab-content">
+            <h2>التحليل النفسي</h2>
+            <p>الجوانب النفسية في أنمي Kaiji</p>
+            
+            <div class="concepts-container">
+                <!-- مفهوم 1 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">نظرية الاحتمالات</h3>
+                    <div class="concept-description">علم القمار</div>
+                    <p>يستكشف الأنمي كيفية تقييم البشر للخطر والمكافأة، وكيف يمكن للتلاعب النفسي أن يشوه هذا التقييم لصالح المنظمين.</p>
+                </div>
+                
+                <!-- مفهوم 2 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">التأثير الجماعي</h3>
+                    <div class="concept-description">عقلية القطيع</div>
+                    <p>يظهر كيف يمكن للضغط الجماعي أن يجعل الأفراد يتخذون قرارات غير عقلانية، خاصة في المواقف عالية المخاطر.</p>
+                </div>
+                
+                <!-- مفهوم 3 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">المقامرة المرضية</h3>
+                    <div class="concept-description">إدمان المخاطرة</div>
+                    <p>يصور الأنمي كيف يمكن للجشع والأمل في الثراء السريع أن يقودا الأفراد إلى دوامة من الخسائر المتتالية.</p>
+                </div>
+                
+                <!-- مفهوم 4 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">البقاء على قيد الحياة</h3>
+                    <div class="concept-description">غريزة البقاء</div>
+                    <p>يستكشف كيف يمكن للبشر أن يتحولوا عندما تكون حياتهم على المحك، وكيف تظهر أسوأ وأفضل الصفات في هذه المواقف.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي Kaiji: Ultimate Survivor على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=kaiji+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المصدر الرئيسي لمشاهدة الأنمي</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GY5P48XEY/great-teacher-onizuka" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">هيدرا</div>
+                        <p>متوفر بالترجمة العربية</p>
+                    </div>
+                    <a href="https://www.hidraplay.com/search/kaiji" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>الموسم الأول: سفينة المقامرة (2007) - 26 حلقة</li>
+                <li>الموسم الثاني: كابوس واقي الشرفة (2011) - 26 حلقة</li>
+                <li>الأفلام الحية (اختياري)</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">المانغا:</h3>
+            <p>بالنسبة للذين يرغبون بمتابعة القصة بعد الأنمي، يمكن قراءة المانغا التي تحتوي على أحداث إضافية وتستمر في القصة بعد أحداث الموسم الثاني.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

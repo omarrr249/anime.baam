@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جينتاما | Gintama</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #c5cae9;
+            --dark: #303f9f;
+            --darker: #1a237e;
+            --light: #e8eaf6;
+            --gray: #9fa8da;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #283593;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(26, 35, 126, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم المواسم */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #283593;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #283593;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #d5d8f0;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(197, 202, 233, 0.3);
+        }
+        
+        /* قسم المفاهيم */
+        .concepts-container {
+            margin-top: 30px;
+        }
+        
+        .concept-card {
+            background: #283593;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .concept-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .concept-description {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #3949ab;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>جينتاما | Gintama</h1>
+            <p>أنمي جينتاما، تعرف على القصة، الشخصيات، الأجزاء، المفاهيم التاريخية وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('arcs')">الأجزاء</button>
+            <button class="tab-btn" onclick="openTab('concepts')">المفاهيم</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأنمي جينتاما</h2>
+                <p>تدور أحداث القصة في اليابان في فترة إيدو البديلة حيث غزت الكائنات الفضائية الأرض وأسقطت حكومة الشوغون. تتبع القصة مغامرات ساكاتا غينتوكي ورفاقه في وكالة يوروزويا التي تقوم بأي عمل مقابل المال.</p>
+                
+                <p>جينتاما هو مزيج فريد من الكوميديا الساخرة، الحركة، والمشاعر العميقة. الأنمي يقدم نقداً اجتماعياً وسياسياً حاداً تحت غطاء من الفكاهة العبثية.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل الصداقة، الولاء، التمسك بالمبادئ، والنضال من أجل الحرية. كما يقدم نقداً لاذعاً للسياسة والمجتمع الياباني المعاصر.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي Gintama من إنتاج استوديو سنرايز، مقتبس من مانغا تحمل نفس الاسم للكاتب هيدياكي سوراتشي. بدأ عرض الأنمي في 2006 واستمر لعدة مواسم حتى 2018.</p>
+                
+                <h3>الأجزاء الرئيسية</h3>
+                <ul>
+                    <li>الموسم الأول (2006-2010) - 201 حلقة</li>
+                    <li>الموسم الثاني (2011-2013) - 64 حلقة</li>
+                    <li>الموسم الثالث (2015-2016) - 51 حلقة</li>
+                    <li>الموسم الرابع (2017-2018) - 26 حلقة</li>
+                    <li>عدة أفلام وOAVs</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي جينتاما</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="غينتوكي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ساكاتا غينتوكي</h3>
+                        <span class="character-role">البطل الرئيسي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> غين-سان</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> القتال بالسيف</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> كسول، مرح، قوي</div>
+                            <p>بطل القصة الرئيسي، محارب سابق في حرب التحرير، يعيش الآن حياة متسكع لكنه يحتفظ بمبادره القوية عندما يتعلق الأمر بحماية أصدقائه.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="شينباي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">شيمورا شينباي</h3>
+                        <span class="character-role">المبارز</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> شين-تشان</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> المبارزة بالساموراي</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> جاد، قوي، مخلص</div>
+                            <p>ساموراي شاب جاد يحترم غينتوكي كثيراً على الرغم من سلوكه الكسول. يعمل في دوجو عائلته لتعليم فنون السيف.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="كاغورا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">كاغورا</h3>
+                        <span class="character-role">فتاة من يوتو</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> أميرة يوتو</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> القوة الخارقة</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوية، شقية، محبة للطعام</div>
+                            <p>فتاة من عرق يوتو تتمتع بقوة خارقة، تعيش مع غينتوكي وشينباي وتعمل في وكالة يوروزويا.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="هيجيكاتا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">هيجيكاتا توشيرو</h3>
+                        <span class="character-role">نائب رئيس الشرطة</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> ديفل نائب الرئيس</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> القتال بالسيف</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> جاد، مدخن، عاشق للمايونيز</div>
+                            <p>نائب رئيس شرطة الشينسنغومي، شخصية جادة لكنه غالباً ما يكون ضحية للنكات في الأنمي.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="أوكيتا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">أوكيتا سوجو</h3>
+                        <span class="character-role">قائد الفرقة الأولى</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> سادست</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> المبارزة بالساموراي</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> سادي، ساخر، موهوب</div>
+                            <p>قائد الفرقة الأولى في الشينسنغومي، معروف بساديته وحبه لإزعاج هيجيكاتا، لكنه أيضاً من أقوى المبارزين.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="تاكاسوغي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">تاكاسوغي شينسوكي</h3>
+                        <span class="character-role">الإرهابي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">اللقب:</span> العين الواحدة</div>
+                            <div class="detail-row"><span class="detail-label">المهارة:</span> القيادة والقتال</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوي، غامض، خطير</div>
+                            <p>زعيم منظمة جوي الثورية التي تهدف لإسقاط حكومة باكوفو، له ماضٍ مشترك مع غينتوكي.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الأجزاء -->
+        <div id="arcs" class="tab-content">
+            <h2>أجزاء الأنمي</h2>
+            <p>المراحل الرئيسية لتطور القصة في أنمي جينتاما</p>
+            
+            <div class="arcs-container">
+                <!-- جزء 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-laugh-squint"></i> القوس الكوميدي</h3>
+                    <div class="arc-chapters">معظم حلقات الأنمي</div>
+                    <p>يتميز جينتاما بالعديد من الحلقات الكوميديا المستقلة التي تسخر من الثقافة اليابانية والأنمي بشكل عام، مع الكثير من النكات المرجعية.</p>
+                </div>
+                
+                <!-- جزء 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-swords"></i> قوس بينزاكو</h3>
+                    <div class="arc-chapters">الحلقات 58-61</div>
+                    <p>أول قوس جاد في الأنمي، حيث يتم اختطاف كاغورا من قبل منظمة إجرامية ويضطر غينتوكي وشينباي لإنقاذها.</p>
+                </div>
+                
+                <!-- جزء 3 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-user-ninja"></i> قوس يوشيوارا</h3>
+                    <div class="arc-chapters">الحلقات 139-146</div>
+                    <p>قوس مهم يتعمق في ماضي كاغورا وأخيها كاموي، مع معارك ضارية في منطقة يوشيوارا.</p>
+                </div>
+                
+                <!-- جزء 4 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-robot"></i> قوس الرجل الآلي</h3>
+                    <div class="arc-chapters">الحلقات 98-99</div>
+                    <p>قصة مؤثرة عن صديق غينتوكي القديم الذي أصبح رجلاً آلياً، يظهر الجانب العاطفي العميق للأنمي.</p>
+                </div>
+                
+                <!-- جزء 5 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-fist-raised"></i> قوس حرب التحرير</h3>
+                    <div class="arc-chapters">الحلقات 257-261</div>
+                    <p>يكشف عن ماضي غينتوكي كـ "ساموراي الشيطان الأبيض" خلال حرب التحرير ضد الأميبا.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المفاهيم -->
+        <div id="concepts" class="tab-content">
+            <h2>المفاهيم الأساسية</h2>
+            <p>تعرف على المفاهيم الأساسية في عالم جينتاما</p>
+            
+            <div class="concepts-container">
+                <!-- مفهوم 1 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">الأميبا</h3>
+                    <div class="concept-description">الكائنات الفضائية</div>
+                    <p>الغزاة الفضائيون الذين احتلوا اليابان وأسقطوا حكومة الشوغون. يتمتعون بتقنية متقدمة لكنهم يسمحون للبشر بالحفاظ على بعض تقاليدهم.</p>
+                </div>
+                
+                <!-- مفهوم 2 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">الشينسنغومي</h3>
+                    <div class="concept-description">شرطة إيدو</div>
+                    <p>قوة شرطة خاصة مهمتها الحفاظ على النظام في إيدو، مستوحاة من الفرقة التاريخية التي تحمل نفس الاسم.</p>
+                </div>
+                
+                <!-- مفهوم 3 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">يوروزويا</h3>
+                    <div class="concept-description">وكالة الأعمال الغريبة</div>
+                    <p>الوكالة التي يعمل بها غينتوكي وكاغورا وشينباي، تقوم بأي عمل مقابل المال، من تنظيف المنازل إلى مهام الحراسة.</p>
+                </div>
+                
+                <!-- مفهوم 4 -->
+                <div class="concept-card">
+                    <h3 class="concept-title">ساموراي الشيطان الأبيض</h3>
+                    <div class="concept-description">لقب غينتوكي</div>
+                    <p>اللقب الذي اشتهر به غينتوكي خلال حرب التحرير، حيث كان يخشاه الأعداء لبراعته القتالية.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي جينتاما على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-crunchyroll"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرئيسية لمشاهدة الأنمي بجودة عالية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GRGGPG93R/gintama" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=gintama+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">هيديف</div>
+                        <p>متوفر في بعض المناطق</p>
+                    </div>
+                    <a href="https://www.hidive.com/" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>الموسم الأول (2006-2010) - 201 حلقة</li>
+                <li>الموسم الثاني: جينتاما' (2011-2012) - 51 حلقة</li>
+                <li>جينتاما': إنشائ-هن (2012-2013) - 13 حلقة</li>
+                <li>الموسم الثالث: جينتاما° (2015-2016) - 51 حلقة</li>
+                <li>الموسم الرابع: جينتاما. (2017-2018) - 26 حلقة</li>
+                <li>الأفلام والأوفا</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">المانغا:</h3>
+            <p>بالنسبة للذين يرغبون بمتابعة القصة بعد الأنمي، يمكن قراءة المانغا التي تحتوي على تفاصيل أكثر وتستمر في القصة بعد أحداث الموسم الرابع.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

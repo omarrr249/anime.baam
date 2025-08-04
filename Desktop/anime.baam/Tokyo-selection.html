@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طوكيو غول | Tokyo Ghoul</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d81b60;
+            --secondary: #26a69a;
+            --dark: #880e4f;
+            --darker: #560027;
+            --light: #f8bbd0;
+            --gray: #ec407a;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header h1 {
+            color: var(--primary);
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        .header p {
+            color: var(--light);
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* تبويبات الصفحة */
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary);
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 12px 25px;
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        .tab-btn:hover {
+            color: var(--secondary);
+        }
+        
+        .tab-btn.active {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+            font-weight: bold;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background: var(--darker);
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* قسم القصة */
+        .story-section h2 {
+            color: var(--secondary);
+            border-right: 3px solid var(--secondary);
+            padding-right: 15px;
+        }
+        
+        /* قسم الشخصيات مع الصور */
+        .characters-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: #ad1457;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(216, 27, 96, 0.4);
+        }
+        
+        .character-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .character-info {
+            padding: 20px;
+        }
+        
+        .character-name {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin: 0 0 10px 0;
+        }
+        
+        .character-role {
+            display: inline-block;
+            background: var(--secondary);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .character-details {
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+        
+        .detail-row {
+            margin-bottom: 8px;
+        }
+        
+        .detail-label {
+            color: var(--secondary);
+            font-weight: bold;
+        }
+        
+        /* قسم المواسم */
+        .arcs-container {
+            margin-top: 30px;
+        }
+        
+        .arc-card {
+            background: #ad1457;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border-right: 4px solid var(--secondary);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .arc-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arc-chapters {
+            color: var(--light);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        /* قسم المشاهدة */
+        .watch-options {
+            margin-top: 30px;
+        }
+        
+        .platform {
+            background: #ad1457;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .platform-icon {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .platform-info {
+            flex: 1;
+        }
+        
+        .platform-name {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .watch-btn {
+            background: var(--secondary);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .watch-btn:hover {
+            background: #4db6ac;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(38, 166, 154, 0.3);
+        }
+        
+        /* قسم الكاكان */
+        .kagune-container {
+            margin-top: 30px;
+        }
+        
+        .kagune-card {
+            background: #ad1457;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--secondary);
+        }
+        
+        .kagune-title {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .kagune-users {
+            color: var(--light);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: var(--light);
+            border-top: 1px solid #d81b60;
+        }
+        
+        @media (max-width: 768px) {
+            .characters-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .platform {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>طوكيو غول | Tokyo Ghoul</h1>
+            <p>أنمي طوكيو غول، تعرف على القصة المظلمة، الشخصيات المعقدة، أنواع الكاكان وأكثر</p>
+        </div>
+        
+        <!-- تبويبات الصفحة -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('story')">القصة</button>
+            <button class="tab-btn" onclick="openTab('characters')">الشخصيات</button>
+            <button class="tab-btn" onclick="openTab('arcs')">الأجزاء</button>
+            <button class="tab-btn" onclick="openTab('kagune')">الكاكان</button>
+            <button class="tab-btn" onclick="openTab('watch')">المشاهدة</button>
+        </div>
+        
+        <!-- قسم القصة -->
+        <div id="story" class="tab-content" style="display: block;">
+            <div class="story-section">
+                <h2>القصة الكاملة لأنمي طوكيو غول</h2>
+                <p>تدور أحداث القصة في عالم حيث يعيش الغول (كائنات تشبه البشر لكنها تتغذى على لحمهم) بين البشر في سرية. كاني، طالب جامعي خجول، يتحول إلى نصف غول بعد تعرضه لهجوم من غول.</p>
+                
+                <p>يجب على كاني أن يتعلم كيفية التعايش مع طبيعته الجديدة بينما يحاول الحفاظ على إنسانيته. تنضم إليه مجموعة من الغول الذين يديرون مقهى أنتيكو، بينما يحاول الهروب من مطاردة منظمة CCG المكلفة بالقضاء على الغول.</p>
+                
+                <h3>المواضيع الرئيسية</h3>
+                <p>يتناول الأنمي مواضيع مثل الهوية، الخير والشر، قبول الذات، والصراع بين الطبيعة البشرية والوحشية. كما يقدم نقداً اجتماعياً للتمييز والعنف.</p>
+                
+                <h3>نبذة عن الأنمي</h3>
+                <p>أنمي Tokyo Ghoul من إنتاج استوديو بيرو، مقتبس من مانغا تحمل نفس الاسم للكاتب سوي إيشيدا. بدأ عرض الأنمي في 2014 وحقق شعبية كبيرة لجرأته ومواضيعه المظلمة.</p>
+                
+                <h3>الأجزاء الرئيسية</h3>
+                <ul>
+                    <li>طوكيو غول (2014) - 12 حلقة</li>
+                    <li>طوكيو غول √A (2015) - 12 حلقة</li>
+                    <li>طوكيو غول:re (2018) - 24 حلقة</li>
+                    <li>المانغا الأصلية (2011-2018) - 14 مجلداً</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- قسم الشخصيات مع الصور -->
+        <div id="characters" class="tab-content">
+            <h2>الشخصيات الرئيسية</h2>
+            <p>تعرف على أبرز شخصيات أنمي طوكيو غول</p>
+            
+            <div class="characters-container">
+                <!-- شخصية 1 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/JQ1m4HX.jpg" alt="كين كانيكي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">كين كانيكي</h3>
+                        <span class="character-role">البطل الرئيسي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">النوع:</span> نصف غول</div>
+                            <div class="detail-row"><span class="detail-label">الكاكان:</span> أوكايتو (متعدد الأنواع)</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> حساس، ذكي، مضطرب</div>
+                            <p>بطل القصة الرئيسي، طالب جامعي يتحول إلى نصف غول بعد حادث مع ريوز. يعاني من صراع داخلي بين إنسانيته وطبيعته الجديدة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 2 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/5XrYz7T.jpg" alt="توكا كيريشيما" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">توكا كيريشيما</h3>
+                        <span class="character-role">بطلة رئيسية</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">النوع:</span> غول</div>
+                            <div class="detail-row"><span class="detail-label">الكاكان:</span> كوكو (جناحي)</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> قوية، مستقلة، حنونة</div>
+                            <p>غول تعمل في مقهى أنتيكو. تصبح صديقة مقربة لكنيكي وتساعده على تقبل طبيعته الجديدة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 3 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/9LvjQ2I.jpg" alt="هيسي" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">هيسي</h3>
+                        <span class="character-role">صديق كانيكي</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">النوع:</span> بشر</div>
+                            <div class="detail-row"><span class="detail-label">المهنة:</span> طالب جامعي</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> مرحة، مخلصة، فضولية</div>
+                            <p>أفضل صديق لكنيكي قبل تحوله. علاقتهما تصبح معقدة بعد اكتشافه حقيقة كانيكي.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 4 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/3qVYtQk.jpg" alt="ريوزي كاميشيرو" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">ريوزي كاميشيرو</h3>
+                        <span class="character-role">غول خطير</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">النوع:</span> غول</div>
+                            <div class="detail-row"><span class="detail-label">الكاكان:</span> بيكاكو (ذيل)</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> شرير، مريض نفسي، عنيف</div>
+                            <p>غول مسؤول عن تحول كانيكي. معروف بوحشيته وحبه للتعذيب.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 5 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/7WXmZzF.jpg" alt="كوتو أمون" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">كوتو أمون</h3>
+                        <span class="character-role">محقق CCG</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">النوع:</span> بشر</div>
+                            <div class="detail-row"><span class="detail-label">السلاح:</span> كوينكيه - دوجيما</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> جاد، قوي، منضبط</div>
+                            <p>محقق في منظمة CCG المكلفة بالقضاء على الغول. يصبح خصماً رئيسياً لكنيكي.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- شخصية 6 -->
+                <div class="character-card">
+                    <img src="https://i.imgur.com/2QvJQ1m.jpg" alt="يوشيمورا" class="character-image">
+                    <div class="character-info">
+                        <h3 class="character-name">يوشيمورا</h3>
+                        <span class="character-role">مالك أنتيكو</span>
+                        <div class="character-details">
+                            <div class="detail-row"><span class="detail-label">النوع:</span> غول</div>
+                            <div class="detail-row"><span class="detail-label">الكاكان:</span> أوكايتو (متعدد)</div>
+                            <div class="detail-row"><span class="detail-label">السمات:</span> حكيم، قوي، مسالم</div>
+                            <p>مالك مقهى أنتيكو الذي يوفر ملاذاً للغول الذين يرفضون قتل البشر. يعمل كأب روحي للعديد من الغول.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الأجزاء -->
+        <div id="arcs" class="tab-content">
+            <h2>أجزاء الأنمي</h2>
+            <p>المراحل الرئيسية لتطور القصة في أنمي طوكيو غول</p>
+            
+            <div class="arcs-container">
+                <!-- جزء 1 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-skull"></i> التحول</h3>
+                    <div class="arc-chapters">الحلقات 1-6 (الموسم الأول)</div>
+                    <p>يركز على حياة كانيكي قبل وبعد تحوله إلى نصف غول، وصعوبة تقبله لوضعه الجديد بينما يتعلم العيش مع الغول في أنتيكو.</p>
+                </div>
+                
+                <!-- جزء 2 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-ghost"></i> الهوية الجديدة</h3>
+                    <div class="arc-chapters">الحلقات 7-12 (الموسم الأول)</div>
+                    <p>يكتشف كانيكي المزيد عن عالم الغول ويواجه أعداء أقوياء، بينما يحاول حماية أصدقائه البشر من الحقيقة.</p>
+                </div>
+                
+                <!-- جزء 3 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-mask"></i> √A (الموسم الثاني)</h3>
+                    <div class="arc-chapters">الحلقات 1-12 (الموسم الثاني)</div>
+                    <p>بعد أحداث الموسم الأول، ينضم كانيكي إلى منظمة أيوغري ويتخذ هوية جديدة كـ"الشعر الأسود".</p>
+                </div>
+                
+                <!-- جزء 4 -->
+                <div class="arc-card">
+                    <h3 class="arc-title"><i class="fas fa-redo"></i> :re (الموسم الثالث)</h3>
+                    <div class="arc-chapters">الحلقات 1-24 (الموسم الثالث)</div>
+                    <p>تدور أحداث :re بعد سنوات من أحداث √A، حيث يعمل كانيكي تحت اسم جديد في منظمة CCG نفسها.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم الكاكان -->
+        <div id="kagune" class="tab-content">
+            <h2>أنواع الكاكان</h2>
+            <p>تعرف على أنواع الكاكان (أسلحة الغول العضوية) في طوكيو غول</p>
+            
+            <div class="kagune-container">
+                <!-- كاكان 1 -->
+                <div class="kagune-card">
+                    <h3 class="kagune-title">أوكايتو</h3>
+                    <div class="kagune-users">المستخدمون: كانيكي، يوشيمورا</div>
+                    <p>نوع نادر من الكاكان يجمع بين خصائص الأنواع الأخرى. يعتبر أقوى أنواع الكاكان وأكثرها مرونة.</p>
+                </div>
+                
+                <!-- كاكان 2 -->
+                <div class="kagune-card">
+                    <h3 class="kagune-title">بيكاكو</h3>
+                    <div class="kagune-users">المستخدمون: ريوزي</div>
+                    <p>كاكان يشبه الذيل، سريع وقوي. مناسب للهجوم من مسافات متوسطة والحركة السريعة.</p>
+                </div>
+                
+                <!-- كاكان 3 -->
+                <div class="kagune-card">
+                    <h3 class="kagune-title">كوكو</h3>
+                    <div class="kagune-users">المستخدمون: توكا</div>
+                    <p>كاكان يشبه الأجنحة، مناسب للهجوم من مسافات بعيدة والدفاع. يعطي المستخدم قدرة على المناورة.</p>
+                </div>
+                
+                <!-- كاكان 4 -->
+                <div class="kagune-card">
+                    <h3 class="kagune-title">رينكاكو</h3>
+                    <div class="kagune-users">المستخدمون: نيشيكي</div>
+                    <p>كاكان قوي يشبه الأطراف الإضافية، مناسب للقتال القريب والضربات القوية.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- قسم المشاهدة -->
+        <div id="watch" class="tab-content">
+            <h2>طريقة مشاهدة الأنمي</h2>
+            <p>روابط مباشرة لمشاهدة أنمي طوكيو غول على المنصات المختلفة</p>
+            
+            <div class="watch-options">
+                <!-- منصة 1 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">كرانشي رول</div>
+                        <p>المنصة الرسمية لمشاهدة الأنمي بجودة عالية وترجمة احترافية</p>
+                    </div>
+                    <a href="https://www.crunchyroll.com/series/GY5P48XEY/tokyo-ghoul" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 2 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fab fa-youtube"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">يوتيوب</div>
+                        <p>متاح بعض الحلقات على القنوات الرسمية</p>
+                    </div>
+                    <a href="https://www.youtube.com/results?search_query=tokyo+ghoul+anime" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+                
+                <!-- منصة 3 -->
+                <div class="platform">
+                    <div class="platform-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="platform-info">
+                        <div class="platform-name">Netflix</div>
+                        <p>متوفر في بعض المناطق</p>
+                    </div>
+                    <a href="https://www.netflix.com/search?q=tokyo%20ghoul" class="watch-btn" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> الذهاب للموقع
+                    </a>
+                </div>
+            </div>
+            
+            <h3 style="margin-top: 40px;">ترتيب المشاهدة الموصى به:</h3>
+            <ol>
+                <li>طوكيو غول (الموسم الأول) - 12 حلقة</li>
+                <li>طوكيو غول √A (الموسم الثاني) - 12 حلقة</li>
+                <li>طوكيو غول:re (الموسم الثالث) - 24 حلقة</li>
+                <li>المانغا الأصلية (للحصول على القصة الكاملة)</li>
+            </ol>
+            
+            <h3 style="margin-top: 30px;">المانغا:</h3>
+            <p>بالنسبة للذين يرغبون بمتابعة القصة بعد الأنمي، ينصح بقراءة المانغا الأصلية حيث تحتوي على تفاصيل أكثر وتتابع مختلف للأحداث.</p>
+        </div>
+    </div>
+
+    <script>
+        function openTab(tabId) {
+            // إخفاء جميع المحتويات
+            const tabContents = document.getElementsByClassName('tab-content');
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].style.display = 'none';
+            }
+            
+            // إزالة التنشيط من جميع الأزرار
+            const tabBtns = document.getElementsByClassName('tab-btn');
+            for (let i = 0; i < tabBtns.length; i++) {
+                tabBtns[i].classList.remove('active');
+            }
+            
+            // عرض المحتوى المطلوب وتفعيل الزر
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

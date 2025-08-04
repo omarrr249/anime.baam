@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار معرفتك بالأنمي | Anime Quiz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e94560;
+            --secondary: #4e54c8;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --correct: #4CAF50;
+            --wrong: #F44336;
+        }
+        
+        * {
+            font-family: 'Tajawal', sans-serif;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--dark) 0%, #16213e 100%);
+            color: white;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        header {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+        }
+        
+        h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin: 0;
+        }
+        
+        .quiz-area {
+            background: rgba(0,0,0,0.5);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .progress-container {
+            width: 100%;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .question-container {
+            margin: 20px 0;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            line-height: 1.6;
+        }
+        
+        .media-container {
+            margin: 20px 0;
+            max-height: 300px;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+        
+        .quiz-image {
+            max-width: 100%;
+            max-height: 300px;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        @media (max-width: 600px) {
+            .options-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .option-btn {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .option-btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-3px);
+        }
+        
+        .option-btn.correct {
+            background: var(--correct);
+            border-color: var(--correct);
+        }
+        
+        .option-btn.wrong {
+            background: var(--wrong);
+            border-color: var(--wrong);
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            background: linear-gradient(135deg, var(--primary) 0%, #ff6b81 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            min-width: 150px;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+        }
+        
+        button.secondary {
+            background: linear-gradient(135deg, var(--secondary) 0%, #8f94fb 100%);
+        }
+        
+        .result-container {
+            display: none;
+            padding: 30px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .result-score {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+        
+        .result-message {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .share-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .twitter {
+            background: #1DA1F2;
+        }
+        
+        .facebook {
+            background: #4267B2;
+        }
+        
+        .whatsapp {
+            background: #25D366;
+        }
+        
+        @media (max-width: 600px) {
+            .quiz-container {
+                padding: 10px;
+            }
+            
+            .quiz-area {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <header>
+            <h1><i class="fas fa-gamepad"></i> اختبار الأنمي</h1>
+            <p>اختبر معرفتك في عالم الأنمي مع 20 سؤالاً متنوعاً!</p>
+        </header>
+        
+        <div class="quiz-area">
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            
+            <div class="question-container">
+                <p class="question-text" id="question-text">جاري تحميل الأسئلة...</p>
+            </div>
+            
+            <div class="media-container" id="media-container" style="display:none;">
+                <img id="quiz-image" class="quiz-image" src="" alt="صورة السؤال">
+            </div>
+            
+            <div class="options-container" id="options-container">
+                <!-- سيتم إضافة الخيارات هنا عبر الجافاسكريبت -->
+            </div>
+            
+            <div class="controls">
+                <button id="next-btn" style="display:none;">السؤال التالي</button>
+            </div>
+        </div>
+        
+        <div class="result-container" id="result-container">
+            <h2>نتيجة الاختبار</h2>
+            <div class="result-score" id="result-score">0/20</div>
+            <p class="result-message" id="result-message">مستوى معرفتك بالأنمي جيد!</p>
+            <button id="restart-btn">إعادة الاختبار</button>
+            
+            <div class="share-buttons">
+                <div class="share-btn twitter" onclick="shareResult('twitter')">
+                    <i class="fab fa-twitter"></i>
+                </div>
+                <div class="share-btn facebook" onclick="shareResult('facebook')">
+                    <i class="fab fa-facebook-f"></i>
+                </div>
+                <div class="share-btn whatsapp" onclick="shareResult('whatsapp')">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // قاعدة بيانات الأسئلة (20 سؤال)
+       const questions = [
+    {
+        question: "ما هو الأنمي الذي يتحدث عن فتى يصبح 'هوكاجي'؟",
+        options: ["ون بيس", "ناروتو", "بليتش", "هجوم العمالقة"],
+        answer: "ناروتو"
+    },
+    {
+        question: "من هو مؤلف مانغا 'ون بيس'؟",
+        options: ["تيت كوبو", "إييتشيرو أودا", "ماساشي كيشيموتو", "هاجيمي إيساياما"],
+        answer: "إييتشيرو أودا"
+    },
+    {
+        question: "ما هي فاكهة الشيطان التي يمتلكها لوفي؟",
+        options: ["غومو غومو نو مي", "هيتو هيتو نو مي", "ميرا ميرا نو مي", "أوبا أوبا نو مي"],
+        answer: "غومو غومو نو مي"
+    },
+    {
+        question: "في أنمي 'هجوم العمالقة'، ما هو اسم العائلة المالكة؟",
+        options: ["فريتز", "أكيرمان", "يايغر", "ليونهارت"],
+        answer: "فريتز"
+    },
+    {
+        question: "ما هو اسم السيف الأسطوري في أنمي 'بيرسيرك'؟",
+        options: ["زنباكوتو", "دراغون سلاير", "دوراندي", "كلادمور"],
+        answer: "دراغون سلاير"
+    },
+    {
+        question: "من هي الشخصية الرئيسية في أنمي 'ديث نوت'؟",
+        options: ["إل", "نايت", "لايت ياغامي", "ميسا"],
+        answer: "لايت ياغامي"
+    },
+    {
+        question: "في أنمي 'فول ميتال ألكيميست'، ما هو اسم الأخ الأصغر لإدوارد؟",
+        options: ["وينري", "ألفونس", "روي", "سكار"],
+        answer: "ألفونس"
+    },
+    {
+        question: "ما هو اسم أنمي 'قاتل الشياطين' باليابانية؟",
+        options: ["Kimetsu no Yaiba", "Shingeki no Kyojin", "Jujutsu Kaisen", "Tokyo Revengers"],
+        answer: "Kimetsu no Yaiba"
+    },
+    {
+        question: "من هو قائد فرقة 'الستار الوردي' في أنمي 'بليتش'؟",
+        options: ["توشيرو هيتسوغايا", "باياجيا كوشيكي", "زانباكو كيناموري", "سوسكي أيزن"],
+        answer: "زانباكو كيناموري"
+    },
+    {
+        question: "في أنمي 'هانتر x هانتر'، ما هو اسم صديق غون المقرب؟",
+        options: ["كيلوا", "ليوريو", "كورابيكا", "هيسوكا"],
+        answer: "كيلوا"
+    },
+    {
+        question: "ما هو اسم أنمي 'الطبيب الذي يعود إلى العصر الحجري'؟",
+        options: ["دكتور ستون", "بلاك جاك", "مونستر", "هاوس إم دي"],
+        answer: "دكتور ستون"
+    },
+    {
+        question: "من هو مؤلف مانغا 'هجوم العمالقة'؟",
+        options: ["هاجيمي إيساياما", "تيت كوبو", "إييتشيرو أودا", "ماساشي كيشيموتو"],
+        answer: "هاجيمي إيساياما"
+    },
+    {
+        question: "في أنمي 'سيلور مون'، ما هو اسم القطة التي تساعد أوساجي؟",
+        options: ["أرتميس", "لونا", "ديانا", "فيوسيون"],
+        answer: "لونا"
+    },
+    {
+        question: "ما هو اسم أنمي 'الفتاة الساحرة المظلمة'؟",
+        options: ["مادوكا ماجيكا", "كارد كابتور ساكورا", "سيلور مون", "لين ماجيكال"],
+        answer: "مادوكا ماجيكا"
+    },
+    {
+        question: "من هو مؤدي صوت 'إيرين ييغر' في أنمي 'هجوم العمالقة'؟",
+        options: ["يوكي كاجي", "هيروشي كاميا", "دايسكي أونو", "مامورو ميانو"],
+        answer: "يوكي كاجي"
+    },
+    {
+        question: "في أنمي 'كود جياس'، ما هي القوة التي يمتلكها ليولوش؟",
+        options: ["الجياس", "الشاينغان", "الهاكي", "البنكاي"],
+        answer: "الجياس"
+    },
+    {
+        question: "ما هو اسم أنمي 'الطباخ الذي يدخل مدرسة الطهي المرموقة'؟",
+        options: ["شوكوغكي نو سوما", "يوريميشي", "سوييرو نو فافيريت", "بارتي كيسوكي"],
+        answer: "شوكوغكي نو سوما"
+    },
+    {
+        question: "من هو مؤلف مانغا 'فول ميتال ألكيميست'؟",
+        options: ["هيرومو أراكاوا", "ناوكي أوراساوا", "إييتشيرو أودا", "تيت كوبو"],
+        answer: "هيرومو أراكاوا"
+    },
+    {
+        question: "في أنمي 'جوجوتسو كايسن'، ما هو اسم تقنية 'ايتادوري'؟",
+        options: ["Domain Expansion", "Hollow Purple", "Black Flash", "Divine Dog"],
+        answer: " Black Flash"
+    },
+    {
+        question: "ما هو اسم أنمي 'االصبي الذي يسعى للانتقام'؟",
+        options: ["فينلاند ساغا", "بليد", "غانغستا", "كاوبوي بيبوب"],
+        answer: "فينلاند ساغا"
+    }
+];
+
+        // متغيرات اللعبة
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+        let quizFinished = false;
+        
+        // عناصر DOM
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const nextBtn = document.getElementById('next-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const mediaContainer = document.getElementById('media-container');
+        const quizImage = document.getElementById('quiz-image');
+        const resultContainer = document.getElementById('result-container');
+        const resultScore = document.getElementById('result-score');
+        const resultMessage = document.getElementById('result-message');
+        const restartBtn = document.getElementById('restart-btn');
+        
+        // بدء اللعبة
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            quizFinished = false;
+            resultContainer.style.display = 'none';
+            loadQuestion();
+        }
+        
+        // تحميل السؤال الحالي
+        function loadQuestion() {
+            if (currentQuestionIndex >= questions.length) {
+                finishQuiz();
+                return;
+            }
+            
+            const question = questions[currentQuestionIndex];
+            questionText.textContent = question.question;
+            
+            // تحميل الصورة إذا وجدت
+            if (question.image) {
+                mediaContainer.style.display = 'block';
+                quizImage.src = question.image;
+                quizImage.alt = "صورة السؤال " + (currentQuestionIndex + 1);
+            } else {
+                mediaContainer.style.display = 'none';
+            }
+            
+            // إعداد الخيارات
+            optionsContainer.innerHTML = '';
+            const shuffledOptions = shuffleArray([...question.options]);
+            
+            shuffledOptions.forEach(option => {
+                const optionBtn = document.createElement('div');
+                optionBtn.classList.add('option-btn');
+                optionBtn.textContent = option;
+                optionBtn.addEventListener('click', () => selectOption(optionBtn, option));
+                optionsContainer.appendChild(optionBtn);
+            });
+            
+            // تحديث شريط التقدم
+            progressBar.style.width = `${(currentQuestionIndex / questions.length) * 100}%`;
+            
+            // إخفاء زر التالي
+            nextBtn.style.display = 'none';
+            selectedOption = null;
+        }
+        
+        // اختيار إجابة
+        function selectOption(optionBtn, option) {
+            if (selectedOption !== null) return;
+            
+            selectedOption = option;
+            const question = questions[currentQuestionIndex];
+            
+            // تحديد الإجابة الصحيحة والخاطئة
+            const allOptions = optionsContainer.querySelectorAll('.option-btn');
+            allOptions.forEach(btn => {
+                if (btn.textContent === question.answer) {
+                    btn.classList.add('correct');
+                } else if (btn === optionBtn && option !== question.answer) {
+                    btn.classList.add('wrong');
+                }
+            });
+            
+            // زيادة النقاط إذا كانت الإجابة صحيحة
+            if (option === question.answer) {
+                score++;
+            }
+            
+            // إظهار زر التالي
+            nextBtn.style.display = 'block';
+        }
+        
+        // الانتقال للسؤال التالي
+        function nextQuestion() {
+            currentQuestionIndex++;
+            loadQuestion();
+        }
+        
+        // إنهاء الاختبار
+        function finishQuiz() {
+            quizFinished = true;
+            resultScore.textContent = `${score}/${questions.length}`;
+            
+            // تحديد الرسالة حسب النتيجة
+            let message = "";
+            const percentage = (score / questions.length) * 100;
+            
+            if (percentage >= 90) {
+                message = "أنت خبير حقيقي في الأنمي! 👑";
+            } else if (percentage >= 70) {
+                message = "معرفتك بالأنمي ممتازة! 👍";
+            } else if (percentage >= 50) {
+                message = "معرفتك بالأنمي جيدة! 😊";
+            } else if (percentage >= 30) {
+                message = "معرفتك بالأنمي متوسطة، يمكنك تحسينها!";
+            } else {
+                message = "يبدو أنك بحاجة لمشاهدة المزيد من الأنمي!";
+            }
+            
+            resultMessage.textContent = message;
+            resultContainer.style.display = 'block';
+            quizArea.style.display = 'none';
+        }
+        
+        // مشاركة النتيجة
+        function shareResult(platform) {
+            const shareText = `حصلت على ${score}/${questions.length} في اختبار الأنمي! جرب الاختبار بنفسك`;
+            let url = "";
+            
+            switch(platform) {
+                case 'twitter':
+                    url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+                    break;
+                case 'facebook':
+                    url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent(shareText)}`;
+                    break;
+                case 'whatsapp':
+                    url = `https://wa.me/?text=${encodeURIComponent(shareText + ' ' + window.location.href)}`;
+                    break;
+            }
+            
+            window.open(url, '_blank', 'width=600,height=400');
+        }
+        
+        // خلط الخيارات عشوائياً
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+        
+        // أحداث الأزرار
+        nextBtn.addEventListener('click', nextQuestion);
+        restartBtn.addEventListener('click', () => {
+            quizArea.style.display = 'block';
+            startQuiz();
+        });
+        
+        // بدء اللعبة عند تحميل الصفحة
+        window.addEventListener('load', startQuiz);
+    </script>
+</body>
+</html>
